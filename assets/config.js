@@ -1,0 +1,23 @@
+// ضع رابط الأفلييت الخاص بك لكل أداة بدل REPLACE_WITH_YOUR_AFFILIATE_LINK
+window.AFFILIATE_LINKS={
+  'tdee-macros-calculator': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'daily-protein-calculator': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'cod-profit-calculator-egypt': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'digital-product-launch-calculator': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'seamless-carousel-splitter': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'intermittent-fasting-timer': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'vertical-video-safe-zone-checker': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'freelancer-net-price-calculator': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'break-even-roas-cpa-calculator': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'thumbnail-mobile-squint-test': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'pod-design-readiness-checker': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'sleep-cycle-calculator': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'cv-job-match-checker': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'exam-study-planner': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'freelance-brief-builder': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'habit-tracker-66': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'umrah-packing-checklist': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'travel-data-calculator': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'cat-age-care-routine': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+  'egypt-wedding-budget': 'REPLACE_WITH_YOUR_AFFILIATE_LINK',
+};

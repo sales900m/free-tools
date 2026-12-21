@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قطّك عمره كام بالبشري؟ | أدوات مفيدة مجانية</title><meta name="description" content="فضول عمر ومرحلة ونسيان روتين لعب وتمشيط وليتر — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<meta property="og:title" content="قطّك عمره كام بالبشري؟"><meta property="og:description" content="قطّك عنده سنتين؟ ده مش طفل… ده شاب في العشرينات!"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>قطّك عمره كام بالبشري؟</h1><p>Cat Age Converter &amp; Care Routine</p><p>قطّك عنده سنتين؟ ده مش طفل… ده شاب في العشرينات!</p></header>
+<main><section class="card"><h2>المشكلة</h2><p>فضول عمر ومرحلة ونسيان روتين لعب وتمشيط وليتر</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="years">عمر القطة سنوات</label><input id="years" type="number" value="2" ><label for="months">وشهور إضافية</label><input id="months" type="number" value="0" ><label for="hair">طول الشعر</label><select id="hair"><option value="قصير">قصير</option><option value="طويل">طويل</option></select><label>اسم القطة</label><input id="name" value="قطتي"><button type="button" onclick="calc()">احسب الآن</button>
+<div id="result" class="result" style="display:none" aria-live="polite"></div>
+<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>أدوات لعب وتمشيط لقطك من أمازون مصر</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
+<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: لعبة/فرشاة/سجادة ليتر/نافورة ماء Amazon.eg عبر Amazon Associates Egypt.</p></div>
+<p class="small">تنبيه: لا ادعاء بيطري/تشخيص/جرعة؛ استشر بيطريًا؛ إفصاح أمازون</p></section></main>
+<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let age=num('years')+num('months')/12;let human=age<1?age*15:age<2?15+(age-1)*9:24+(age-2)*4;let stage=age<1?'صغيرة':age<7?'بالغة شابة':age<11?'بالغة ناضجة':'كبيرة السن';show(`${$('name').value} عمرها تقريبًا <b>${fmt(human)} سنة بشرية</b> — مرحلة: ${stage} (تقريب تثقيفي)\nروتين أسبوعي: لعب تفاعلي يوميًا، تمشيط ${$('hair').value=='طويل'?'3-4 مرات':'مرة-مرتين'} أسبوعيًا، تنظيف ليتر يوميًا، ماء نظيف دائمًا.\nليس تقييمًا صحيًا؛ استشر طبيبًا بيطريًا عند أي عرض.`)}
+setupCTA('cat-age-care-routine');</script></body></html>

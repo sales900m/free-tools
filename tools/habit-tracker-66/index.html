@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مش 21 يوم: متتبع عادات 66 يومًا | أدوات مفيدة مجانية</title><meta name="description" content="أهداف كبيرة بلا تتبع بصري فينقطع الالتزام — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<meta property="og:title" content="مش 21 يوم: متتبع عادات 66 يومًا"><meta property="og:description" content="عادة في 21 يوم؟ العلم بيقول 66… خد الجدول."><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>مش 21 يوم: متتبع عادات 66 يومًا</h1><p>66-Day Habit Tracker</p><p>عادة في 21 يوم؟ العلم بيقول 66… خد الجدول.</p></header>
+<main><section class="card"><h2>المشكلة</h2><p>أهداف كبيرة بلا تتبع بصري فينقطع الالتزام</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label>اسم العادة</label><input id="habit" value="مذاكرة 25 دقيقة"><label for="start">تاريخ البدء</label><input id="start" type="date" value="" ><button type="button" onclick="calc()">أنشئ الجدول</button> <button type="button" class="secondary" onclick="window.print()">اطبع</button><div id="grid" class="habit" style="margin-top:14px"></div>
+<div id="result" class="result" style="display:none" aria-live="polite"></div>
+<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>تحب الورق؟ دفتر تخطيط من أمازون مصر</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
+<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: دفتر تخطيط ورقي Amazon.eg عبر Amazon Associates Egypt.</p></div>
+<p class="small">تنبيه: إفصاح أمازون؛ لا أسعار قديمة؛ لا ادعاء علاجي</p></section></main>
+<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let saved=JSON.parse(localStorage.getItem('habit66')||'[]');$('grid').innerHTML=Array.from({length:66},(_,i)=>`<label>${i+1}<br><input type="checkbox" data-i="${i}" ${saved[i]?'checked':''} onchange="saveH()"></label>`).join('');saveH()}
+function saveH(){let boxes=[...document.querySelectorAll('#grid input')];let vals=boxes.map(b=>b.checked);localStorage.setItem('habit66',JSON.stringify(vals));let done=vals.filter(Boolean).length;let streak=0;for(let i=vals.length-1;i>=0;i--){if(vals[i])streak++;else if(done)break}if(boxes.length)show(`عادة: ${$('habit').value}\nأنجزت ${done}/66 يوم (${fmt(done/66*100)}%)\nلا تكسر السلسلة مرتين. التقدم محفوظ في متصفحك.`)}
+setupCTA('habit-tracker-66');</script></body></html>

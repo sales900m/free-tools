@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنام إمتى عشان أصحى فايق؟ | أدوات مفيدة مجانية</title><meta name="description" content="يختار وقت نوم عشوائيًا ويستيقظ مرهقًا — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<meta property="og:title" content="أنام إمتى عشان أصحى فايق؟"><meta property="og:description" content="بتصحى 6 الصبح؟ نومك 11:30 ممكن يكون أسوأ اختيار!"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>أنام إمتى عشان أصحى فايق؟</h1><p>Sleep Cycle Calculator</p><p>بتصحى 6 الصبح؟ نومك 11:30 ممكن يكون أسوأ اختيار!</p></header>
+<main><section class="card"><h2>المشكلة</h2><p>يختار وقت نوم عشوائيًا ويستيقظ مرهقًا</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="wake">وقت الاستيقاظ</label><input id="wake" type="time" value="06:00" ><label for="lat">دقائق الاستغراق في النوم</label><input id="lat" type="number" value="15" ><button type="button" onclick="calc()">احسب الآن</button>
+<div id="result" class="result" style="display:none" aria-live="polite"></div>
+<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>مساعدات روتين نوم بسيطة من أمازون مصر</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
+<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: قناع نوم/وسادة/منبه شروق من Amazon.eg عبر Amazon Associates Egypt.</p></div>
+<p class="small">تنبيه: 90 دقيقة تقريب؛ لا علاج أرق؛ إفصاح أمازون</p></section></main>
+<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let[h,m]=$('wake').value.split(':').map(Number);let wake=new Date();wake.setHours(h,m,0,0);let out='اختر وقت نوم:\n';[6,5,4].forEach(c=>{let t=new Date(wake-(c*90+num('lat'))*60000);out+=`${c} دورات (${c*1.5} ساعة): <b>${t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</b>\n`});show(out+'المواعيد تقديرية؛ دورات النوم تختلف بين الأشخاص. أقل من 7 ساعات للبالغين غير مفضل عادة.')} 
+setupCTA('sleep-cycle-calculator');</script></body></html>

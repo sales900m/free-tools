@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة ROAS التعادل وأقصى CPA | أدوات مفيدة مجانية</title><meta name="description" content="يحتفل بمبيعات إعلان دون معرفة تعادل ROAS/CPA — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<meta property="og:title" content="حاسبة ROAS التعادل وأقصى CPA"><meta property="og:description" content="إعلانك بيجيب مبيعات وبرضه بيخسّرك؟ احسب ROAS التعادل!"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>حاسبة ROAS التعادل وأقصى CPA</h1><p>Break-Even ROAS &amp; Max CPA Calculator</p><p>إعلانك بيجيب مبيعات وبرضه بيخسّرك؟ احسب ROAS التعادل!</p></header>
+<main><section class="card"><h2>المشكلة</h2><p>يحتفل بمبيعات إعلان دون معرفة تعادل ROAS/CPA</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="aov">متوسط قيمة الطلب جنيه</label><input id="aov" type="number" value="800" ><label for="margin">هامش قبل الإعلان %</label><input id="margin" type="number" value="40" ><label for="ship">شحن ورسوم/طلب</label><input id="ship" type="number" value="70" ><label for="ret">مرتجعات %</label><input id="ret" type="number" value="10" ><label for="conv">معدل تحويل صفحة المنتج %</label><input id="conv" type="number" value="2" ><button type="button" onclick="calc()">احسب الآن</button>
+<div id="result" class="result" style="display:none" aria-live="polite"></div>
+<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>حلّل منافسيك وSEO قبل ما تزود إعلانات</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
+<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Semrush SEO وإعلانات ومنافسين عبر Semrush Affiliate Program.</p></div>
+<p class="small">تنبيه: لا ضمان خفض تكلفة؛ إفصاح؛ CPM تقديرات لا أسعار رسمية</p></section></main>
+<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let contrib=num('aov')*num('margin')/100-num('ship');contrib*= (1-num('ret')/100);let roas=num('aov')/contrib;show(`مساهمة الربح/طلب: <b>${fmt(contrib)} جنيه</b>\nأقصى CPA: <b>${fmt(contrib)} جنيه</b>\nROAS التعادل: <b>${fmt(roas,2)}x</b>\nأقصى CPC عند تحويل ${num('conv')}%: ${fmt(contrib*num('conv')/100,2)} جنيه`)}
+setupCTA('break-even-roas-cpa-calculator');</script></body></html>

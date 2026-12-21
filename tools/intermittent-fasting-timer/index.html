@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مؤقت صيامي 16:8 | أدوات مفيدة مجانية</title><meta name="description" content="ينسى وقت آخر وجبة ومتى تفتح نافذة الأكل — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<meta property="og:title" content="مؤقت صيامي 16:8"><meta property="og:description" content="آخر أكلة كانت 9 بالليل؟ يبقى فطارك مش 9 الصبح!"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>مؤقت صيامي 16:8</h1><p>Intermittent Fasting Timer</p><p>آخر أكلة كانت 9 بالليل؟ يبقى فطارك مش 9 الصبح!</p></header>
+<main><section class="card"><h2>المشكلة</h2><p>ينسى وقت آخر وجبة ومتى تفتح نافذة الأكل</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="plan">الخطة (ساعات صيام)</label><select id="plan"><option value="12">12:12</option><option value="14">14:10</option><option value="16">16:8</option><option value="18">18:6</option></select><label for="start">آخر وجبة</label><input id="start" type="time" value="21:00" ><button type="button" onclick="calc()">احسب الآن</button>
+<div id="result" class="result" style="display:none" aria-live="polite"></div>
+<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>شوف خيارات مشروبات بدون سكر لو تناسبك</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
+<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: إلكتروليتات/مشروبات بدون سكر من iHerb دون ادعاء ضرورة عبر iHerb Affiliate Program.</p></div>
+<p class="small">تنبيه: سكري/أدوية/حمل/اضطراب أكل: استشر طبيبًا؛ لا فوائد علاجية</p></section></main>
+<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let[h,m]=$('start').value.split(':').map(Number);let end=new Date();end.setHours(h+parseInt($('plan').value),m,0,0);show(`نافذة الأكل تفتح: <b>${end.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</b> ${end.getDate()!=new Date().getDate()?'غدًا':''}\nالمؤقت لتنظيم الوقت فقط وليس توصية بالصيام. توقف واستشر طبيبًا عند دوخة/هبوط، ولا تصم دون إشراف مع أدوية أو حالة صحية.`)}
+setupCTA('intermittent-fasting-timer');</script></body></html>

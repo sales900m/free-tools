@@ -1,0 +1,3 @@
+const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const fmt=(n,d=0)=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:d,minimumFractionDigits:d});
+function show(html){$('result').innerHTML=html;$('result').style.display='block'}
+function setupCTA(slug){const a=$('affiliate-cta');if(!a)return;const link=(window.AFFILIATE_LINKS||{})[slug];if(!link||link.startsWith('REPLACE_')){a.href='#';a.addEventListener('click',e=>{e.preventDefault();alert('ضع رابط الأفلييت الخاص بك في assets/config.js بدل REPLACE_WITH_YOUR_AFFILIATE_LINK');});}else{a.href=link;a.target='_blank';a.rel='nofollow sponsored noopener';}}

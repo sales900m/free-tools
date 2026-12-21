@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هل الـCV بتاعك شبه الوظيفة؟ | أدوات مفيدة مجانية</title><meta name="description" content="يرسل نفس CV لكل وظيفة ولا يعرف الكلمات الناقصة — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<meta property="og:title" content="هل الـCV بتاعك شبه الوظيفة؟"><meta property="og:description" content="بعتّ الـCV 100 مرة ومحدش رد؟ يمكن المشكلة كلمة واحدة ناقصة…"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>هل الـCV بتاعك شبه الوظيفة؟</h1><p>CV–Job Match Checker</p><p>بعتّ الـCV 100 مرة ومحدش رد؟ يمكن المشكلة كلمة واحدة ناقصة…</p></header>
+<main><section class="card"><h2>المشكلة</h2><p>يرسل نفس CV لكل وظيفة ولا يعرف الكلمات الناقصة</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label>نص الـCV</label><textarea id="cv" rows="7" placeholder="الصق سيرتك الذاتية"></textarea><label>نص إعلان الوظيفة</label><textarea id="job" rows="7" placeholder="الصق إعلان الوظيفة"></textarea><button type="button" onclick="calc()">احسب الآن</button>
+<div id="result" class="result" style="display:none" aria-live="polite"></div>
+<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>قالب CV جاهز واحترافي؟ جرّب Kickresume</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
+<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Kickresume منشئ CV وخطاب تغطية عبر Kickresume Affiliate Program.</p></div>
+<p class="small">تنبيه: لا وعد وظيفة؛ لا حشو كاذب؛ لا اختراق ATS؛ إفصاح</p></section></main>
+<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function words(s){let stop=new Set('the and for with you will our are this that من إلى في على أن ما لا هو هي مع عن عند بعد قبل خبرة عمل وظيفة'.split(' '));return [...new Set(s.toLowerCase().match(/[a-z][a-z+#.-]{2,}|[\u0600-\u06FF]{3,}/g)||[])].filter(w=>!stop.has(w))}
+function calc(){let cv=$('cv').value.toLowerCase(),job=words($('job').value);if(!cv||!job.length){show('الصق النصين أولًا');return}let found=job.filter(w=>cv.includes(w)),missing=job.filter(w=>!cv.includes(w));show(`نسبة تطابق الكلمات: <b>${fmt(found.length/job.length*100)}%</b> (${found.length}/${job.length})\nموجود: ${found.slice(0,30).join('، ')||'—'}\nناقص راجعه: ${missing.slice(0,30).join('، ')||'—'}\nأضف فقط مهارات حقيقية عندك بصياغة الإعلان، مع أفعال إنجاز وأرقام. نصوصك لا تغادر المتصفح.`)}
+setupCTA('cv-job-match-checker');</script></body></html>

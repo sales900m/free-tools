@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة | أدوات مفيدة مجانية</title><meta name="description" content="يسعّر دون ساعات غير مفوترة ومراجعات وعمولة وسحب فيقل الصافي — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<meta property="og:title" content="حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة"><meta property="og:description" content="سعّرت المشروع بـ100 دولار؟ اللي هيوصلك مش 100!"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة</h1><p>Freelancer Project Price &amp; Net Pay Calculator</p><p>سعّرت المشروع بـ100 دولار؟ اللي هيوصلك مش 100!</p></header>
+<main><section class="card"><h2>المشكلة</h2><p>يسعّر دون ساعات غير مفوترة ومراجعات وعمولة وسحب فيقل الصافي</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="target">الصافي المستهدف دولار</label><input id="target" type="number" value="100" ><label for="hours">ساعات تنفيذ ومراجعات</label><input id="hours" type="number" value="10" ><label for="platform">عمولة منصة %</label><input id="platform" type="number" value="10" ><label for="withdraw">رسوم سحب %</label><input id="withdraw" type="number" value="3" ><button type="button" onclick="calc()">احسب الآن</button>
+<div id="result" class="result" style="display:none" aria-live="polite"></div>
+<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>محتاج خدمة مكملة لمشروعك؟ شوف Fiverr</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
+<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: خدمات Fiverr مكملة وLogo Maker عبر Fiverr Affiliate Program.</p></div>
+<p class="small">تنبيه: CTA لشراء خدمة مكملة لا تسجيل فريلانسر؛ لا ضمان دخل؛ إفصاح</p></section></main>
+<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let gross=num('target')/((1-num('platform')/100)*(1-num('withdraw')/100));show(`السعر الذي تطلبه من العميل: <b>$${fmt(gross,2)}</b>\nسعر ساعتك الفعلي الصافي: $${fmt(num('target')/num('hours'),2)}/ساعة\nباقات مقترحة: أساسية $${fmt(gross)} | قياسية $${fmt(gross*1.5)} | مميزة $${fmt(gross*2.2)}\nتحقق من نسب منصتك الحالية؛ النسب قابلة للتعديل.`)}
+setupCTA('freelancer-net-price-calculator');</script></body></html>

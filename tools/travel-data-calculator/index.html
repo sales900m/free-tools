@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كم جيجا تحتاج في سفرك؟ | أدوات مفيدة مجانية</title><meta name="description" content="لا يعرف 1 أم 5 أم 20GB فيشتري عشوائيًا أو تجوال غالٍ — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<meta property="og:title" content="كم جيجا تحتاج في سفرك؟"><meta property="og:description" content="سافرت 7 أيام؟ ممكن تكون اشتريت جيجا زيادة بـ3 أضعاف احتياجك!"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>كم جيجا تحتاج في سفرك؟</h1><p>Travel Data Calculator</p><p>سافرت 7 أيام؟ ممكن تكون اشتريت جيجا زيادة بـ3 أضعاف احتياجك!</p></header>
+<main><section class="card"><h2>المشكلة</h2><p>لا يعرف 1 أم 5 أم 20GB فيشتري عشوائيًا أو تجوال غالٍ</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="days">أيام السفر</label><input id="days" type="number" value="7" ><label for="maps">ساعات خرائط يوميًا</label><input id="maps" type="number" value="1" ><label for="video">ساعات فيديو يوميًا</label><input id="video" type="number" value="0.5" ><label for="social">ساعات سوشيال/واتساب يوميًا</label><input id="social" type="number" value="2" ><label for="work">ساعات عمل/اجتماعات يوميًا</label><input id="work" type="number" value="0" ><button type="button" onclick="calc()">احسب الآن</button>
+<div id="result" class="result" style="display:none" aria-live="polite"></div>
+<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>باقة eSIM لوجهتك قبل السفر؟ شوف Airalo</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
+<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: باقات Airalo eSIM حسب الوجهة عبر Airalo Affiliate Program.</p></div>
+<p class="small">تنبيه: لا وعد تغطية/سرعة/أرخص؛ توافق جهاز؛ إفصاح</p></section></main>
+<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let mb=num('maps')*15+num('video')*700+num('social')*80+num('work')*500;let total=mb*num('days')/1000*1.2;show(`استهلاك يومي تقديري: <b>${fmt(mb)} MB</b>\nإجمالي ${num('days')} أيام + هامش أمان 20%: <b>${fmt(total,1)} GB</b>\nاختر باقة أعلى من الرقم بقليل. تأكد هاتفك يدعم eSIM ومفتوح الشبكة قبل الشراء. التقدير يختلف بالجودة والتطبيقات.`)}
+setupCTA('travel-data-calculator');</script></body></html>
