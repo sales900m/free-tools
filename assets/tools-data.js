@@ -126,7 +126,7 @@ window.TOOLS=[
   "tool_name_ar": "فاحص تصميم التيشيرت قبل الطباعة",
   "tool_name_en": "Print-on-Demand Design Readiness Checker",
   "category": "صناع محتوى وتصميم",
-  "viral_hook_3s": "التيشيرت الأسود هيكشف غلطة تصميمك!",
+  "viral_hook_3s": "التيشيرت الأبيض هيكشف غلطة تصميمك!",
   "problem": "تصميم جيد شاشة لكنه يُطبع باهتًا أو بمربع أبيض",
   "icon": "👕",
   "img": "tool-pod-design-readiness-checker.webp"

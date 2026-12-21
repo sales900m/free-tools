@@ -23,10 +23,10 @@
 <section class="card" id="form-card"><h2>قسّم صورتك لشرائح سلسة</h2>
 <p class="sub">صورة عريضة تُقص وتقسيم يدوي يفسد الفواصل والوجوه — ارفعها هنا وهنقطّعها من المنتصف بدقة، مع معاينة لخطوط القطع قبل التنزيل.</p>
 <div class="presets" aria-label="إعدادات جاهزة">
-<button class="preset" type="button" onclick="preset(3,'0.8')">3 شرائح • 4:5</button>
-<button class="preset" type="button" onclick="preset(5,'0.8')">5 شرائح • 4:5 الأكثر انتشارًا</button>
-<button class="preset" type="button" onclick="preset(8,'1')">8 شرائح • 1:1</button>
-<button class="preset" type="button" onclick="preset(10,'0.75')">10 شرائح • 3:4</button>
+<button class="preset" type="button" onclick="preset(3,'0.8')"><bdi class="ltr" dir="ltr">3</bdi> شرائح • <bdi class="ltr" dir="ltr">4:5</bdi></button>
+<button class="preset" type="button" onclick="preset(5,'0.8')"><bdi class="ltr" dir="ltr">5</bdi> شرائح • <bdi class="ltr" dir="ltr">4:5</bdi> الأكثر انتشارًا</button>
+<button class="preset" type="button" onclick="preset(8,'1')"><bdi class="ltr" dir="ltr">8</bdi> شرائح • <bdi class="ltr" dir="ltr">1:1</bdi></button>
+<button class="preset" type="button" onclick="preset(10,'0.75')"><bdi class="ltr" dir="ltr">10</bdi> شرائح • <bdi class="ltr" dir="ltr">3:4</bdi></button>
 <button class="preset" type="button" onclick="demo()">▶ جرّب بصورة تجريبية</button>
 </div>
 <div class="drop" id="drop"><b>اسحب صورتك العريضة هنا أو اضغط للاختيار</b><span class="small">PNG أو JPG — كل ما كانت أعرض وأعلى دقة، كانت الشرائح أنضف</span>
@@ -38,9 +38,9 @@
 <p class="hint">من شريحتين لعشر شرائح — حد الكاروسيل المعتاد.</p></div>
 <div class="field full"><label>مقاس الشريحة</label>
 <div class="choice-grid" id="ratio-choices">
-<button class="choice active" type="button" data-value="0.8"><span>▯</span>4:5<small>1080×1350 • يملأ الشاشة</small></button>
-<button class="choice" type="button" data-value="1"><span>▢</span>1:1<small>1080×1080 • مربع</small></button>
-<button class="choice" type="button" data-value="0.75"><span>▯</span>3:4<small>1080×1440 • أطول</small></button>
+<button class="choice active" type="button" data-value="0.8"><span>▯</span><bdi class="ltr" dir="ltr">4:5</bdi><small><bdi class="ltr" dir="ltr">1080×1350</bdi> • يملأ الشاشة</small></button>
+<button class="choice" type="button" data-value="1"><span>▢</span><bdi class="ltr" dir="ltr">1:1</bdi><small><bdi class="ltr" dir="ltr">1080×1080</bdi> • مربع</small></button>
+<button class="choice" type="button" data-value="0.75"><span>▯</span><bdi class="ltr" dir="ltr">3:4</bdi><small><bdi class="ltr" dir="ltr">1080×1440</bdi> • أطول</small></button>
 </div><input id="ratio" type="hidden" value="0.8"></div>
 <div class="field"><label for="format">صيغة التنزيل</label>
 <select id="format"><option value="image/jpeg">JPG — أخف للرفع</option><option value="image/png">PNG — جودة قصوى</option></select></div>
@@ -64,7 +64,7 @@
 
 <section class="block"><div class="section-head"><div><h2>إزاي تطلع كاروسيل سلس فعلًا؟</h2><p>ثلاث حاجات تفرق بين كاروسيل يتحرك بسلاسة وكاروسيل مقصوص.</p></div></div>
 <div class="faq">
-<details><summary>أجهّز الصورة الأصلية بمقاس كام؟</summary><p>اضرب مقاس الشريحة في عدد الشرائح: 5 شرائح 4:5 يعني صورة 5400×1350 بكسل مثاليًا. لو صورتك أصغر، الأداة هتكبّر الشرائح لحد 1080px وقد تلاحظ نعومة بسيطة — هننبّهك في النتيجة بنسبة التكبير.</p></details>
+<details><summary>أجهّز الصورة الأصلية بمقاس كام؟</summary><p>اضرب مقاس الشريحة في عدد الشرائح: <bdi class="ltr" dir="ltr">5</bdi> شرائح <bdi class="ltr" dir="ltr">4:5</bdi> يعني صورة <bdi class="ltr" dir="ltr">5400×1350</bdi> بكسل مثاليًا. لو صورتك أصغر، الأداة هتكبّر الشرائح لحد <bdi class="ltr" dir="ltr">1080px</bdi> وقد تلاحظ نعومة بسيطة — هننبّهك في النتيجة بنسبة التكبير.</p></details>
 <details><summary>ليه الوجوه والنصوص بتتقطع عند الفواصل؟</summary><p>لأن خط القطع بيعدي في أي مكان. عاين خطوط القطع الحمرا في النتيجة، ولو وجه أو كلمة على الخط، غيّر عدد الشرائح أو حرّك التصميم الأصلي بحيث العناصر المهمة تبقى في قلب كل شريحة والفواصل تعدي في خلفية هادية.</p></details>
 <details><summary>أرفع الشرائح بأي ترتيب وصيغة؟</summary><p>نزّل الكل وارفعها بالترتيب الرقمي slide-01 ثم slide-02 وهكذا. JPG أخف وأسرع في الرفع، وPNG أفضل لو فيها نصوص حادة أو ألوان مسطحة — بس حجمها أكبر.</p></details>
 </div></section>
@@ -84,8 +84,8 @@
 let img=new Image(),imgReady=false,slideURLs=[];
 bindChoices('ratio-choices','ratio');syncRange('slices','slices-out');
 function setRatio(v){$('ratio').value=v;document.querySelectorAll('#ratio-choices .choice').forEach(b=>b.classList.toggle('active',b.dataset.value===String(v)))}
-function preset(n,r){$('slices').value=n;$('slices-out').textContent=fmt(n);setRatio(r);clearError();if(imgReady)calc();else toast('اتظبط '+fmt(n)+' شرائح — ارفع صورة أو جرّب التجريبية')}
-function loadSrc(src,name){imgReady=false;img.onload=()=>{imgReady=true;$('file-info').textContent=name+' • '+fmt(img.naturalWidth)+'×'+fmt(img.naturalHeight)+'px';calc()};img.onerror=()=>showError('مش قادر أقرأ الصورة دي — جرّب PNG أو JPG تانية.');img.src=src}
+function preset(n,r){$('slices').value=n;$('slices-out').innerHTML=ltr(fmt(n));setRatio(r);clearError();if(imgReady)calc();else toast('اتظبط '+iso(fmt(n))+' شرائح — ارفع صورة أو جرّب التجريبية')}
+function loadSrc(src,name){imgReady=false;img.onload=()=>{imgReady=true;$('file-info').innerHTML=esc(name)+' • '+dims(img.naturalWidth,img.naturalHeight);calc()};img.onerror=()=>showError('مش قادر أقرأ الصورة دي — جرّب PNG أو JPG تانية.');img.src=src}
 $('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadSrc(URL.createObjectURL(f),f.name)});
 const drop=$('drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
@@ -96,7 +96,7 @@ x.fillStyle='#fbbf24';x.beginPath();x.arc(4400,340,210,0,7);x.fill();
 x.fillStyle='rgba(8,20,48,.55)';[0,1100,2200,3300,4300].forEach((px,i)=>{x.beginPath();x.moveTo(px,1350);x.lineTo(px+560,520+i*50);x.lineTo(px+1250,1350);x.fill()});
 x.fillStyle='rgba(255,255,255,.92)';x.font='900 170px Cairo,sans-serif';x.textAlign='center';x.fillText('اسحب… وهتكمل الصورة',2700,310);
 loadSrc(c.toDataURL('image/png'),'صورة تجريبية بانورامية')}
-function downloadAll(){slideURLs.forEach((u,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=u.url;a.download=u.name;a.click()},i*350));toast('بينزّل '+fmt(slideURLs.length)+' شرائح بالترتيب ✓')}
+function downloadAll(){slideURLs.forEach((u,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=u.url;a.download=u.name;a.click()},i*350));toast('بينزّل '+iso(fmt(slideURLs.length))+' شرائح بالترتيب ✓')}
 function calc(){clearError();
 if(!imgReady||!img.naturalWidth){showError('ارفع صورة عريضة أولًا — أو اضغط «جرّب بصورة تجريبية».');return}
 const n=clamp(Math.round(num('slices')),2,10),r=parseFloat($('ratio').value),outW=+($('outw').value),outH=Math.round(outW/r);
@@ -109,22 +109,23 @@ for(let i=0;i<n;i++){const c=document.createElement('canvas');c.width=outW;c.hei
 c.getContext('2d').drawImage(img,sx+i*sw,sy,sw,sh,0,0,outW,outH);
 const url=c.toDataURL(mime,0.92),name='slide-'+String(i+1).padStart(2,'0')+'.'+ext;
 slideURLs.push({url,name});
-slides+='<div class="slide"><img src="'+url+'" alt="شريحة '+(i+1)+'"><b>شريحة '+fmt(i+1)+'</b><a href="'+url+'" download="'+name+'">تنزيل ↓</a></div>'}
+slides+='<div class="slide"><img src="'+url+'" alt="شريحة '+(i+1)+'"><b>شريحة '+ltr(fmt(i+1))+'</b><a href="'+url+'" download="'+name+'">تنزيل ↓</a></div>'}
 let cuts='';for(let i=0;i<n;i++){const left=(sx+i*sw)/img.naturalWidth*100;
 if(i>0)cuts+='<div class="cutline" style="left:'+left+'%"></div>';
-cuts+='<span class="cutnum" style="left:'+(left+sw/img.naturalWidth*50)+'%">'+fmt(i+1)+'</span>'}
+cuts+='<span class="cutnum" style="left:'+(left+sw/img.naturalWidth*50)+'%">'+ltr(fmt(i+1))+'</span>'}
 const warn=upscale>1.15?'callout':'callout good';
-const warnTxt=upscale>1.15?'⚠️ كل شريحة أصلها '+fmt(Math.round(sw))+'px وهنكبّرها لـ'+fmt(outW)+'px ('+fmt(upscale,1)+'×) — ممكن تلاحظ نعومة. صورة أعرض/أعلى دقة هتفرق.'
-:'✅ دقة مريحة: أصل كل شريحة '+fmt(Math.round(sw))+'px مقابل مخرجات '+fmt(outW)+'px — حدة كويسة للنشر.';
+const warnTxt=upscale>1.15?'⚠️ كل شريحة أصلها '+numUnit(Math.round(sw),'px')+' وهنكبّرها لـ'+numUnit(outW,'px')+' ('+ltr(fmt(upscale,1)+'×')+') — ممكن تلاحظ نعومة. صورة أعرض/أعلى دقة هتفرق.'
+:'✅ دقة مريحة: أصل كل شريحة '+numUnit(Math.round(sw),'px')+' مقابل مخرجات '+numUnit(outW,'px')+' — حدة كويسة للنشر.';
 const cropTxt=usedPct<97?'استخدمنا '+fmt(usedPct)+'٪ من عرض صورتك وقصّينا الباقي من الطرفين بالتساوي عشان النسبة تظبط.':'استخدمنا عرض صورتك كله تقريبًا من غير قص يُذكر.';
+const cropHtml=usedPct<97?'استخدمنا '+pct(fmt(usedPct))+' من عرض صورتك وقصّينا الباقي من الطرفين بالتساوي عشان النسبة تظبط.':cropTxt;
 const plain='كاروسيل سلس: '+n+' شرائح، كل شريحة '+outW+'×'+outH+'px ('+ext.toUpperCase()+') من صورة '+img.naturalWidth+'×'+img.naturalHeight+'px. '+cropTxt+' راجع خطوط القطع قبل النشر وارفع بالترتيب الرقمي.';
-showResult('<div class="hero-num"><div class="num">'+fmt(n)+' شرائح جاهزة</div><div class="lbl">كل شريحة '+fmt(outW)+'×'+fmt(outH)+'px • '+ext.toUpperCase()+'</div></div>'
+showResult('<div class="hero-num"><div class="num">'+ltr(fmt(n))+' شرائح جاهزة</div><div class="lbl">كل شريحة '+dims(outW,outH)+' • '+ltr(ext.toUpperCase())+'</div></div>'
 +'<b>معاينة خطوط القطع على صورتك:</b><div class="cutwrap"><img src="'+img.src+'" alt="الصورة الأصلية مع خطوط القطع">'+cuts+'</div>'
 +'<b>الشرائح بالترتيب (اسحب أفقيًا):</b><div class="strip">'+slides+'</div>'
-+'<div class="stat-grid">'+stat(fmt(n),'شريحة')+stat(fmt(outW)+'×'+fmt(outH),'مقاس الشريحة px')+stat(fmt(img.naturalWidth)+'×'+fmt(img.naturalHeight),'صورتك الأصلية px')+stat(fmt(usedPct)+'٪','من العرض مستخدم')+'</div>'
-+'<div class="'+warn+'">'+warnTxt+'<br>'+cropTxt+'</div>'
++'<div class="stat-grid">'+stat(ltr(fmt(n)),'شريحة')+stat(dims(outW,outH,''),'مقاس الشريحة px')+stat(dims(img.naturalWidth,img.naturalHeight,''),'صورتك الأصلية px')+stat(pct(fmt(usedPct)),'من العرض مستخدم')+'</div>'
++'<div class="'+warn+'">'+warnTxt+'<br>'+cropHtml+'</div>'
 +'<div class="callout info"><b>الخطوة الجاية:</b> نزّل الكل وارفعهم بترتيبهم الرقمي في منشور كاروسيل واحد. لو وجه أو كلمة على خط قطع أحمر، غيّر عدد الشرائح وجرّب تاني.</div>'
-+'<div class="actions"><button class="btn" type="button" onclick="downloadAll()">تنزيل الكل ('+fmt(n)+')</button>'
++'<div class="actions"><button class="btn" type="button" onclick="downloadAll()">تنزيل الكل ('+ltr(fmt(n))+')</button>'
 +'<button class="btn teal" type="button" onclick="copyResult()">نسخ الملخص</button>'
 +'<button class="btn light" type="button" onclick="shareResult()">مشاركة</button></div>',plain)}
 setupCTA('seamless-carousel-splitter');renderRelated('seamless-carousel-splitter');

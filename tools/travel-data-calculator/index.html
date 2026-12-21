@@ -15,7 +15,7 @@
 <section class="card" id="tool-form">
 <h2>احسب جيجاتك قبل ما تشتري باقة</h2>
 <p class="sub">حرّك السلايدرز على استخدامك اليومي المتوقع، وهنطلع لك الباقة المناسبة بدل التخمين أو التجوال الغالي.</p>
-<div class="presets"><button class="preset" type="button" onclick="preset2(7,2,0.5,2,0)">سياحة خفيفة ٧ أيام</button>
+<div class="presets"><button class="preset" type="button" onclick="preset2(7,2,0.5,2,0)">سياحة خفيفة <bdi class="ltr" dir="ltr">7 أيام</bdi></button>
 <button class="preset" type="button" onclick="preset2(5,1,1,3,4)">شغل عن بعد</button>
 <button class="preset" type="button" onclick="preset2(10,2,3,4,0)">فيديو وسوشيال كتير</button></div>
 <div class="form-grid">
@@ -34,7 +34,7 @@
 <a id="affiliate-cta" class="btn light" href="#">شوف الاختيار</a>
 <p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: باقات Airalo eSIM حسب الوجهة عبر Airalo Affiliate Program.</p></section>
 <section class="block"><div class="section-head"><div><h2>كيف تعمل؟ أسئلة سريعة</h2></div></div>
-<div class="faq"><details><summary>الأرقام دي محسوبة إزاي؟</summary><p>تقدير تقريبي لكل ساعة: خرائط ١٥ ميجا، فيديو ٧٠٠ ميجا، سوشيال ٨٠ ميجا، عمل واجتماعات ٥٠٠ ميجا، وبعدين بنضيف هامش أمان ٢٠٪. الاستهلاك الفعلي بيختلف بجودة الفيديو والتطبيقات.</p></details>
+<div class="faq"><details><summary>الأرقام دي محسوبة إزاي؟</summary><p>تقدير تقريبي لكل ساعة: خرائط <bdi class="ltr" dir="ltr">15 ميجا</bdi>، فيديو <bdi class="ltr" dir="ltr">700 ميجا</bdi>، سوشيال <bdi class="ltr" dir="ltr">80 ميجا</bdi>، عمل واجتماعات <bdi class="ltr" dir="ltr">500 ميجا</bdi>، وبعدين بنضيف هامش أمان <bdi class="ltr" dir="ltr">20%</bdi>. الاستهلاك الفعلي بيختلف بجودة الفيديو والتطبيقات.</p></details>
 <details><summary>أشتري باقة أكبر ولا على قد الرقم؟</summary><p>اختار أول باقة أعلى من نتيجتك بشوية. لو استخدامك هيقل عشان واي فاي الفندق، الباقة الأصغر في جدول البدائل ممكن تكفيك أيام أقل من رحلتك.</p></details>
 <details><summary>هل أي هاتف ينفع مع eSIM؟</summary><p>لا، لازم هاتفك يدعم eSIM ويكون مفتوح الشبكة. اتأكد من إعدادات هاتفك قبل الشراء، ومفيش وعد بتغطية أو سرعة أو إن ده الأرخص.</p></details></div></section>
 <section class="block related-wrap"><div class="section-head"><div><h2>أدوات ذات صلة</h2></div></div>
@@ -49,7 +49,7 @@
 function setChoice(gid,hid,val){const g=$(gid);if(!g)return;g.querySelectorAll('.choice').forEach(b=>b.classList.toggle('active',b.dataset.value==String(val)));if($(hid))$(hid).value=val}
 function setRange(id,val){const e=$(id);e.value=val;e.dispatchEvent(new Event('input'))}
 
-function syncDec(id,suffix){const r=$(id),o=$(id+'-out');const f=()=>o.textContent=fmt(+r.value,1).replace(/٫٠$/,'')+suffix;r.addEventListener('input',f);f()}
+function syncDec(id,suffix){const r=$(id),o=$(id+'-out');const f=()=>o.innerHTML=numUnit(fmt(+r.value,1).replace(/\.0$/,''),suffix.trim());r.addEventListener('input',f);f()}
 syncRange('days','days-out',' يوم');['maps','video','social','work'].forEach(id=>syncDec(id,' ساعة'));
 function preset2(d,m,v,s,w){setRange('days',d);setRange('maps',m);setRange('video',v);setRange('social',s);setRange('work',w);calc()}
 function calc(){clearError();const days=num('days');if(days<1)return showError('اختر عدد أيام سفر صحيح.');
@@ -59,13 +59,13 @@ const total=mb*days/1000*1.2;const tiers=[1,2,3,5,10,15,20,30,50,100];
 const rec=tiers.find(t=>t>=total)||100;const idx=tiers.indexOf(rec);
 const smaller=idx>0?tiers[idx-1]:null,bigger=idx<tiers.length-1?tiers[idx+1]:null;
 const daysFor=t=>Math.floor(t*1000/(mb*1.2));
-let html=`<div class="hero-num"><div class="num">${fmt(rec)} GB</div><div class="lbl">الباقة المقترحة لرحلة ${fmt(days)} يوم (احتياجك المحسوب ${fmt(total,1)} GB)</div></div>`;
-html+=`<div class="stat-grid">${stat(fmt(mb)+' MB','استهلاك يومي تقديري')}${stat(fmt(mb*days/1000,1)+' GB','قبل هامش الأمان')}${stat(fmt(total/days,2)+' GB','متوسط اليوم بالهامش')}</div>`;
-html+='<h3 style="margin:16px 0 4px">استهلاكك اليومي جاي منين؟</h3>'+parts.map(([n,v,c])=>bar(n,mb?v/mb*100:0,fmt(v)+' MB',c)).join('');
+let html=`<div class="hero-num"><div class="num">${numUnit(rec,'GB')}</div><div class="lbl">الباقة المقترحة لرحلة ${numUnit(days,'يوم')} (احتياجك المحسوب ${numUnit(fmt(total,1),'GB')})</div></div>`;
+html+=`<div class="stat-grid">${stat(numUnit(fmt(mb),'MB'),'استهلاك يومي تقديري')}${stat(numUnit(fmt(mb*days/1000,1),'GB'),'قبل هامش الأمان')}${stat(numUnit(fmt(total/days,2),'GB'),'متوسط اليوم بالهامش')}</div>`;
+html+='<h3 style="margin:16px 0 4px">استهلاكك اليومي جاي منين؟</h3>'+parts.map(([n,v,c])=>bar(n,mb?v/mb*100:0,numUnit(fmt(v),'MB'),c)).join('');
 html+='<h3 style="margin:18px 0 4px">جدول البدائل</h3><table><tr><th>الباقة</th><th>تكفي تقريبًا</th><th>مناسبة لو</th></tr>';
-if(smaller)html+=`<tr><td>${fmt(smaller)} GB</td><td>${fmt(daysFor(smaller))} يوم</td><td>هتعتمد على واي فاي كتير</td></tr>`;
-html+=`<tr><td><b>${fmt(rec)} GB ✓</b></td><td>${fmt(daysFor(rec))} يوم</td><td>استخدامك زي ما اخترته بالظبط</td></tr>`;
-if(bigger)html+=`<tr><td>${fmt(bigger)} GB</td><td>${fmt(daysFor(bigger))} يوم</td><td>عايز احتياطي وراحة بال</td></tr>`;
+if(smaller)html+=`<tr><td>${numUnit(smaller,'GB')}</td><td>${numUnit(daysFor(smaller),'يوم')}</td><td>هتعتمد على واي فاي كتير</td></tr>`;
+html+=`<tr><td><b>${numUnit(rec,'GB')} ✓</b></td><td>${numUnit(daysFor(rec),'يوم')}</td><td>استخدامك زي ما اخترته بالظبط</td></tr>`;
+if(bigger)html+=`<tr><td>${numUnit(bigger,'GB')}</td><td>${numUnit(daysFor(bigger),'يوم')}</td><td>عايز احتياطي وراحة بال</td></tr>`;
 html+='</table>';
 const top=parts.reduce((a,p)=>p[1]>a[1]?p:a,parts[0]);
 html+=`<div class="callout info">أكبر مستهلك عندك هو «${top[0]}». تأكد إن هاتفك يدعم eSIM ومفتوح الشبكة قبل الشراء. التقدير بيختلف بالجودة والتطبيقات، وده مش وعد تغطية أو سرعة.</div>`;

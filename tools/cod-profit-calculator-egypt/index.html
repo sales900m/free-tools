@@ -15,7 +15,7 @@
 <main class="wrap"><div class="layout">
 <section class="card" id="tool-form"><h2>احسب ربح الطلب المشحون فعليًا</h2><p class="sub">المشكلة إن الهامش بيتحسب قبل الشحن الراجع ورفض الاستلام، فتظن إنك بتربح. دخّل أرقامك الحقيقية وشوف الصافي بعد كل التكاليف.</p>
 <div class="presets" aria-label="أمثلة جاهزة">
-<button type="button" class="preset" onclick="preset(600,250,60,60,80,70)">مثال: منتج 600 جنيه</button>
+<button type="button" class="preset" onclick="preset(600,250,60,60,80,70)">مثال: منتج <bdi class="ltr" dir="ltr">600 جنيه</bdi></button>
 <button type="button" class="preset" onclick="preset(350,140,55,55,45,60)">منتج رخيص ومرتجعات عالية</button>
 <button type="button" class="preset" onclick="preset(1200,520,75,75,150,85)">منتج غالٍ وتسليم ممتاز</button></div>
 <div class="form-grid">
@@ -24,7 +24,7 @@
 <div class="field"><label for="ship">شحن الذهاب (جنيه)</label><input id="ship" type="number" inputmode="decimal" min="0" step="any" value="60"></div>
 <div class="field"><label for="rship">شحن المرتجع (جنيه)</label><input id="rship" type="number" inputmode="decimal" min="0" step="any" value="60"><p class="hint">ما تدفعه عند رفض الاستلام ورجوع الطلب.</p></div>
 <div class="field"><label for="ad">تكلفة إعلان / طلب مشحون (جنيه)</label><input id="ad" type="number" inputmode="decimal" min="0" step="any" value="80"><p class="hint">إجمالي الإعلان مقسومًا على الطلبات المشحونة، لا المستلمة.</p></div>
-<div class="field"><label for="del">نسبة التسليم المتوقعة</label><div class="range-row"><input id="del" type="range" min="10" max="100" step="1" value="70"><output id="del-out" for="del">٧٠٪</output></div><p class="hint" id="ret-hint">يعني مرتجعات/رفض استلام: ٣٠٪ من الطلبات المشحونة.</p></div>
+<div class="field"><label for="del">نسبة التسليم المتوقعة</label><div class="range-row"><input id="del" type="range" min="10" max="100" step="1" value="70"><output id="del-out" for="del"><bdi class="ltr" dir="ltr">70%</bdi></output></div><p class="hint" id="ret-hint">يعني مرتجعات/رفض استلام: <bdi class="ltr" dir="ltr">30%</bdi> من الطلبات المشحونة.</p></div>
 </div>
 <button type="button" class="btn" style="width:100%;margin-top:18px" onclick="calc()">احسب الربح الحقيقي ←</button>
 <p class="small" style="margin-top:14px">🔒 تعمل الأداة بالكامل داخل متصفحك؛ أرقامك لا تُرفع إلى أي خادم.</p>
@@ -56,12 +56,12 @@
 <script>
 function setVal(id,v){const e=$(id);e.value=v;e.dispatchEvent(new Event('input'))}
 function preset(price,cost,ship,rship,ad,del){setVal('price',price);setVal('cost',cost);setVal('ship',ship);setVal('rship',rship);setVal('ad',ad);setVal('del',del);calc()}
-syncRange('del','del-out','٪');
-$('del').addEventListener('input',()=>{$('ret-hint').textContent='يعني مرتجعات/رفض استلام: '+fmt(100-num('del'))+'٪ من الطلبات المشحونة.'});
+syncRange('del','del-out','%');
+$('del').addEventListener('input',()=>{$('ret-hint').innerHTML='يعني مرتجعات/رفض استلام: '+pct(fmt(100-num('del')))+' من الطلبات المشحونة.'});
 function calc(){
   clearError();
   const price=num('price'),cost=num('cost'),ship=num('ship'),rship=num('rship'),ad=num('ad'),del=num('del');
-  if(price<=0||cost<0||ship<0||rship<0||ad<0||del<=0||del>100){const m='راجع الأرقام: سعر البيع لازم يكون أكبر من صفر، والتكاليف لا تكون سالبة، ونسبة التسليم بين ١٪ و١٠٠٪.';showError(m);toast(m);return}
+  if(price<=0||cost<0||ship<0||rship<0||ad<0||del<=0||del>100){const m='راجع الأرقام: سعر البيع لازم يكون أكبر من صفر، والتكاليف لا تكون سالبة، ونسبة التسليم بين '+iso('1%')+' و'+iso('100%')+'.';showError(m);toast(m);return}
   const d=del/100;
   const rev=price*d;
   const retShip=rship*(1-d);
@@ -74,30 +74,30 @@ function calc(){
   const rows=[50,60,70,80,90].map(p=>{
     const dd=p/100,r=price*dd,c=cost+ship+rship*(1-dd)+ad,v=r-c;
     const cur=p===Math.round(del)?' style="background:#ecfdf5;font-weight:800"':'';
-    return `<tr${cur}><td>${fmt(p)}٪ تسليم (${fmt(100-p)}٪ مرتجع)</td><td style="color:${v>=0?'#047857':'#be123c'};font-weight:800">${fmt(v)} جنيه</td><td>${fmt(v*100)} جنيه</td><td>${v>=0?'✅ ربح':'❌ خسارة'}</td></tr>`;
+    return `<tr${cur}><td>${pct(fmt(p))} تسليم (${pct(fmt(100-p))} مرتجع)</td><td style="color:${v>=0?'#047857':'#be123c'};font-weight:800">${money(fmt(v))}</td><td>${money(fmt(v*100))}</td><td>${v>=0?'✅ ربح':'❌ خسارة'}</td></tr>`;
   }).join('');
   const base=Math.max(costs,rev,1);
   const html=`
-  <div class="hero-num" style="background:linear-gradient(145deg,${profit?'#064e3b,#0d9488':'#4c0519,#be123c'})"><div class="lbl">${profit?'✅ ربح لكل طلب مشحون':'❌ خسارة لكل طلب مشحون'}</div><div class="num">${fmt(per)} جنيه</div><div class="lbl">عند نسبة تسليم ${fmt(del)}٪ (مرتجعات ${fmt(100-del)}٪)</div></div>
+  <div class="hero-num" style="background:linear-gradient(145deg,${profit?'#064e3b,#0d9488':'#4c0519,#be123c'})"><div class="lbl">${profit?'✅ ربح لكل طلب مشحون':'❌ خسارة لكل طلب مشحون'}</div><div class="num">${money(fmt(per))}</div><div class="lbl">عند نسبة تسليم ${pct(fmt(del))} (مرتجعات ${pct(fmt(100-del))})</div></div>
   <div class="stat-grid">
-    ${stat(fmt(per*100)+' جنيه','صافي كل ١٠٠ طلب مشحون')}
-    ${stat(fmt(be,1)+'٪','أدنى نسبة تسليم للتعادل')}
-    ${stat(fmt(maxCpa)+' جنيه','أقصى CPA إضافي مسموح / طلب')}
-    ${stat(fmt(rev)+' جنيه','إيراد متوقع / طلب مشحون')}
+    ${stat(money(fmt(per*100)),'صافي كل '+numUnit('100','طلب')+' مشحون')}
+    ${stat(pct(fmt(be,1)),'أدنى نسبة تسليم للتعادل')}
+    ${stat(money(fmt(maxCpa)),'أقصى '+ltr('CPA')+' إضافي مسموح / طلب')}
+    ${stat(money(fmt(rev)),'إيراد متوقع / طلب مشحون')}
   </div>
   <h3>تفكيك التكاليف لكل طلب مشحون</h3>
-  ${bar('إيراد متوقع بعد نسبة التسليم',rev/base*100,fmt(rev)+' جنيه','blue')}
-  ${bar('تكلفة المنتج',cost/base*100,fmt(cost)+' جنيه','coral')}
-  ${bar('شحن الذهاب',ship/base*100,fmt(ship)+' جنيه','amber')}
-  ${bar('شحن مرتجع متوقع',retShip/base*100,fmt(retShip,1)+' جنيه','violet')}
-  ${bar('تكلفة الإعلان',ad/base*100,fmt(ad)+' جنيه','coral')}
+  ${bar('إيراد متوقع بعد نسبة التسليم',rev/base*100,money(fmt(rev)),'blue')}
+  ${bar('تكلفة المنتج',cost/base*100,money(fmt(cost)),'coral')}
+  ${bar('شحن الذهاب',ship/base*100,money(fmt(ship)),'amber')}
+  ${bar('شحن مرتجع متوقع',retShip/base*100,money(fmt(retShip,1)),'violet')}
+  ${bar('تكلفة الإعلان',ad/base*100,money(fmt(ad)),'coral')}
   <h3>سيناريوهات نسبة التسليم / المرتجعات</h3>
-  <div style="overflow-x:auto"><table><thead><tr><th>السيناريو</th><th>ربح / طلب</th><th>صافي ١٠٠ طلب</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <div class="callout ${profit?'good':'bad'}"><b>${profit?'أنت فوق نقطة التعادل ✓':'أنت تحت نقطة التعادل ⚠️'}</b><br>${profit?`نسبة تسليمك ${fmt(del)}٪ أعلى من حد التعادل ${fmt(be,1)}٪، ولسه عندك هامش ${fmt(maxCpa)} جنيه لكل طلب قبل ما تبدأ تخسر — ده أقصى زيادة إعلان/خصم تقدر تتحملها.`:`عند تسليم ${fmt(del)}٪ بتخسر ${fmt(Math.abs(per))} جنيه في كل طلب مشحون. عشان تتعادل لازم توصل لتسليم ${fmt(be,1)}٪ على الأقل، أو ترفع السعر لحوالي ${fmt(needPrice)} جنيه، أو تقلل التكلفة/الإعلان.`}</div>
-  <p><b>الخطوة الجاية:</b> قارن نسبة التسليم الفعلية من شركة الشحن بحد التعادل ${fmt(be,1)}٪، واشتغل على تأكيد الطلبات قبل الشحن — رفع التسليم ١٠ نقاط بيغيّر النتيجة بالكامل كما في الجدول.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>السيناريو</th><th>ربح / طلب</th><th>صافي ${numUnit('100','طلب')}</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="callout ${profit?'good':'bad'}"><b>${profit?'أنت فوق نقطة التعادل ✓':'أنت تحت نقطة التعادل ⚠️'}</b><br>${profit?`نسبة تسليمك ${pct(fmt(del))} أعلى من حد التعادل ${pct(fmt(be,1))}، ولسه عندك هامش ${money(fmt(maxCpa))} لكل طلب قبل ما تبدأ تخسر — ده أقصى زيادة إعلان/خصم تقدر تتحملها.`:`عند تسليم ${pct(fmt(del))} بتخسر ${money(fmt(Math.abs(per)))} في كل طلب مشحون. عشان تتعادل لازم توصل لتسليم ${pct(fmt(be,1))} على الأقل، أو ترفع السعر لحوالي ${money(fmt(needPrice))}، أو تقلل التكلفة/الإعلان.`}</div>
+  <p><b>الخطوة الجاية:</b> قارن نسبة التسليم الفعلية من شركة الشحن بحد التعادل ${pct(fmt(be,1))}، واشتغل على تأكيد الطلبات قبل الشحن — رفع التسليم ${numUnit('10','نقاط')} بيغيّر النتيجة بالكامل كما في الجدول.</p>
   
   ${actionButtons('cod-profit-calculator-egypt.txt')}`;
-  const plain=`حاسبة ربح الدفع عند الاستلام بعد المرتجعات\nسعر البيع: ${fmt(price)} جنيه | نسبة التسليم: ${fmt(del)}٪ (مرتجعات ${fmt(100-del)}٪)\nربح لكل طلب مشحون: ${fmt(per)} جنيه\nصافي 100 طلب مشحون: ${fmt(per*100)} جنيه\nأدنى نسبة تسليم للتعادل: ${fmt(be,1)}٪\nأقصى CPA إضافي مسموح: ${fmt(maxCpa)} جنيه/طلب\nتنبيه: تقدير بناءً على مدخلاتك، لا وعد بالربح.`;
+  const plain=`حاسبة ربح الدفع عند الاستلام بعد المرتجعات\nسعر البيع: ${fmt(price)} جنيه | نسبة التسليم: ${fmt(del)}% (مرتجعات ${fmt(100-del)}%)\nربح لكل طلب مشحون: ${fmt(per)} جنيه\nصافي 100 طلب مشحون: ${fmt(per*100)} جنيه\nأدنى نسبة تسليم للتعادل: ${fmt(be,1)}%\nأقصى CPA إضافي مسموح: ${fmt(maxCpa)} جنيه/طلب\nتنبيه: تقدير بناءً على مدخلاتك، لا وعد بالربح.`;
   showResult(html,plain);
 }
 setupCTA('cod-profit-calculator-egypt');

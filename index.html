@@ -7,7 +7,7 @@
 <header class="topbar"><div class="wrap topbar-in"><a class="brand" href="./"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
 <nav class="nav" aria-label="التنقل"><a href="#tools">الأدوات</a><a href="#categories">الفئات</a><a href="#how">كيف تعمل؟</a><a href="#faq">الأسئلة</a><a class="nav-cta" href="#tools">ابدأ مجانًا</a></nav></div></header>
 
-<section class="hero"><img class="hero-bg" src="assets/img/hero.webp" alt="هاتف حوله بطاقات أدوات للصحة والمال والمحتوى والسفر" fetchpriority="high">
+<section class="hero"><img class="hero-bg" src="assets/img/hero.webp" alt="هاتف حوله بطاقات أدوات للصحة والمال والمحتوى والسفر" fetchpriority="high" decoding="async">
 <div class="wrap"><div class="hero-in"><span class="eyebrow">✦ 20 أداة عربية • مجانية • بدون تسجيل</span>
 <h1>أدوات صغيرة…<br><span class="grad">تحل مشاكل كبيرة</span></h1>
 <p>شفت الأداة في فيديو؟ دي صفحتها. احسب سعراتك، ربحك، وقت نومك، أو ميزانية فرحك في ثوانٍ — من هاتفك، وبياناتك تفضل على جهازك.</p>
@@ -51,11 +51,11 @@ const cats=[...new Set(TOOLS.map(t=>t.category))];
 const catSel=$('cat'),chips=$('chips');
 cats.forEach(c=>{catSel.insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`)});
 chips.innerHTML='<button class="chip active" data-cat="" type="button">الكل</button>'+cats.map(c=>`<button class="chip" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join('');
-$('cat-grid').innerHTML=cats.map(c=>{const n=TOOLS.filter(t=>t.category===c).length;return `<button class="cat-card" type="button" data-cat="${esc(c)}"><img src="assets/img/${CATEGORY_IMAGES[c]}" alt="" loading="lazy"><div><b>${esc(c)}</b><span>${n} أدوات • اضغط للتصفية</span></div></button>`}).join('');
-function card(t){return `<article class="tool-card"><div class="card-media"><img src="assets/img/${t.img}" alt="${esc(t.tool_name_ar)}" loading="lazy"><span class="card-icon" aria-hidden="true">${t.icon}</span></div><div class="card-body"><div class="tags"><span class="tag">${esc(t.category)}</span><span class="tag benefit">${esc(t.benefit)}</span></div><h3>${esc(t.tool_name_ar)}</h3><p class="hook">${esc(t.viral_hook_3s)}</p><a class="btn" href="tools/${t.slug}/">استخدم الأداة مجانًا ←</a></div></article>`}
+$('cat-grid').innerHTML=cats.map(c=>{const n=TOOLS.filter(t=>t.category===c).length;return `<button class="cat-card" type="button" data-cat="${esc(c)}"><img src="assets/img/${CATEGORY_IMAGES[c]}" alt="" loading="eager" decoding="async"><div><b>${esc(c)}</b><span>${numUnit(fmt(n),'أدوات')} • اضغط للتصفية</span></div></button>`}).join('');
+function card(t,i){const first=i<3;return `<article class="tool-card"><div class="card-media"><img src="assets/img/${t.img}" alt="${esc(t.tool_name_ar)}" loading="${first?'eager':'lazy'}"${first?' fetchpriority="high"':''} decoding="async"><span class="card-icon" aria-hidden="true">${t.icon}</span></div><div class="card-body"><div class="tags"><span class="tag">${esc(t.category)}</span><span class="tag benefit">${esc(t.benefit)}</span></div><h3>${esc(t.tool_name_ar)}</h3><p class="hook">${esc(t.viral_hook_3s)}</p><a class="btn" href="tools/${t.slug}/">استخدم الأداة مجانًا ←</a></div></article>`}
 function render(){const q=$('q').value.trim().toLowerCase(),c=catSel.value,s=$('sort').value;let list=TOOLS.filter(t=>(!c||t.category===c)&&(!q||JSON.stringify(t).toLowerCase().includes(q)));
 list.sort((a,b)=>s==='name'?a.tool_name_ar.localeCompare(b.tool_name_ar,'ar'):s==='cat'?a.category.localeCompare(b.category,'ar')||a.rank-b.rank:a.rank-b.rank);
-$('grid').innerHTML=list.map(card).join('');$('empty').style.display=list.length?'none':'block';$('count').textContent=fmt(list.length)+' أداة ظاهرة من '+fmt(TOOLS.length);
+$('grid').innerHTML=list.map((t,i)=>card(t,i)).join('');$('empty').style.display=list.length?'none':'block';$('count').innerHTML=numUnit(fmt(list.length),'أداة')+' ظاهرة من '+ltr(fmt(TOOLS.length));
 chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.cat===c))}
 $('q').addEventListener('input',render);catSel.addEventListener('change',render);$('sort').addEventListener('change',render);
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){catSel.value=b.dataset.cat;render()}});

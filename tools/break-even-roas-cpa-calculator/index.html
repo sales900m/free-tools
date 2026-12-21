@@ -15,15 +15,15 @@
 <main class="wrap"><div class="layout">
 <section class="card" id="tool-form"><h2>اعرف حد الخسارة قبل ما تصرف</h2><p class="sub">المشكلة إن الاحتفال بمبيعات الإعلان بيحصل من غير معرفة ROAS وCPA التعادل. دخّل هامشك الحقيقي بعد الشحن والمرتجعات، وشوف أقصى تكلفة اكتساب تقدر تتحملها.</p>
 <div class="presets" aria-label="أمثلة جاهزة">
-<button type="button" class="preset" onclick="preset(800,40,70,10,2)">مثال: طلب 800 جنيه</button>
+<button type="button" class="preset" onclick="preset(800,40,70,10,2)">مثال: طلب <bdi class="ltr" dir="ltr">800 جنيه</bdi></button>
 <button type="button" class="preset" onclick="preset(450,30,60,20,1.5)">هامش ضعيف ومرتجعات عالية</button>
 <button type="button" class="preset" onclick="preset(1500,55,80,5,3)">منتج قوي الهامش</button></div>
 <div class="form-grid">
 <div class="field"><label for="aov">متوسط قيمة الطلب (جنيه)</label><input id="aov" type="number" inputmode="decimal" min="0" step="any" value="800"></div>
 <div class="field"><label for="ship">شحن ورسوم / طلب (جنيه)</label><input id="ship" type="number" inputmode="decimal" min="0" step="any" value="70"><p class="hint">ما تتحمله أنت من شحن ورسوم تحصيل.</p></div>
-<div class="field"><label for="conv">معدل تحويل صفحة المنتج (٪)</label><input id="conv" type="number" inputmode="decimal" min="0" step="0.1" value="2"><p class="hint">طلبات ÷ زيارات الصفحة × ١٠٠.</p></div>
-<div class="field"><label for="margin">الهامش قبل الإعلان</label><div class="range-row"><input id="margin" type="range" min="5" max="90" step="1" value="40"><output id="margin-out" for="margin">٤٠٪</output></div><p class="hint">بعد تكلفة المنتج، قبل الشحن والإعلان.</p></div>
-<div class="field full"><label for="ret">نسبة المرتجعات</label><div class="range-row"><input id="ret" type="range" min="0" max="60" step="1" value="10"><output id="ret-out" for="ret">١٠٪</output></div></div>
+<div class="field"><label for="conv">معدل تحويل صفحة المنتج (%)</label><input id="conv" type="number" inputmode="decimal" min="0" step="0.1" value="2"><p class="hint">طلبات ÷ زيارات الصفحة × 100.</p></div>
+<div class="field"><label for="margin">الهامش قبل الإعلان</label><div class="range-row"><input id="margin" type="range" min="5" max="90" step="1" value="40"><output id="margin-out" for="margin"><bdi class="ltr" dir="ltr">40%</bdi></output></div><p class="hint">بعد تكلفة المنتج، قبل الشحن والإعلان.</p></div>
+<div class="field full"><label for="ret">نسبة المرتجعات</label><div class="range-row"><input id="ret" type="range" min="0" max="60" step="1" value="10"><output id="ret-out" for="ret"><bdi class="ltr" dir="ltr">10%</bdi></output></div></div>
 </div>
 <button type="button" class="btn" style="width:100%;margin-top:18px" onclick="calc()">احسب ROAS التعادل ←</button>
 <p class="small" style="margin-top:14px">🔒 تعمل الأداة بالكامل داخل متصفحك؛ أرقامك لا تُرفع إلى أي خادم.</p>
@@ -55,14 +55,14 @@
 <script>
 function setVal(id,v){const e=$(id);e.value=v;e.dispatchEvent(new Event('input'))}
 function preset(aov,margin,ship,ret,conv){setVal('aov',aov);setVal('margin',margin);setVal('ship',ship);setVal('ret',ret);setVal('conv',conv);calc()}
-syncRange('margin','margin-out','٪');syncRange('ret','ret-out','٪');
+syncRange('margin','margin-out','%');syncRange('ret','ret-out','%');
 function contribOf(aov,margin,ship,ret){let c=aov*margin/100-ship;c*=(1-ret/100);return c}
 function calc(){
   clearError();
   const aov=num('aov'),margin=num('margin'),ship=num('ship'),ret=num('ret'),conv=num('conv');
-  if(aov<=0||margin<=0||margin>=100||ship<0||ret<0||ret>=100||conv<=0||conv>100){const m='راجع الأرقام: قيمة الطلب والهامش والتحويل أكبر من صفر، والنسب أقل من ١٠٠٪، والشحن لا يكون سالبًا.';showError(m);toast(m);return}
+  if(aov<=0||margin<=0||margin>=100||ship<0||ret<0||ret>=100||conv<=0||conv>100){const m='راجع الأرقام: قيمة الطلب والهامش والتحويل أكبر من صفر، والنسب أقل من '+iso('100%')+'، والشحن لا يكون سالبًا.';showError(m);toast(m);return}
   const contrib=contribOf(aov,margin,ship,ret);
-  if(contrib<=0){const m='مساهمة الربح صفر أو سالبة: الهامش لا يغطي الشحن والرسوم بعد المرتجعات، فلا يوجد CPA إعلاني آمن. ارفع السعر/الهامش أو قلّل الشحن أولًا.';showError(m);toast(m);return}
+  if(contrib<=0){const m='مساهمة الربح صفر أو سالبة: الهامش لا يغطي الشحن والرسوم بعد المرتجعات، فلا يوجد '+iso('CPA')+' إعلاني آمن. ارفع السعر/الهامش أو قلّل الشحن أولًا.';showError(m);toast(m);return}
   const roas=aov/contrib;
   const maxCpc=contrib*conv/100;
   const beforeRet=aov*margin/100-ship;
@@ -71,30 +71,30 @@ function calc(){
     if(m<=0||m>=100)return '';
     const c=contribOf(aov,m,ship,ret);
     const cur=dm===0?' style="background:#ecfdf5;font-weight:800"':'';
-    if(c<=0)return `<tr${cur}><td>${fmt(m)}٪${dm===0?' (هامشك)':''}</td><td colspan="3" style="color:#be123c;font-weight:800">مساهمة سالبة — لا إعلان آمن</td></tr>`;
-    return `<tr${cur}><td>${fmt(m)}٪${dm===0?' (هامشك)':''}</td><td>${fmt(c)} جنيه</td><td style="font-weight:800">${fmt(aov/c,2)}x</td><td>${fmt(c*conv/100,2)} جنيه</td></tr>`;
+    if(c<=0)return `<tr${cur}><td>${pct(fmt(m))}${dm===0?' (هامشك)':''}</td><td colspan="3" style="color:#be123c;font-weight:800">مساهمة سالبة — لا إعلان آمن</td></tr>`;
+    return `<tr${cur}><td>${pct(fmt(m))}${dm===0?' (هامشك)':''}</td><td>${money(fmt(c))}</td><td style="font-weight:800">${numUnit(fmt(aov/c,2),'x')}</td><td>${money(fmt(c*conv/100,2))}</td></tr>`;
   }).join('');
   const html=`
-  ${gauge(contrib/aov*100,fmt(roas,2)+'x','ROAS التعادل — مساهمة '+fmt(contrib/aov*100,1)+'٪ من قيمة الطلب')}
+  ${gauge(contrib/aov*100,numUnit(fmt(roas,2),'x'),iso('ROAS')+' التعادل — مساهمة '+iso(fmt(contrib/aov*100,1)+'%')+' من قيمة الطلب')}
   <div class="stat-grid">
-    ${stat(fmt(contrib)+' جنيه','مساهمة الربح / طلب = أقصى CPA')}
-    ${stat(fmt(roas,2)+'x','ROAS التعادل')}
-    ${stat(fmt(maxCpc,2)+' جنيه','أقصى CPC عند تحويل '+fmt(conv,1)+'٪')}
-    ${stat(fmt(aov)+' جنيه','متوسط قيمة الطلب')}
+    ${stat(money(fmt(contrib)),'مساهمة الربح / طلب = أقصى '+ltr('CPA'))}
+    ${stat(numUnit(fmt(roas,2),'x'),ltr('ROAS')+' التعادل')}
+    ${stat(money(fmt(maxCpc,2)),'أقصى '+ltr('CPC')+' عند تحويل '+pct(fmt(conv,1)))}
+    ${stat(money(fmt(aov)),'متوسط قيمة الطلب')}
   </div>
   <h3>أشرطة التعادل: فين حد الخسارة؟</h3>
-  ${bar('قيمة الطلب (AOV)',100,fmt(aov)+' جنيه','blue')}
-  ${bar('هامش قبل الشحن والإعلان',margin,fmt(aov*margin/100)+' جنيه ('+fmt(margin)+'٪)','amber')}
-  ${bar('مساهمة بعد الشحن وقبل المرتجعات',beforeRet/aov*100,fmt(beforeRet)+' جنيه','violet')}
-  ${bar('أقصى CPA آمن بعد المرتجعات',contrib/aov*100,fmt(contrib)+' جنيه')}
-  ${bar('أقصى CPC من أقصى CPA',conv,fmt(maxCpc,2)+' جنيه عند تحويل '+fmt(conv,1)+'٪','coral')}
+  ${bar('قيمة الطلب ('+ltr('AOV')+')',100,money(fmt(aov)),'blue')}
+  ${bar('هامش قبل الشحن والإعلان',margin,money(fmt(aov*margin/100))+' ('+pct(fmt(margin))+')','amber')}
+  ${bar('مساهمة بعد الشحن وقبل المرتجعات',beforeRet/aov*100,money(fmt(beforeRet)),'violet')}
+  ${bar('أقصى '+ltr('CPA')+' آمن بعد المرتجعات',contrib/aov*100,money(fmt(contrib)))}
+  ${bar('أقصى '+ltr('CPC')+' من أقصى '+ltr('CPA'),conv,money(fmt(maxCpc,2))+' عند تحويل '+pct(fmt(conv,1)),'coral')}
   <h3>جدول حساسية الهامش</h3>
-  <div style="overflow-x:auto"><table><thead><tr><th>الهامش قبل الإعلان</th><th>أقصى CPA</th><th>ROAS التعادل</th><th>أقصى CPC</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <div class="callout info"><b>القاعدة العملية:</b> أي طلب تكلفة اكتسابه أعلى من ${fmt(contrib)} جنيه بيخسّرك، وأي حملة ROAS أقل من ${fmt(roas,2)}x بتاكل هامشك حتى لو لوحة الإعلانات مبسوطة بالمبيعات. راقب CPA الفعلي مقابل الحد ده، لا عدد الطلبات بس.</div>
-  <p><b>الخطوة الجاية:</b> قارن CPA حملتك الحالية بـ${fmt(contrib)} جنيه؛ لو أعلى، اشتغل على رفع قيمة الطلب (حزم/شحن مجاني مشروط) أو تحسين تحويل الصفحة قبل زيادة الميزانية — الجدول بيوريك حساسية كل نقطة هامش.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>الهامش قبل الإعلان</th><th>أقصى ${ltr('CPA')}</th><th>${ltr('ROAS')} التعادل</th><th>أقصى ${ltr('CPC')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="callout info"><b>القاعدة العملية:</b> أي طلب تكلفة اكتسابه أعلى من ${money(fmt(contrib))} بيخسّرك، وأي حملة ${ltr('ROAS')} أقل من ${numUnit(fmt(roas,2),'x')} بتاكل هامشك حتى لو لوحة الإعلانات مبسوطة بالمبيعات. راقب ${ltr('CPA')} الفعلي مقابل الحد ده، لا عدد الطلبات بس.</div>
+  <p><b>الخطوة الجاية:</b> قارن ${ltr('CPA')} حملتك الحالية بـ${money(fmt(contrib))}؛ لو أعلى، اشتغل على رفع قيمة الطلب (حزم/شحن مجاني مشروط) أو تحسين تحويل الصفحة قبل زيادة الميزانية — الجدول بيوريك حساسية كل نقطة هامش.</p>
   
   ${actionButtons('break-even-roas-cpa-calculator.txt')}`;
-  const plain=`حاسبة ROAS التعادل وأقصى CPA\nمتوسط قيمة الطلب: ${fmt(aov)} جنيه | هامش قبل الإعلان: ${fmt(margin)}٪ | شحن ورسوم: ${fmt(ship)} جنيه | مرتجعات: ${fmt(ret)}٪\nمساهمة الربح/طلب: ${fmt(contrib)} جنيه\nأقصى CPA: ${fmt(contrib)} جنيه\nROAS التعادل: ${fmt(roas,2)}x\nأقصى CPC عند تحويل ${fmt(conv,1)}٪: ${fmt(maxCpc,2)} جنيه\nتنبيه: تقديرات تخطيطية، لا ضمان لخفض التكلفة.`;
+  const plain=`حاسبة ROAS التعادل وأقصى CPA\nمتوسط قيمة الطلب: ${fmt(aov)} جنيه | هامش قبل الإعلان: ${fmt(margin)}% | شحن ورسوم: ${fmt(ship)} جنيه | مرتجعات: ${fmt(ret)}%\nمساهمة الربح/طلب: ${fmt(contrib)} جنيه\nأقصى CPA: ${fmt(contrib)} جنيه\nROAS التعادل: ${fmt(roas,2)}x\nأقصى CPC عند تحويل ${fmt(conv,1)}%: ${fmt(maxCpc,2)} جنيه\nتنبيه: تقديرات تخطيطية، لا ضمان لخفض التكلفة.`;
   showResult(html,plain);
 }
 setupCTA('break-even-roas-cpa-calculator');

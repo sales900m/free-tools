@@ -15,9 +15,9 @@
 <section class="card" id="tool-form">
 <h2>اكتشف عمر قطّك بالبشري وروتينه الأسبوعي</h2>
 <p class="sub">اسمها وعمرها وطول شعرها كفاية عشان نطلع لك مرحلتها العمرية وجدول لعب وتمشيط وليتر بسيط.</p>
-<div class="presets"><button class="preset" type="button" onclick="preset3(0,6)">كيتن ٦ شهور</button>
+<div class="presets"><button class="preset" type="button" onclick="preset3(0,6)">كيتن <bdi class="ltr" dir="ltr">6 شهور</bdi></button>
 <button class="preset" type="button" onclick="preset3(2,0)">سنتين</button>
-<button class="preset" type="button" onclick="preset3(12,0)">قطة كبيرة ١٢ سنة</button></div>
+<button class="preset" type="button" onclick="preset3(12,0)">قطة كبيرة <bdi class="ltr" dir="ltr">12 سنة</bdi></button></div>
 <div class="form-grid">
 <div class="field full"><label for="name">اسم القطة</label><input type="text" id="name" value="قطتي" maxlength="30"></div>
 <div class="field full"><label for="years">العمر بالسنوات</label><div class="range-row"><input type="range" id="years" min="0" max="20" step="1" value="2"><output id="years-out"></output></div></div>
@@ -39,8 +39,8 @@
 <a id="affiliate-cta" class="btn light" href="#">شوف الاختيار</a>
 <p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: لعبة/فرشاة/سجادة ليتر/نافورة ماء Amazon.eg عبر Amazon Associates Egypt.</p></section>
 <section class="block"><div class="section-head"><div><h2>كيف تعمل؟ أسئلة سريعة</h2></div></div>
-<div class="faq"><details><summary>تحويل عمر القطة للبشري دقيق؟</summary><p>ده تقريب تثقيفي شائع: أول سنة بحوالي ١٥ سنة بشرية، التانية بتضيف ٩، وكل سنة بعدها حوالي ٤. مش تقييم صحي ولا بيغني عن الطبيب البيطري.</p></details>
-<details><summary>ليه الشعر الطويل محتاج تمشيط أكتر؟</summary><p>الشعر الطويل بيتشابك أسرع، فالروتين بيقترح ٣-٤ مرات أسبوعيًا بدل مرة أو مرتين للشعر القصير، بجلسات قصيرة ولطيفة.</p></details>
+<div class="faq"><details><summary>تحويل عمر القطة للبشري دقيق؟</summary><p>ده تقريب تثقيفي شائع: أول سنة بحوالي <bdi class="ltr" dir="ltr">15 سنة بشرية</bdi>، التانية بتضيف <bdi class="ltr" dir="ltr">9</bdi>، وكل سنة بعدها حوالي <bdi class="ltr" dir="ltr">4</bdi>. مش تقييم صحي ولا بيغني عن الطبيب البيطري.</p></details>
+<details><summary>ليه الشعر الطويل محتاج تمشيط أكتر؟</summary><p>الشعر الطويل بيتشابك أسرع، فالروتين بيقترح <bdi class="ltr" dir="ltr">3-4 مرات أسبوعيًا</bdi> بدل مرة أو مرتين للشعر القصير، بجلسات قصيرة ولطيفة.</p></details>
 <details><summary>الروتين ده بديل عن زيارة البيطري؟</summary><p>أبدًا. الروتين للعب والتمشيط والليتر والماء بس. أي عرض أو تغيّر في الأكل أو النشاط يستاهل استشارة طبيب بيطري.</p></details></div></section>
 <section class="block related-wrap"><div class="section-head"><div><h2>أدوات ذات صلة</h2></div></div>
 <div id="related" class="related-grid"></div></section>
@@ -63,13 +63,13 @@ const human=age<1?age*15:age<2?15+(age-1)*9:24+(age-2)*4;
 const stage=age<1?'صغيرة':age<7?'بالغة شابة':age<11?'بالغة ناضجة':'كبيرة السن';
 const desc=age<1?'طاقة ولعب واكتشاف طول اليوم، وروتين ثابت بيطمنها.':age<7?'في عز نشاطها: لعب تفاعلي يومي بيفرّغ طاقتها.':age<11?'أهدى وأكثر روتينًا، وحافظ على اللعب والمتابعة المنتظمة.':'تحتاج راحة وروتين هادي ومتابعة أقرب مع البيطري.';
 const brush=hair=='طويل'?['السبت','الاثنين','الأربعاء','الجمعة']:['السبت','الثلاثاء'];
-const brushTxt=hair=='طويل'?'٣-٤ مرات أسبوعيًا':'مرة-مرتين أسبوعيًا';
+const brushTxt=hair=='طويل'?'3-4 مرات أسبوعيًا':'مرة-مرتين أسبوعيًا';const brushHtml=hair=='طويل'?range(3,4,'مرات أسبوعيًا'):brushTxt;
 const week=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
-let html=`<div class="hero-num"><div class="num">${fmt(human)} سنة بشرية</div><div class="lbl">${esc(name)} — مرحلة: ${stage} (تقريب تثقيفي)</div></div>`;
-html+=`<div class="stat-grid">${stat(fmt(age,1)+' سنة','عمرها الحقيقي')}${stat(stage,'المرحلة العمرية')}${stat(brushTxt,'تمشيط شعر '+esc(hair))}</div>`;
+let html=`<div class="hero-num"><div class="num">${numUnit(fmt(human),'سنة بشرية')}</div><div class="lbl">${esc(name)} — مرحلة: ${stage} (تقريب تثقيفي)</div></div>`;
+html+=`<div class="stat-grid">${stat(numUnit(fmt(age,1),'سنة'),'عمرها الحقيقي')}${stat(stage,'المرحلة العمرية')}${stat(brushHtml,'تمشيط شعر '+esc(hair))}</div>`;
 html+=`<div class="callout good">${desc}</div>`;
 html+='<h3 style="margin:18px 0 10px">روتينها الأسبوعي</h3><div class="timeline">';
-html+=week.map((d,i)=>{const tasks=['لعب تفاعلي','تنظيف ليتر','ماء نظيف'];if(brush.includes(d))tasks.push('تمشيط');return `<div class="tl"><div class="tl-dot">${fmt(i+1)}</div><div><b>${d}</b><span>${tasks.join(' • ')}</span></div></div>`}).join('');
+html+=week.map((d,i)=>{const tasks=['لعب تفاعلي','تنظيف ليتر','ماء نظيف'];if(brush.includes(d))tasks.push('تمشيط');return `<div class="tl"><div class="tl-dot">${ltr(fmt(i+1))}</div><div><b>${d}</b><span>${tasks.join(' • ')}</span></div></div>`}).join('');
 html+='</div>';
 html+=`<div class="callout info">الخطوة الجاية: ثبّت وقت لعب يومي قصير وعلّم أيام التمشيط في تقويمك. ده مش تقييم صحي؛ استشر طبيبًا بيطريًا عند أي عرض.</div>`;
 html+=actionButtons('cat-age-care-routine.txt');

@@ -29,10 +29,10 @@
 <div class="form-grid">
 <div class="field full"><label for="cv">نص الـCV بتاعك</label>
 <textarea id="cv" rows="8" placeholder="الصق سيرتك الذاتية هنا: المسمى، الخبرات، المهارات، الأدوات…" oninput="countWords()"></textarea>
-<p class="hint" id="cv-count">٠ كلمة</p></div>
+<p class="hint" id="cv-count"><bdi class="ltr" dir="ltr">0 كلمة</bdi></p></div>
 <div class="field full"><label for="job">نص إعلان الوظيفة</label>
 <textarea id="job" rows="8" placeholder="الصق إعلان الوظيفة كاملًا: المتطلبات والمهارات والمسؤوليات…" oninput="countWords()"></textarea>
-<p class="hint" id="job-count">٠ كلمة</p></div>
+<p class="hint" id="job-count"><bdi class="ltr" dir="ltr">0 كلمة</bdi></p></div>
 </div>
 <button class="btn teal" type="button" style="width:100%;margin-top:18px" onclick="calc()">احسب نسبة المطابقة ←</button>
 <p class="small">🔒 خصوصيتك: النصان يتحللان داخل متصفحك فقط؛ لا يُرفع الـCV ولا الإعلان إلى أي خادم.</p>
@@ -83,30 +83,30 @@ job:'مطلوب أخصائي تسويق رقمي لإدارة حملات إعل�
 support:{cv:'ممثل خدمة عملاء بخبرة سنتين في الرد على المكالمات والبريد الإلكتروني والمحادثة المباشرة، مهارات تواصل ممتازة بالعربية، وحل المشكلات واستخدام أنظمة CRM ومتابعة الشكاوى حتى الحل.',
 job:'مطلوب ممثل خدمة عملاء للرد على المكالمات والبريد الإلكتروني والمحادثة المباشرة، خبرة في أنظمة CRM وZendesk، مهارات تواصل ممتازة بالعربية والإنجليزية، وحل المشكلات وتحقيق مؤشرات رضا العملاء CSAT.'}};
 function preset(k){clearError();if(k==='clear'){$('cv').value='';$('job').value=''}else{$('cv').value=EXAMPLES[k].cv;$('job').value=EXAMPLES[k].job}countWords();if(k!=='clear')calc()}
-function countWords(){const n=id=>{const v=$(id).value.trim();return v?v.split(/\s+/).length:0};$('cv-count').textContent=fmt(n('cv'))+' كلمة';$('job-count').textContent=fmt(n('job'))+' كلمة'}
+function countWords(){const n=id=>{const v=$(id).value.trim();return v?v.split(/\s+/).length:0};$('cv-count').innerHTML=numUnit(n('cv'),'كلمة');$('job-count').innerHTML=numUnit(n('job'),'كلمة')}
 function words(s){let stop=new Set('the and for with you will our are this that من إلى في على أن ما لا هو هي مع عن عند بعد قبل خبرة عمل وظيفة'.split(' '));return [...new Set(s.toLowerCase().match(/[a-z][a-z+#.-]{2,}|[؀-ۿ]{3,}/g)||[])].filter(w=>!stop.has(w))}
 function tags(list,cls){return list.length?`<div class="tags">${list.slice(0,30).map(w=>`<span class="tag ${cls}">${esc(w)}</span>`).join('')}</div>`:'<p class="small">— لا شيء هنا —</p>'}
 function calc(){clearError();let cv=$('cv').value.toLowerCase().trim(),job=words($('job').value);
 if(!cv){showError('الصق نص الـCV الأول عشان نقارنه بالإعلان.');return}
 if(!job.length){showError('الصق نص إعلان الوظيفة الأول — محتاجين كلماته المفتاحية.');return}
 let found=job.filter(w=>cv.includes(w)),missing=job.filter(w=>!cv.includes(w));
-let pct=Math.round(found.length/job.length*100);
-let verdict=pct>=75?['good','مطابقة قوية: سيرتك تتكلم لغة الإعلان. راجع الناقص القليل وأضف الحقيقي منه فقط.']:pct>=50?['info','مطابقة متوسطة: الأساس موجود، لكن كلمات مهمة ناقصة قد تُسقطك في الفرز الأول.']:pct>=30?['','مطابقة ضعيفة: الـCV عام أكثر من اللازم لهذه الوظيفة. خصّصه قبل الإرسال.']:['bad','مطابقة منخفضة جدًا: إما الوظيفة بعيدة عن خبرتك، أو سيرتك لا تذكر مهاراتك بصياغة الإعلان.'];
-let tips=[missing.length?`ابدأ بأهم الناقص: ${missing.slice(0,5).join('، ')} — أضف ما ينطبق عليك فعلًا في قسم المهارات وضمن خبراتك.`:'كل كلمات الإعلان موجودة تقريبًا؛ ركّز الآن على الإنجازات والأرقام.',
+let pctVal=Math.round(found.length/job.length*100);
+let verdict=pctVal>=75?['good','مطابقة قوية: سيرتك تتكلم لغة الإعلان. راجع الناقص القليل وأضف الحقيقي منه فقط.']:pctVal>=50?['info','مطابقة متوسطة: الأساس موجود، لكن كلمات مهمة ناقصة قد تُسقطك في الفرز الأول.']:pctVal>=30?['','مطابقة ضعيفة: الـCV عام أكثر من اللازم لهذه الوظيفة. خصّصه قبل الإرسال.']:['bad','مطابقة منخفضة جدًا: إما الوظيفة بعيدة عن خبرتك، أو سيرتك لا تذكر مهاراتك بصياغة الإعلان.'];
+let tips=[missing.length?`ابدأ بأهم الناقص: ${esc(missing.slice(0,5).join('، '))} — أضف ما ينطبق عليك فعلًا في قسم المهارات وضمن خبراتك.`:'كل كلمات الإعلان موجودة تقريبًا؛ ركّز الآن على الإنجازات والأرقام.',
 'طابق المسمى الوظيفي في عنوان سيرتك مع مسمى الإعلان إن كان يصف دورك فعلًا.',
-'اربط كل مهارة بفعل إنجاز ورقم: «زدت المبيعات ٤٠٪» أقوى من «مسؤول عن التسويق».',
+`اربط كل مهارة بفعل إنجاز ورقم: «زدت المبيعات ${pct(40)}» أقوى من «مسؤول عن التسويق».`,
 'لا تحشو كلمات لا تملكها؛ المقابلة تكشف الحشو أسرع من أي نظام فرز.'];
-let html=`${gauge(pct,fmt(pct)+'%','نسبة تطابق الكلمات')}
-<div class="stat-grid">${stat(fmt(found.length),'كلمة موجودة')}${stat(fmt(missing.length),'كلمة ناقصة')}${stat(fmt(job.length),'كلمة في الإعلان')}</div>
-${bar('تغطية كلمات الإعلان',pct,fmt(pct)+'%',pct>=50?'':'coral')}
+let html=`${gauge(pctVal,pct(pctVal),'نسبة تطابق الكلمات')}
+<div class="stat-grid">${stat(numUnit(found.length,'كلمة'),'موجودة')}${stat(numUnit(missing.length,'كلمة'),'ناقصة')}${stat(numUnit(job.length,'كلمة'),'في الإعلان')}</div>
+${bar('تغطية كلمات الإعلان',pctVal,pct(pctVal),pctVal>=50?'':'coral')}
 <h3 style="margin:16px 0 8px">✓ موجود في سيرتك</h3>${tags(found,'')}
 <h3 style="margin:16px 0 8px">✕ ناقص — راجعه</h3>${tags(missing,'money')}
 <div class="callout ${verdict[0]}"><b>قراءة النتيجة:</b> ${verdict[1]}</div>
 <h3 style="margin:16px 0 8px">اقتراحات تحسين</h3>
-<div class="check-list">${tips.map(t=>`<label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done',this.checked)"><span>${esc(t)}</span></label>`).join('')}</div>
-<p class="small" style="margin-top:14px">الخطوة التالية: عدّل نسخة مخصصة لهذه الوظيفة فقط، ثم أعد الفحص حتى تتجاوز ٧٥٪ دون حشو كاذب. نصوصك لم تغادر متصفحك.</p>
+<div class="check-list">${tips.map(t=>`<label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done',this.checked)"><span>${t}</span></label>`).join('')}</div>
+<p class="small" style="margin-top:14px">الخطوة التالية: عدّل نسخة مخصصة لهذه الوظيفة فقط، ثم أعد الفحص حتى تتجاوز ${pct(75)} دون حشو كاذب. نصوصك لم تغادر متصفحك.</p>
 ${actionButtons('cv-job-match.txt')}`;
-let plain=`نسبة تطابق الكلمات: ${pct}% (${found.length}/${job.length})\nموجود: ${found.slice(0,30).join('، ')||'—'}\nناقص راجعه: ${missing.slice(0,30).join('، ')||'—'}\n${verdict[1]}\nأضف فقط مهارات حقيقية عندك بصياغة الإعلان، مع أفعال إنجاز وأرقام.`;
+let plain=`نسبة تطابق الكلمات: ${iso(pctVal+'%')} (${iso(found.length+'/'+job.length)})\nموجود: ${found.slice(0,30).join('، ')||'—'}\nناقص راجعه: ${missing.slice(0,30).join('، ')||'—'}\n${verdict[1]}\nأضف فقط مهارات حقيقية عندك بصياغة الإعلان، مع أفعال إنجاز وأرقام.`;
 showResult(html,plain)}
 setupCTA('cv-job-match-checker');renderRelated('cv-job-match-checker');countWords();
 </script></body></html>

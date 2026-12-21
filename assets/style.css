@@ -97,3 +97,20 @@ thead,tbody,tr{width:100%}
  th,td{padding:9px 7px;font-size:14px;white-space:nowrap}
  .topbar-in{padding:9px 0}.brand{font-size:17px}.brand-mark{width:36px;height:36px}
 }
+/* QC fixes round 2 2026-12-21 */
+.btn.teal{background:linear-gradient(135deg,#0b6e63,#1d4ed8);color:#fff}
+.ar-file .ar-file-btn,.ar-file .btn{color:#fff;background:linear-gradient(135deg,#0b6e63,#1d4ed8);box-shadow:0 10px 24px rgba(11,110,99,.35)}
+.card-media{background:linear-gradient(135deg,#134e4a,#2563eb 55%,#fb923c)}
+.cat-card{background:linear-gradient(135deg,#134e4a,#2563eb 55%,#fb923c)}
+.related img{background:linear-gradient(135deg,#134e4a,#2563eb 55%,#fb923c)}
+.tool-hero{background:linear-gradient(135deg,#0b2a4a,#134e4a 60%,#7c2d12)}
+.ar-date{grid-template-columns:.85fr 1.45fr 1.15fr}
+.ar-date-part{min-width:0}
+.ar-date-part select{min-width:0;padding:13px 8px;text-align:center;font-variant-numeric:tabular-nums}
+.ar-date-part:last-child select{min-width:92px}
+@media(max-width:640px){.ar-date{grid-template-columns:.8fr 1.35fr 1.2fr;gap:7px}.ar-date-part select{padding:12px 4px}.ar-date-part:last-child select{min-width:84px}}
+.tool-hero h1,.tool-card h3{text-wrap:balance}
+.nowrap{white-space:nowrap}
+html{scroll-padding-top:92px}
+section.block,.result-card,.card,#tools,#categories,#how,#faq,[id]{scroll-margin-top:92px}
+.preset{unicode-bidi:plaintext}

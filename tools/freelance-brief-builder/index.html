@@ -74,7 +74,7 @@
 <div class="section-head"><div><h2>كيف تعمل؟ وأسئلة شائعة</h2><p>خمس دقائق بريف واضح توفّر أسبوعًا من التعديلات.</p></div></div>
 <div class="faq">
 <details><summary>ليه البريف مهم قبل طلب عروض الأسعار؟</summary><p>لأن الفريلانسر يسعّر ما فهمه؛ فإذا كان الطلب غامضًا جاءت العروض متباينة وغير قابلة للمقارنة، وظهرت التكاليف لاحقًا في صورة تعديلات إضافية.</p></details>
-<details><summary>نطاق الميزانية ده سعر السوق؟</summary><p>لا، هو نطاق تفاوض إرشادي حول ميزانيتك أنت (من ٨٠٪ إلى ١٣٠٪ منها) يساعدك على قبول عرض أو رفضه. السعر الفعلي يحدده نطاق العمل وخبرة المنفّذ.</p></details>
+<details><summary>نطاق الميزانية ده سعر السوق؟</summary><p>لا، هو نطاق تفاوض إرشادي حول ميزانيتك أنت (من <bdi class="ltr" dir="ltr">80%</bdi> إلى <bdi class="ltr" dir="ltr">130%</bdi> منها) يساعدك على قبول عرض أو رفضه. السعر الفعلي يحدده نطاق العمل وخبرة المنفّذ.</p></details>
 <details><summary>إيه الأسئلة اللي لازم أتفق عليها قبل البدء؟</summary><p>عدد جولات التعديلات، حقوق الاستخدام التجاري، صيغ الملفات النهائية وملفات المصدر، ومواعيد التسليمات المرحلية والدفعات.</p></details>
 </div>
 </section>
@@ -94,7 +94,7 @@
 <script src="../../assets/tools-data.js"></script>
 <script src="../../assets/shared.js"></script>
 <script>
-const DURATIONS={'هوية بصرية ولوجو':'٣–٧ أيام','فيديو قصير':'٢–٥ أيام','تصاميم سوشيال ميديا':'٢–٤ أيام','كتابة محتوى':'٢–٥ أيام','موقع':'٧–٢١ يومًا'};
+const DURATIONS={'هوية بصرية ولوجو':[3,7,'أيام'],'فيديو قصير':[2,5,'أيام'],'تصاميم سوشيال ميديا':[2,4,'أيام'],'كتابة محتوى':[2,5,'أيام'],'موقع':[7,21,'يومًا']};
 const EXAMPLES={
 logo:{service:'هوية بصرية ولوجو',goal:'إطلاق هوية مقهى مختص جديد تجذب شباب الجامعة',aud:'طلاب وشباب 18-30 في مدينة جامعية',style:'بسيط ودافئ، ألوان ترابية، خط عربي واضح',deliv:'3 مفاهيم لوجو + نسخ ألوان وأبيض/أسود + ملفات AI وPNG وSVG + دليل استخدام صفحة واحدة',budget:150,urgency:'عادي'},
 video:{service:'فيديو قصير',goal:'فيديو إعلاني 30 ثانية يزيد طلبات منتج عناية بالبشرة',aud:'سيدات مصر 25-40 مهتمات بالعناية الطبيعية',style:'إيقاع سريع، لقطات قبل/بعد، نصوص عربية كبيرة على الشاشة',deliv:'فيديو عمودي 9:16 بجودة 1080 + نسخة مربعة + ملف الترجمة',budget:80,urgency:'مستعجل'},
@@ -106,23 +106,25 @@ let service=$('service').value,goal=$('goal').value.trim(),aud=$('aud').value.tr
 if(!goal){showError('اكتب هدف المشروع الأول — ده أهم سطر في البريف.');return}
 if(!deliv){showError('حدّد التسليمات بالضبط عشان العروض تكون قابلة للمقارنة.');return}
 if(budget<=0){showError('حدّد ميزانية تقريبية أكبر من صفر.');return}
-let low=Math.round(budget*0.8),high=Math.round(budget*1.3),duration=DURATIONS[service]||'يُتفق عليها';
+let low=Math.round(budget*0.8),high=Math.round(budget*1.3),dur=DURATIONS[service];
+let durationHtml=dur?range(dur[0],dur[1],dur[2]):'يُتفق عليها';
+let durationPlain=dur?iso(dur[0]+'–'+dur[1]+' '+dur[2]):'يُتفق عليها';
 let deadlineTxt='يُتفق عليه',daysLeft=null;
 if($('deadline').value){let d=new Date($('deadline').value+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);daysLeft=Math.round((d-t)/86400000);
-deadlineTxt=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+deadlineTxt=d.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 let brief=`بريف مشروع: ${service}
 الهدف: ${goal}
 الجمهور المستهدف: ${aud||'يُحدَّد مع المنفّذ'}
 الأسلوب/أمثلة تعجبني: ${style||'مفتوح لاقتراحات المنفّذ مع أمثلة'}
 التسليمات المطلوبة: ${deliv}
-الموعد النهائي: ${deadlineTxt}
+الموعد النهائي: ${daysLeft!==null?iso(deadlineTxt):deadlineTxt}
 درجة الاستعجال: ${urgency}
-ميزانية تقريبية: $${fmt(budget)} (نطاق إرشادي $${fmt(low)}–$${fmt(high)}، لا عرض سعر)
-مدة تنفيذ إرشادية: ${duration}
+ميزانية تقريبية: ${iso('$'+fmt(budget))} (نطاق إرشادي ${iso('$'+fmt(low)+'–$'+fmt(high))}، لا عرض سعر)
+مدة تنفيذ إرشادية: ${durationPlain}
 أسئلة قبل البدء: عدد جولات التعديلات؟ حقوق الاستخدام التجاري؟ صيغ الملفات وملفات المصدر؟ مواعيد التسليمات المرحلية والدفعات؟`;
 let warn=daysLeft!==null&&daysLeft<0?`<div class="callout bad"><b>انتبه:</b> الموعد النهائي الذي اخترته في الماضي — عدّله قبل إرسال البريف.</div>`
-:daysLeft!==null&&daysLeft<=3?`<div class="callout"><b>موعد ضاغط:</b> متبقٍ ${fmt(daysLeft)} يوم فقط؛ توقّع سعر استعجال أو قلّص التسليمات.</div>`:'';
-let html=`<div class="stat-grid">${stat('$'+fmt(low)+'–$'+fmt(high),'نطاق ميزانية إرشادي')}${stat(duration,'مدة تنفيذ إرشادية')}${stat(daysLeft===null?'يُتفق عليه':fmt(daysLeft)+' يوم','حتى الموعد النهائي')}</div>
+:daysLeft!==null&&daysLeft<=3?`<div class="callout"><b>موعد ضاغط:</b> متبقٍ ${numUnit(daysLeft,'يوم')} فقط؛ توقّع سعر استعجال أو قلّص التسليمات.</div>`:'';
+let html=`<div class="stat-grid">${stat(range('$'+fmt(low),'$'+fmt(high)),'نطاق ميزانية إرشادي')}${stat(durationHtml,'مدة تنفيذ إرشادية')}${stat(daysLeft===null?'يُتفق عليه':numUnit(daysLeft,'يوم'),'حتى الموعد النهائي')}</div>
 ${warn}
 <h3 style="margin:8px 0">البريف المنسق — جاهز للإرسال</h3>
 <pre style="white-space:pre-wrap;background:#f8fbff;border:1px solid #e2eaf6;border-radius:18px;padding:18px;font-family:inherit;line-height:1.9;margin:0">${esc(brief)}</pre>
@@ -130,6 +132,8 @@ ${warn}
 <p class="small">الخطوة التالية: انسخ البريف وابعه لثلاثة فريلانسرز على الأقل، وقارن العروض على نفس التسليمات.</p>
 ${actionButtons('freelance-brief.txt')}`;
 showResult(html,brief)}
-bindChoices('service-choices','service');syncRange('budget','budget-out',' $');
+bindChoices('service-choices','service');
+function syncBudget(){const f=()=>{$('budget-out').innerHTML=ltr('$'+fmt(num('budget')))};$('budget').addEventListener('input',f);f()}
+syncBudget();
 setupCTA('freelance-brief-builder');renderRelated('freelance-brief-builder');
 </script></body></html>

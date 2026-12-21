@@ -15,14 +15,14 @@
 <main class="wrap"><div class="layout">
 <section class="card" id="tool-form"><h2>سعّر من الصافي اللي عايزه يوصلك</h2><p class="sub">المشكلة إن التسعير بيتم من غير حساب الساعات غير المفوترة والمراجعات والعمولة والسحب، فيقل الصافي. ابدأ من الصافي المستهدف وخلّي الحاسبة ترجع بيك لسعر العميل.</p>
 <div class="presets" aria-label="أمثلة جاهزة">
-<button type="button" class="preset" onclick="preset(100,10,10,3)">مثال: صافي 100 دولار</button>
-<button type="button" class="preset" onclick="preset(250,18,20,3)">تصميم: صافي 250 دولار</button>
-<button type="button" class="preset" onclick="preset(60,6,10,5)">كتابة: صافي 60 دولار</button></div>
+<button type="button" class="preset" onclick="preset(100,10,10,3)">مثال: صافي <bdi class="ltr" dir="ltr">100 دولار</bdi></button>
+<button type="button" class="preset" onclick="preset(250,18,20,3)">تصميم: صافي <bdi class="ltr" dir="ltr">250 دولار</bdi></button>
+<button type="button" class="preset" onclick="preset(60,6,10,5)">كتابة: صافي <bdi class="ltr" dir="ltr">60 دولار</bdi></button></div>
 <div class="form-grid">
 <div class="field"><label for="target">الصافي المستهدف (دولار)</label><input id="target" type="number" inputmode="decimal" min="0" step="any" value="100"><p class="hint">اللي عايزه يوصلك في جيبك فعلًا.</p></div>
 <div class="field"><label for="hours">ساعات التنفيذ والمراجعات</label><input id="hours" type="number" inputmode="decimal" min="0" step="any" value="10"><p class="hint">شامل الاجتماعات والتعديلات غير المفوترة.</p></div>
-<div class="field"><label for="platform">عمولة المنصة</label><div class="range-row"><input id="platform" type="range" min="0" max="30" step="1" value="10"><output id="platform-out" for="platform">١٠٪</output></div></div>
-<div class="field"><label for="withdraw">رسوم السحب</label><div class="range-row"><input id="withdraw" type="range" min="0" max="15" step="1" value="3"><output id="withdraw-out" for="withdraw">٣٪</output></div><p class="hint">تحقق من نسب منصتك ووسيلة سحبك الحالية؛ النسب قابلة للتعديل.</p></div>
+<div class="field"><label for="platform">عمولة المنصة</label><div class="range-row"><input id="platform" type="range" min="0" max="30" step="1" value="10"><output id="platform-out" for="platform"><bdi class="ltr" dir="ltr">10%</bdi></output></div></div>
+<div class="field"><label for="withdraw">رسوم السحب</label><div class="range-row"><input id="withdraw" type="range" min="0" max="15" step="1" value="3"><output id="withdraw-out" for="withdraw"><bdi class="ltr" dir="ltr">3%</bdi></output></div><p class="hint">تحقق من نسب منصتك ووسيلة سحبك الحالية؛ النسب قابلة للتعديل.</p></div>
 </div>
 <button type="button" class="btn" style="width:100%;margin-top:18px" onclick="calc()">احسب سعر العميل ←</button>
 <p class="small" style="margin-top:14px">🔒 تعمل الأداة بالكامل داخل متصفحك؛ أرقامك لا تُرفع إلى أي خادم.</p>
@@ -40,7 +40,7 @@
 <div class="faq">
 <details><summary>ليه السعر اللي أطلبه أكبر من الصافي اللي عايزه؟</summary><p>لأن عمولة المنصة بتتخصم من سعر العميل الأول، وبعدين رسوم السحب بتتخصم من الباقي. الحاسبة بتعكس الخصمين: بتقسم صافيك المستهدف على ما يتبقى بعد النسبتين، فتطلع بالسعر اللي لو اتخصم منه يوصلك هدفك بالضبط.</p></details>
 <details><summary>إيه سعر ساعتي الفعلي الصافي؟</summary><p>هو صافيك المستهدف مقسومًا على كل ساعاتك الحقيقية شاملة المراجعات والاجتماعات. لو الرقم أقل من حدك الأدنى، فالمشكلة مش العمولة بس — إما ترفع الصافي المستهدف أو تقلل نطاق العمل والساعات.</p></details>
-<details><summary>هل أقرّب السعر المقترح لأقرب ٥ دولارات؟</summary><p>التقريب لأعلى لأقرب ٥ دولارات بيخلي العرض شكله أنضف وبيحمي صافيك من فروق التقريب. الباقات المقترحة (أساسية/قياسية/مميزة) مبنية على نفس النسب، وعدّل نطاق كل باقة قبل إرسالها.</p></details>
+<details><summary>هل أقرّب السعر المقترح لأقرب 5 دولارات؟</summary><p>التقريب لأعلى لأقرب 5 دولارات بيخلي العرض شكله أنضف وبيحمي صافيك من فروق التقريب. الباقات المقترحة (أساسية/قياسية/مميزة) مبنية على نفس النسب، وعدّل نطاق كل باقة قبل إرسالها.</p></details>
 </div></section>
 
 <section class="block related-wrap"><div class="section-head"><div><h2>أدوات ذات صلة</h2><p>كمّل حسابات مشروعك بأدوات المال والأعمال.</p></div></div><div id="related" class="related-grid"></div></section>
@@ -54,11 +54,11 @@
 <script>
 function setVal(id,v){const e=$(id);e.value=v;e.dispatchEvent(new Event('input'))}
 function preset(target,hours,platform,withdraw){setVal('target',target);setVal('hours',hours);setVal('platform',platform);setVal('withdraw',withdraw);calc()}
-syncRange('platform','platform-out','٪');syncRange('withdraw','withdraw-out','٪');
+syncRange('platform','platform-out','%');syncRange('withdraw','withdraw-out','%');
 function calc(){
   clearError();
   const target=num('target'),hours=num('hours'),platform=num('platform'),withdraw=num('withdraw');
-  if(target<=0||hours<=0||platform<0||platform>=100||withdraw<0||withdraw>=100){const m='راجع الأرقام: الصافي والساعات أكبر من صفر، والعمولة ورسوم السحب أقل من ١٠٠٪.';showError(m);toast(m);return}
+  if(target<=0||hours<=0||platform<0||platform>=100||withdraw<0||withdraw>=100){const m='راجع الأرقام: الصافي والساعات أكبر من صفر، والعمولة ورسوم السحب أقل من '+iso('100%')+'.';showError(m);toast(m);return}
   const gross=target/((1-platform/100)*(1-withdraw/100));
   const suggested=Math.ceil(gross/5)*5;
   const platFee=gross*platform/100;
@@ -66,27 +66,27 @@ function calc(){
   const hourlyNet=target/hours;
   const hourlyGross=gross/hours;
   const packs=[['أساسية',gross,target],['قياسية',gross*1.5,target*1.5],['مميزة',gross*2.2,target*2.2]].map(r=>
-    `<tr><td>${r[0]}</td><td style="font-weight:800">$${fmt(r[1])}</td><td>$${fmt(r[2])}</td></tr>`).join('');
+    `<tr><td>${r[0]}</td><td style="font-weight:800">${ltr('$'+fmt(r[1]))}</td><td>${ltr('$'+fmt(r[2]))}</td></tr>`).join('');
   const html=`
-  <div class="hero-num"><div class="lbl">🧾 السعر الذي تطلبه من العميل</div><div class="num">$${fmt(gross,2)}</div><div class="lbl">سعر مقترح مقرّب لأعلى: <b>$${fmt(suggested)}</b> ليصلك صافي $${fmt(target)}</div></div>
+  <div class="hero-num"><div class="lbl">🧾 السعر الذي تطلبه من العميل</div><div class="num">${ltr('$'+fmt(gross,2))}</div><div class="lbl">سعر مقترح مقرّب لأعلى: <b>${ltr('$'+fmt(suggested))}</b> ليصلك صافي ${ltr('$'+fmt(target))}</div></div>
   <div class="stat-grid">
-    ${stat('$'+fmt(hourlyNet,2),'سعر ساعتك الفعلي الصافي / ساعة')}
-    ${stat('$'+fmt(hourlyGross,2),'سعر الساعة قبل الخصومات')}
-    ${stat(fmt(hours)+' ساعة','تنفيذ ومراجعات محسوبة')}
-    ${stat('$'+fmt(platFee+wdFee,2),'إجمالي الخصومات')}
+    ${stat(ltr('$'+fmt(hourlyNet,2)),'سعر ساعتك الفعلي الصافي / ساعة')}
+    ${stat(ltr('$'+fmt(hourlyGross,2)),'سعر الساعة قبل الخصومات')}
+    ${stat(numUnit(fmt(hours),'ساعة'),'تنفيذ ومراجعات محسوبة')}
+    ${stat(ltr('$'+fmt(platFee+wdFee,2)),'إجمالي الخصومات')}
   </div>
   <h3>تفكيك سعر العميل بصريًا</h3>
-  ${bar('صافيك المستهدف',target/gross*100,'$'+fmt(target)+' ('+fmt(target/gross*100,1)+'٪)')}
-  ${bar('عمولة المنصة ('+fmt(platform)+'٪)',platFee/gross*100,'$'+fmt(platFee,2),'coral')}
-  ${bar('رسوم السحب ('+fmt(withdraw)+'٪)',wdFee/gross*100,'$'+fmt(wdFee,2),'amber')}
-  ${bar('ساعاتك مقابل صافيك',Math.min(100,hours*4),fmt(hours)+' ساعة = $'+fmt(hourlyNet,2)+'/ساعة صافي','blue')}
+  ${bar('صافيك المستهدف',target/gross*100,ltr('$'+fmt(target))+' ('+pct(fmt(target/gross*100,1))+')')}
+  ${bar('عمولة المنصة ('+pct(fmt(platform))+')',platFee/gross*100,ltr('$'+fmt(platFee,2)),'coral')}
+  ${bar('رسوم السحب ('+pct(fmt(withdraw))+')',wdFee/gross*100,ltr('$'+fmt(wdFee,2)),'amber')}
+  ${bar('ساعاتك مقابل صافيك',Math.min(100,hours*4),numUnit(fmt(hours),'ساعة')+' = '+ltr('$'+fmt(hourlyNet,2)+'/ساعة')+' صافي','blue')}
   <h3>باقات مقترحة بنفس النسب</h3>
   <div style="overflow-x:auto"><table><thead><tr><th>الباقة</th><th>سعر العميل</th><th>صافيك التقريبي</th></tr></thead><tbody>${packs}</tbody></table></div>
-  <div class="callout info"><b>لو طلبت $${fmt(target)} بس</b> هيوصلك حوالي $${fmt(target*(1-platform/100)*(1-withdraw/100),2)} بعد خصم عمولة ${fmt(platform)}٪ وسحب ${fmt(withdraw)}٪ — يعني ناقص $${fmt(target-target*(1-platform/100)*(1-withdraw/100),2)} من هدفك. عشان كده اطلب $${fmt(suggested)}.</div>
-  <p><b>الخطوة الجاية:</b> ابعت العرض بالسعر المقترح $${fmt(suggested)} مع نطاق عمل وعدد مراجعات واضحين، وتحقق من نسب منصتك الحالية قبل الإرسال؛ النسب قابلة للتعديل في الحاسبة.</p>
+  <div class="callout info"><b>لو طلبت ${ltr('$'+fmt(target))} بس</b> هيوصلك حوالي ${ltr('$'+fmt(target*(1-platform/100)*(1-withdraw/100),2))} بعد خصم عمولة ${pct(fmt(platform))} وسحب ${pct(fmt(withdraw))} — يعني ناقص ${ltr('$'+fmt(target-target*(1-platform/100)*(1-withdraw/100),2))} من هدفك. عشان كده اطلب ${ltr('$'+fmt(suggested))}.</div>
+  <p><b>الخطوة الجاية:</b> ابعت العرض بالسعر المقترح ${ltr('$'+fmt(suggested))} مع نطاق عمل وعدد مراجعات واضحين، وتحقق من نسب منصتك الحالية قبل الإرسال؛ النسب قابلة للتعديل في الحاسبة.</p>
   
   ${actionButtons('freelancer-net-price-calculator.txt')}`;
-  const plain=`حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة\nالصافي المستهدف: $${fmt(target)} | ساعات: ${fmt(hours)} | عمولة منصة: ${fmt(platform)}٪ | رسوم سحب: ${fmt(withdraw)}٪\nالسعر الذي تطلبه من العميل: $${fmt(gross,2)} (مقترح مقرّب: $${fmt(suggested)})\nسعر ساعتك الفعلي الصافي: $${fmt(hourlyNet,2)}/ساعة\nباقات مقترحة: أساسية $${fmt(gross)} | قياسية $${fmt(gross*1.5)} | مميزة $${fmt(gross*2.2)}\nتحقق من نسب منصتك الحالية؛ النسب قابلة للتعديل.`;
+  const plain=`حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة\nالصافي المستهدف: $${fmt(target)} | ساعات: ${fmt(hours)} | عمولة منصة: ${fmt(platform)}% | رسوم سحب: ${fmt(withdraw)}%\nالسعر الذي تطلبه من العميل: $${fmt(gross,2)} (مقترح مقرّب: $${fmt(suggested)})\nسعر ساعتك الفعلي الصافي: $${fmt(hourlyNet,2)}/ساعة\nباقات مقترحة: أساسية $${fmt(gross)} | قياسية $${fmt(gross*1.5)} | مميزة $${fmt(gross*2.2)}\nتحقق من نسب منصتك الحالية؛ النسب قابلة للتعديل.`;
   showResult(html,plain);
 }
 setupCTA('freelancer-net-price-calculator');

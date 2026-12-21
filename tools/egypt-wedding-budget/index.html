@@ -15,9 +15,9 @@
 <section class="card" id="tool-form">
 <h2>وزّع ميزانية فرحك قبل ما بند ياكلها كلها</h2>
 <p class="sub">حرّك الميزانية وعدد المدعوين واختار المستوى، وهنقسّمها على البنود ونحسب تكلفة الفرد وأثر تقليل المدعوين.</p>
-<div class="presets"><button class="preset" type="button" onclick="preset4(150000,150,'اقتصادي')">١٥٠ ألف / ١٥٠ مدعو</button>
-<button class="preset" type="button" onclick="preset4(250000,200,'متوسط')">٢٥٠ ألف / ٢٠٠ مدعو</button>
-<button class="preset" type="button" onclick="preset4(500000,300,'فاخر')">٥٠٠ ألف / ٣٠٠ مدعو فاخر</button></div>
+<div class="presets"><button class="preset" type="button" onclick="preset4(150000,150,'اقتصادي')"><bdi class="ltr" dir="ltr">150 ألف</bdi> / <bdi class="ltr" dir="ltr">150 مدعو</bdi></button>
+<button class="preset" type="button" onclick="preset4(250000,200,'متوسط')"><bdi class="ltr" dir="ltr">250 ألف</bdi> / <bdi class="ltr" dir="ltr">200 مدعو</bdi></button>
+<button class="preset" type="button" onclick="preset4(500000,300,'فاخر')"><bdi class="ltr" dir="ltr">500 ألف</bdi> / <bdi class="ltr" dir="ltr">300 مدعو</bdi> فاخر</button></div>
 <div class="form-grid">
 <div class="field full"><label for="total-range">الميزانية الكلية (جنيه)</label><div class="range-row"><input type="range" id="total-range" min="50000" max="1000000" step="5000" value="250000"><output id="total-out"></output></div>
 <input type="number" id="total" value="250000" min="1000" step="1000" style="margin-top:10px" aria-label="الميزانية بالجنيه رقمًا"><p class="hint">حرّك السلايدر أو اكتب الرقم بالظبط.</p></div>
@@ -42,7 +42,7 @@
 <section class="block"><div class="section-head"><div><h2>كيف تعمل؟ أسئلة سريعة</h2></div></div>
 <div class="faq"><details><summary>النسب دي أسعار حقيقية؟</summary><p>لا، نسب إرشادية لتوزيع ميزانيتك بتختلف بالمحافظة والموسم والمكان، ومش أسعار ملزمة من أي مورد. خد عروض أسعار فعلية وقارنها بالتوزيع.</p></details>
 <details><summary>ليه الاحتياطي بند لوحده؟</summary><p>لأن بنود صغيرة منسية بتظهر دايمًا: نقل، إكراميات، تعديلات أخيرة. حجز نسبة احتياطي من الأول بيحمي باقي البنود.</p></details>
-<details><summary>تقليل المدعوين بيوفّر فعلًا؟</summary><p>أيوه غالبًا في بند القاعة والطعام لأنه مرتبط بالفرد. الأداة بتقدّر توفير تقليل ٣٠ مدعو من بند القاعة/الكترينج بس، حسب نسبتك ومستواك.</p></details></div></section>
+<details><summary>تقليل المدعوين بيوفّر فعلًا؟</summary><p>أيوه غالبًا في بند القاعة والطعام لأنه مرتبط بالفرد. الأداة بتقدّر توفير تقليل <bdi class="ltr" dir="ltr">30 مدعو</bdi> من بند القاعة/الكترينج بس، حسب نسبتك ومستواك.</p></details></div></section>
 <section class="block related-wrap"><div class="section-head"><div><h2>أدوات ذات صلة</h2></div></div>
 <div id="related" class="related-grid"></div></section>
 </main>
@@ -57,24 +57,24 @@ function setRange(id,val){const e=$(id);e.value=val;e.dispatchEvent(new Event('i
 
 bindChoices('level-choices','level');syncRange('guests','guests-out',' مدعو');
 const tr=$('total-range'),tn=$('total'),to=$('total-out');
-function syncTotal(from){if(from=='range')tn.value=tr.value;else tr.value=Math.min(1000000,Math.max(50000,+tn.value||50000));to.textContent=fmt(+tn.value)+' ج'}
+function syncTotal(from){if(from=='range')tn.value=tr.value;else tr.value=Math.min(1000000,Math.max(50000,+tn.value||50000));to.innerHTML=money(+tn.value,'ج')}
 tr.addEventListener('input',()=>syncTotal('range'));tn.addEventListener('input',()=>syncTotal('num'));syncTotal('range');
 function preset4(t,g,l){tn.value=t;syncTotal('num');setRange('guests',g);setChoice('level-choices','level',l);calc()}
 const PLANS={'اقتصادي':[['قاعة وكاترينج',50],['تصوير وفيديو',8],['فستان وبدلة وتجهيز',10],['ديكور وورد',5],['موسيقى وترفيه',5],['دعوات وهدايا مدعوين',4],['احتياطي طوارئ',18]],
 'متوسط':[['قاعة وكاترينج',45],['تصوير وفيديو',10],['فستان وبدلة وتجهيز',12],['ديكور وورد',8],['موسيقى وترفيه',7],['دعوات وهدايا مدعوين',5],['احتياطي طوارئ',13]],
 'فاخر':[['قاعة وكاترينج',42],['تصوير وفيديو',12],['فستان وبدلة وتجهيز',14],['ديكور وورد',10],['موسيقى وترفيه',8],['دعوات وهدايا مدعوين',6],['احتياطي طوارئ',8]]};
 function calc(){clearError();const total=num('total'),guests=num('guests'),level=$('level').value;
-if(total<1000)return showError('اكتب ميزانية صحيحة بالجنيه (١٠٠٠ على الأقل).');
+if(total<1000)return showError('اكتب ميزانية صحيحة بالجنيه ('+iso('1000')+' على الأقل).');
 if(guests<1)return showError('اختر عدد مدعوين صحيح.');
 const parts=PLANS[level]||PLANS['متوسط'];const venuePct=parts[0][1];
 const perGuest=total/guests,save30=total*venuePct/100/guests*30;
 const cls=['coral','blue','violet','amber','','blue','amber'];
-let html=`<div class="hero-num"><div class="num">${fmt(perGuest)} جنيه</div><div class="lbl">تكلفة المدعو الواحد من ميزانية ${fmt(total)} جنيه — مستوى ${esc(level)}</div></div>`;
-html+=`<div class="stat-grid">${stat(fmt(total)+' ج','الميزانية الكلية')}${stat(fmt(guests),'مدعو')}${stat(fmt(total*parts[6][1]/100)+' ج','احتياطي طوارئ')}${stat(fmt(save30)+' ج','توفير تقليل ٣٠ مدعو')}</div>`;
-html+='<h3 style="margin:16px 0 4px">توزيع البنود</h3>'+parts.map(([n,p],i)=>bar(n+' ('+fmt(p)+'٪)',p,fmt(total*p/100)+' ج',cls[i])).join('');
+let html=`<div class="hero-num"><div class="num">${money(perGuest)}</div><div class="lbl">تكلفة المدعو الواحد من ميزانية ${money(total)} — مستوى ${esc(level)}</div></div>`;
+html+=`<div class="stat-grid">${stat(money(total,'ج'),'الميزانية الكلية')}${stat(numUnit(guests),'مدعو')}${stat(money(total*parts[6][1]/100,'ج'),'احتياطي طوارئ')}${stat(money(save30,'ج'),'توفير تقليل '+numUnit(30,'مدعو'))}</div>`;
+html+='<h3 style="margin:16px 0 4px">توزيع البنود</h3>'+parts.map(([n,p],i)=>bar(n+' ('+pct(p)+')',p,money(total*p/100,'ج'),cls[i])).join('');
 html+='<h3 style="margin:18px 0 4px">جدول تكلفة الفرد لكل بند</h3><table><tr><th>البند</th><th>المبلغ</th><th>للفرد</th></tr>'
-+parts.map(([n,p])=>`<tr><td>${n}</td><td>${fmt(total*p/100)} ج</td><td>${fmt(total*p/100/guests)} ج</td></tr>`).join('')+'</table>';
-html+=`<div class="callout info">تقليل ٣٠ مدعوًا قد يوفّر تقريبًا ${fmt(save30)} جنيه من بند القاعة/الطعام. نسب إرشادية تختلف بالمحافظة والموسم، ليست أسعارًا ملزمة — الخطوة الجاية: خد عرضين سعر للقاعة وقارنهم برقم بندها هنا.</div>`;
++parts.map(([n,p])=>`<tr><td>${n}</td><td>${money(total*p/100,'ج')}</td><td>${money(total*p/100/guests,'ج')}</td></tr>`).join('')+'</table>';
+html+=`<div class="callout info">تقليل ${numUnit(30,'مدعوًا')} قد يوفّر تقريبًا ${money(save30)} من بند القاعة/الطعام. نسب إرشادية تختلف بالمحافظة والموسم، ليست أسعارًا ملزمة — الخطوة الجاية: خد عرضين سعر للقاعة وقارنهم برقم بندها هنا.</div>`;
 html+=actionButtons('egypt-wedding-budget.txt');
 const plain=`ميزانية فرح ${fmt(total)} جنيه، ${fmt(guests)} مدعو، مستوى ${level}\n`+parts.map(([n,p])=>n+' ('+p+'%): '+fmt(total*p/100)+' جنيه').join('\n')+`\nتكلفة المدعو الواحد: ${fmt(perGuest)} جنيه\nتقليل 30 مدعوًا قد يوفر تقريبًا: ${fmt(save30)} جنيه\nنسب إرشادية ليست أسعارًا ملزمة.`;
 showResult(html,plain)}

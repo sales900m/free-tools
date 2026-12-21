@@ -15,15 +15,15 @@
 <main class="wrap"><div class="layout">
 <section class="card" id="tool-form"><h2>كام بيعة عشان تتعادل؟</h2><p class="sub">المشكلة إن السعر بيُختار بالتقليد من غير معرفة مبيعات التعادل. دخّل السعر والرسوم والتكاليف، وشوف الرقم اللي لازم توصله قبل ما تكسب أول جنيه.</p>
 <div class="presets" aria-label="أمثلة جاهزة">
-<button type="button" class="preset" onclick="preset(500,15,5,2000,3000)">مثال: كورس 500 جنيه</button>
-<button type="button" class="preset" onclick="preset(199,20,5,800,1500)">كتاب إلكتروني 199 جنيه</button>
-<button type="button" class="preset" onclick="preset(99,25,8,400,1000)">قالب/ملف رقمي 99 جنيه</button></div>
+<button type="button" class="preset" onclick="preset(500,15,5,2000,3000)">مثال: كورس <bdi class="ltr" dir="ltr">500 جنيه</bdi></button>
+<button type="button" class="preset" onclick="preset(199,20,5,800,1500)">كتاب إلكتروني <bdi class="ltr" dir="ltr">199 جنيه</bdi></button>
+<button type="button" class="preset" onclick="preset(99,25,8,400,1000)">قالب/ملف رقمي <bdi class="ltr" dir="ltr">99 جنيه</bdi></button></div>
 <div class="form-grid">
 <div class="field"><label for="price">سعر المنتج (جنيه)</label><input id="price" type="number" inputmode="decimal" min="0" step="any" value="500"></div>
 <div class="field"><label for="fixed">تكاليف ثابتة (جنيه)</label><input id="fixed" type="number" inputmode="decimal" min="0" step="any" value="2000"><p class="hint">تصميم، أدوات، إنتاج، صفحة بيع… مرة واحدة.</p></div>
 <div class="field"><label for="ad">ميزانية الإعلان (جنيه)</label><input id="ad" type="number" inputmode="decimal" min="0" step="any" value="3000"></div>
-<div class="field"><label for="fees">رسوم المنصة والدفع</label><div class="range-row"><input id="fees" type="range" min="0" max="50" step="1" value="15"><output id="fees-out" for="fees">١٥٪</output></div><p class="hint">عمولة المنصة + بوابة الدفع معًا.</p></div>
-<div class="field full"><label for="refund">نسبة الاستردادات المتوقعة</label><div class="range-row"><input id="refund" type="range" min="0" max="30" step="1" value="5"><output id="refund-out" for="refund">٥٪</output></div><p class="hint">طلبات استرجاع الفلوس بعد الشراء — تجاهلها بيضخّم الربح الوهمي.</p></div>
+<div class="field"><label for="fees">رسوم المنصة والدفع</label><div class="range-row"><input id="fees" type="range" min="0" max="50" step="1" value="15"><output id="fees-out" for="fees"><bdi class="ltr" dir="ltr">15%</bdi></output></div><p class="hint">عمولة المنصة + بوابة الدفع معًا.</p></div>
+<div class="field full"><label for="refund">نسبة الاستردادات المتوقعة</label><div class="range-row"><input id="refund" type="range" min="0" max="30" step="1" value="5"><output id="refund-out" for="refund"><bdi class="ltr" dir="ltr">5%</bdi></output></div><p class="hint">طلبات استرجاع الفلوس بعد الشراء — تجاهلها بيضخّم الربح الوهمي.</p></div>
 </div>
 <button type="button" class="btn" style="width:100%;margin-top:18px" onclick="calc()">احسب مبيعات التعادل ←</button>
 <p class="small" style="margin-top:14px">🔒 تعمل الأداة بالكامل داخل متصفحك؛ أرقامك لا تُرفع إلى أي خادم.</p>
@@ -55,11 +55,11 @@
 <script>
 function setVal(id,v){const e=$(id);e.value=v;e.dispatchEvent(new Event('input'))}
 function preset(price,fees,refund,fixed,ad){setVal('price',price);setVal('fees',fees);setVal('refund',refund);setVal('fixed',fixed);setVal('ad',ad);calc()}
-syncRange('fees','fees-out','٪');syncRange('refund','refund-out','٪');
+syncRange('fees','fees-out','%');syncRange('refund','refund-out','%');
 function calc(){
   clearError();
   const price=num('price'),fees=num('fees'),refund=num('refund'),fixed=num('fixed'),ad=num('ad');
-  if(price<=0||fees<0||fees>=100||refund<0||refund>=100||fixed<0||ad<0){const m='راجع الأرقام: السعر أكبر من صفر، والرسوم والاستردادات أقل من ١٠٠٪، والتكاليف لا تكون سالبة.';showError(m);toast(m);return}
+  if(price<=0||fees<0||fees>=100||refund<0||refund>=100||fixed<0||ad<0){const m='راجع الأرقام: السعر أكبر من صفر، والرسوم والاستردادات أقل من '+iso('100%')+'، والتكاليف لا تكون سالبة.';showError(m);toast(m);return}
   const keep=(1-fees/100)*(1-refund/100);
   const net=price*keep;
   const total=fixed+ad;
@@ -68,36 +68,36 @@ function calc(){
   const rows=[0.7,0.85,1,1.25,1.5].map(k=>{
     const p=price*k,n=p*keep,s=total>0?Math.ceil(total/n):0;
     const cur=k===1?' style="background:#ecfdf5;font-weight:800"':'';
-    return `<tr${cur}><td>${fmt(p)} جنيه${k===1?' (سعرك)':''}</td><td>${fmt(n)} جنيه</td><td style="font-weight:800">${fmt(s)} بيعة</td><td>${fmt(s*p)} جنيه</td></tr>`;
+    return `<tr${cur}><td>${money(fmt(p))}${k===1?' (سعرك)':''}</td><td>${money(fmt(n))}</td><td style="font-weight:800">${numUnit(fmt(s),'بيعة')}</td><td>${money(fmt(s*p))}</td></tr>`;
   }).join('');
   const profitRows=[1,1.5,2,3].map(k=>{
     const s=Math.ceil(sales*k),v=s*net-total;
-    return `<tr><td>${fmt(s)} بيعة</td><td style="color:${v>=0?'#047857':'#be123c'};font-weight:800">${fmt(v)} جنيه</td></tr>`;
+    return `<tr><td>${numUnit(fmt(s),'بيعة')}</td><td style="color:${v>=0?'#047857':'#be123c'};font-weight:800">${money(fmt(v))}</td></tr>`;
   }).join('');
   const html=`
-  <div class="hero-num"><div class="lbl">🚀 مبيعات التعادل المطلوبة</div><div class="num">${fmt(sales)} بيعة</div><div class="lbl">بسعر ${fmt(price)} جنيه عشان تغطي ${fmt(total)} جنيه تكاليف وإعلان</div></div>
+  <div class="hero-num"><div class="lbl">🚀 مبيعات التعادل المطلوبة</div><div class="num">${numUnit(fmt(sales),'بيعة')}</div><div class="lbl">بسعر ${money(fmt(price))} عشان تغطي ${money(fmt(total))} تكاليف وإعلان</div></div>
   <div class="stat-grid">
-    ${stat(fmt(net)+' جنيه','صافي كل بيعة بعد الرسوم والاسترداد')}
-    ${stat(fmt(total)+' جنيه','إجمالي ثابت + إعلان')}
-    ${stat(fmt(sales*price)+' جنيه','إيراد إجمالي عند التعادل')}
-    ${stat(fmt(leak)+' جنيه','بيتسرب من كل بيعة (رسوم+استرداد)')}
+    ${stat(money(fmt(net)),'صافي كل بيعة بعد الرسوم والاسترداد')}
+    ${stat(money(fmt(total)),'إجمالي ثابت + إعلان')}
+    ${stat(money(fmt(sales*price)),'إيراد إجمالي عند التعادل')}
+    ${stat(money(fmt(leak)),'بيتسرب من كل بيعة (رسوم+استرداد)')}
   </div>
   <h3>فين بيروح سعر البيعة؟</h3>
-  ${bar('اللي بيوصلك فعليًا من السعر',keep*100,fmt(net)+' جنيه ('+fmt(keep*100,1)+'٪)')}
-  ${bar('رسوم منصة ودفع',fees,fmt(price*fees/100)+' جنيه ('+fmt(fees)+'٪)','coral')}
-  ${bar('أثر الاستردادات',refund*(1-fees/100),fmt(price*(1-fees/100)*refund/100)+' جنيه ('+fmt(refund)+'٪)','amber')}
+  ${bar('اللي بيوصلك فعليًا من السعر',keep*100,money(fmt(net))+' ('+pct(fmt(keep*100,1))+')')}
+  ${bar('رسوم منصة ودفع',fees,money(fmt(price*fees/100))+' ('+pct(fmt(fees))+')','coral')}
+  ${bar('أثر الاستردادات',refund*(1-fees/100),money(fmt(price*(1-fees/100)*refund/100))+' ('+pct(fmt(refund))+')','amber')}
   <h3>توزيع التكاليف اللي لازم تغطيها</h3>
-  ${bar('تكاليف ثابتة',total?fixed/total*100:0,fmt(fixed)+' جنيه','blue')}
-  ${bar('ميزانية إعلان',total?ad/total*100:0,fmt(ad)+' جنيه','violet')}
+  ${bar('تكاليف ثابتة',total?fixed/total*100:0,money(fmt(fixed)),'blue')}
+  ${bar('ميزانية إعلان',total?ad/total*100:0,money(fmt(ad)),'violet')}
   <h3>سيناريوهات السعر / مبيعات التعادل</h3>
   <div style="overflow-x:auto"><table><thead><tr><th>السعر</th><th>صافي / بيعة</th><th>مبيعات التعادل</th><th>إيراد عند التعادل</th></tr></thead><tbody>${rows}</tbody></table></div>
   <h3>الربح لو بعت أكثر من التعادل</h3>
   <div style="overflow-x:auto"><table><thead><tr><th>المبيعات</th><th>الربح التقديري</th></tr></thead><tbody>${profitRows}</tbody></table></div>
-  <div class="callout info"><b>اقرأ الرقم كده:</b> محتاج ${fmt(sales)} بيعة صافيها ${fmt(net)} جنيه للواحدة عشان تطلع صفر. كمثال افتراضي فقط، لو تحويل صفحة البيع ٢٪ فده يعني حوالي ${fmt(Math.ceil(sales/0.02))} زيارة مؤهلة — معدلات التحويل افتراضية ولا دخل مضمون.</div>
-  <p><b>الخطوة الجاية:</b> قارن ${fmt(sales)} بيعة بحجم جمهورك وقائمتك البريدية الحالية؛ لو الرقم أكبر من جمهورك، جرّب سعرًا أعلى من الجدول أو قلّل ميزانية الإعلان الأولى واختبر على نطاق صغير.</p>
+  <div class="callout info"><b>اقرأ الرقم كده:</b> محتاج ${numUnit(fmt(sales),'بيعة')} صافيها ${money(fmt(net))} للواحدة عشان تطلع صفر. كمثال افتراضي فقط، لو تحويل صفحة البيع ${pct('2')} فده يعني حوالي ${numUnit(fmt(Math.ceil(sales/0.02)),'زيارة')} مؤهلة — معدلات التحويل افتراضية ولا دخل مضمون.</div>
+  <p><b>الخطوة الجاية:</b> قارن ${numUnit(fmt(sales),'بيعة')} بحجم جمهورك وقائمتك البريدية الحالية؛ لو الرقم أكبر من جمهورك، جرّب سعرًا أعلى من الجدول أو قلّل ميزانية الإعلان الأولى واختبر على نطاق صغير.</p>
   
   ${actionButtons('digital-product-launch-calculator.txt')}`;
-  const plain=`حاسبة ربح إطلاق منتج رقمي\nالسعر: ${fmt(price)} جنيه | رسوم: ${fmt(fees)}٪ | استردادات: ${fmt(refund)}٪\nصافي كل بيعة: ${fmt(net)} جنيه\nتكاليف ثابتة + إعلان: ${fmt(total)} جنيه\nمبيعات التعادل: ${fmt(sales)} بيعة\nتنبيه: معدلات التحويل افتراضية، لا دخل مضمون.`;
+  const plain=`حاسبة ربح إطلاق منتج رقمي\nالسعر: ${fmt(price)} جنيه | رسوم: ${fmt(fees)}% | استردادات: ${fmt(refund)}%\nصافي كل بيعة: ${fmt(net)} جنيه\nتكاليف ثابتة + إعلان: ${fmt(total)} جنيه\nمبيعات التعادل: ${fmt(sales)} بيعة\nتنبيه: معدلات التحويل افتراضية، لا دخل مضمون.`;
   showResult(html,plain);
 }
 setupCTA('digital-product-launch-calculator');

@@ -22,7 +22,7 @@
 <h2>خطط مذاكرتك لحد يوم الامتحان</h2>
 <p class="sub">حدّد التاريخ وعدد الوحدات ومعدلك اليومي، وهنبني لك جدول أيام ونحسب درجة النهائي المطلوبة لتقديرك.</p>
 <div class="presets">
-<button class="preset" type="button" onclick="preset(12,40,4,30,40,85)">امتحان بعد ١٢ يوم</button>
+<button class="preset" type="button" onclick="preset(12,40,4,30,40,85)">امتحان بعد <bdi class="ltr" dir="ltr">12 يوم</bdi></button>
 <button class="preset" type="button" onclick="preset(30,60,3,32,40,90)">شهر كامل بهدوء</button>
 <button class="preset" type="button" onclick="preset(7,21,4,20,40,75)">أسبوع ضغط</button>
 </div>
@@ -35,7 +35,7 @@
 <p class="hint">كن صادقًا مع نفسك: معدل تقدر تثبت عليه كل يوم، لا معدل يوم الحماس.</p></div>
 <div class="field"><label for="current">درجتك الحالية (أعمال سنة/ميدتيرم)</label><input id="current" type="number" min="0" max="100" value="28"></div>
 <div class="field"><label for="currentmax">من كم؟</label><input id="currentmax" type="number" min="0" max="100" value="40">
-<p class="hint">الباقي من ١٠٠ هو درجة الامتحان النهائي.</p></div>
+<p class="hint">الباقي من <bdi class="ltr" dir="ltr">100</bdi> هو درجة الامتحان النهائي.</p></div>
 <div class="field full"><label for="target">التقدير المستهدف من المادة</label>
 <div class="range-row"><input id="target" type="range" min="50" max="100" step="1" value="85"><output id="target-out"></output></div></div>
 </div>
@@ -62,7 +62,7 @@
 <div class="section-head"><div><h2>كيف تعمل؟ وأسئلة شائعة</h2><p>خطة واقعية بمعدلك أنت، مع يومين مراجعة محجوزين قبل الامتحان.</p></div></div>
 <div class="faq">
 <details><summary>ليه آخر يومين مراجعة مش مذاكرة جديدة؟</summary><p>لأن تثبيت ما ذاكرته وحل امتحانات سابقة قبل الامتحان أنفع من حشو وحدة جديدة تنساها. الخطة تحجز آخر يومين للمراجعة تلقائيًا عند حساب المعدل المطلوب.</p></details>
-<details><summary>درجة النهائي المطلوبة بتتحسب إزاي؟</summary><p>المطلوب = التقدير المستهدف − درجتك الحالية، ودرجة النهائي القصوى = ١٠٠ − الدرجة القصوى لأعمال السنة. لو المطلوب أكبر من القصوى، فالتقدير غير ممكن حسابيًا مهما ذاكرت.</p></details>
+<details><summary>درجة النهائي المطلوبة بتتحسب إزاي؟</summary><p>المطلوب = التقدير المستهدف − درجتك الحالية، ودرجة النهائي القصوى = <bdi class="ltr" dir="ltr">100</bdi> − الدرجة القصوى لأعمال السنة. لو المطلوب أكبر من القصوى، فالتقدير غير ممكن حسابيًا مهما ذاكرت.</p></details>
 <details><summary>الخطة ضاغطة جدًا، أعمل إيه؟</summary><p>ارفع المعدل اليومي قليلًا، أو قلّص الوحدات بالتركيز على الأهم والأكثر تكرارًا في الامتحانات، أو اخفض التقدير المستهدف لهدف واقعي. لا تخدع نفسك بمعدل لن تثبت عليه.</p></details>
 </div>
 </section>
@@ -82,19 +82,19 @@
 <script src="../../assets/tools-data.js"></script>
 <script src="../../assets/shared.js"></script>
 <script>
-function iso(d){return d.toISOString().slice(0,10)}
-function preset(days,units,perday,current,currentmax,target){clearError();let d=new Date();d.setDate(d.getDate()+days);$('exam').value=iso(d);$('units').value=units;$('perday').value=perday;$('current').value=current;$('currentmax').value=currentmax;$('target').value=target;syncAll();calc()}
+function isoDate(d){return d.toISOString().slice(0,10)}
+function preset(days,units,perday,current,currentmax,target){clearError();let d=new Date();d.setDate(d.getDate()+days);$('exam').value=isoDate(d);$('units').value=units;$('perday').value=perday;$('current').value=current;$('currentmax').value=currentmax;$('target').value=target;syncAll();calc()}
 function syncAll(){['units','perday','target'].forEach(id=>$(id).dispatchEvent(new Event('input')))}
 function planRows(days,units,perday,examDate){
 let studyDays=Math.max(days-2,0),chunk=studyDays<=21?1:7,rows='',done=0,day=0;
-let fmtD=d=>d.toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'numeric'});
+let fmtD=d=>d.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'short',day:'numeric',month:'numeric'});
 while(done<units&&day<studyDays){let span=Math.min(chunk,studyDays-day),take=Math.min(units-done,perday*span);
 let from=new Date();from.setDate(from.getDate()+day);let to=new Date();to.setDate(to.getDate()+day+span-1);
-rows+=`<tr><td>${span===1?fmtD(from):fmtD(from)+' ← '+fmtD(to)}</td><td>الوحدات ${fmt(done+1)}–${fmt(done+take)}</td><td>${fmt(take)} وحدة</td></tr>`;done+=take;day+=span}
-if(done<units)rows+=`<tr><td>⚠️ متبقٍ</td><td>الوحدات ${fmt(done+1)}–${fmt(units)}</td><td>${fmt(units-done)} وحدة بلا وقت</td></tr>`;
+rows+=`<tr><td>${span===1?ltr(fmtD(from)):ltr(fmtD(from)+' ← '+fmtD(to))}</td><td>الوحدات ${range(done+1,done+take)}</td><td>${numUnit(take,'وحدة')}</td></tr>`;done+=take;day+=span}
+if(done<units)rows+=`<tr><td>⚠️ متبقٍ</td><td>الوحدات ${range(done+1,units)}</td><td>${numUnit(units-done,'وحدة')} بلا وقت</td></tr>`;
 if(days>=2){let r1=new Date(examDate);r1.setDate(r1.getDate()-2);let r2=new Date(examDate);r2.setDate(r2.getDate()-1);
-rows+=`<tr><td>${fmtD(r1)} ← ${fmtD(r2)}</td><td>مراجعة شاملة + امتحانات سابقة</td><td>يومان</td></tr>`}
-rows+=`<tr><td>${fmtD(examDate)}</td><td><b>يوم الامتحان</b> — نوم كافٍ وفطور خفيف</td><td>🎯</td></tr>`;
+rows+=`<tr><td>${ltr(fmtD(r1)+' ← '+fmtD(r2))}</td><td>مراجعة شاملة + امتحانات سابقة</td><td>يومان</td></tr>`}
+rows+=`<tr><td>${ltr(fmtD(examDate))}</td><td><b>يوم الامتحان</b> — نوم كافٍ وفطور خفيف</td><td>🎯</td></tr>`;
 return rows}
 function calc(){clearError();
 if(!$('exam').value){showError('اختار تاريخ الامتحان الأول.');return}
@@ -109,26 +109,29 @@ let neededPerDay=units/studyWindow,slack=days-2-needDays;
 let finalNeeded=target-current,finalMax=100-currentmax;
 let finalPct=finalMax>0?finalNeeded/finalMax*100:0;
 let feasible=needDays+2<=days,tight=!feasible&&needDays<=days;
-let verdict=feasible?['good',`خطتك مريحة: تخلص في ${fmt(needDays)} يوم ويتبقى ${fmt(slack)} يوم احتياطي فوق يومي المراجعة. اثبت على ${fmt(perday)} وحدة يوميًا.`]
-:tight?['',`على الحافة: تحتاج ${fmt(needDays)} يوم من ${fmt(days)}، بلا يومي مراجعة كاملين. ارفع معدلك إلى ${fmt(Math.ceil(neededPerDay))} وحدة يوميًا لتستعيد المراجعة.`]
-:['bad',`المعدل الحالي لا يكفي: تحتاج ${fmt(needDays)} يوم والمتاح ${fmt(days)}. ارفع معدلك إلى ${fmt(Math.ceil(neededPerDay))} وحدة يوميًا على الأقل، أو ركّز على الوحدات الأهم.`];
-let gradeNote=finalNeeded<=0?`تقديرك المستهدف ${fmt(target)}٪ مضمون حسابيًا بدرجتك الحالية — النهائي لرفع التقدير أكثر.`
-:finalNeeded>finalMax?`التقدير المستهدف ${fmt(target)}٪ غير ممكن حسابيًا: تحتاج ${fmt(finalNeeded)} والنهائي من ${fmt(finalMax)} فقط. أقصى تقدير ممكن ${fmt(current+finalMax)}٪.`
-:`عشان توصل ${fmt(target)}٪ محتاج ${fmt(finalNeeded)} من ${fmt(finalMax)} في النهائي (${fmt(finalPct)}٪ من ورقة الامتحان).`;
-let html=`<div class="hero-num"><div class="num">${fmt(days)} يوم</div><div class="lbl">متبقية على الامتحان — كل يوم بيفرق</div></div>
-<div class="stat-grid">${stat(fmt(needDays)+' يوم','مذاكرة بمعدلك')}${stat(fmt(Math.ceil(neededPerDay))+' وحدة','معدل مطلوب يوميًا')}${stat(finalNeeded<=0?'٠':fmt(finalNeeded)+' / '+fmt(finalMax),'درجة النهائي المطلوبة')}${stat(fmt(target)+'%','تقديرك المستهدف')}</div>
-${bar('كفاية الوقت (مذاكرة + مراجعة)',(needDays+2)/days*100,fmt(needDays+2)+' من '+fmt(days)+' يوم',feasible?'':'coral')}
-${bar('تقدمك نحو التقدير المستهدف',current/target*100,fmt(current)+' من '+fmt(target),'blue')}
-${finalMax>0&&finalNeeded>0?bar('نسبة النهائي المطلوبة',finalPct,fmt(finalPct)+'%',finalNeeded>finalMax?'coral':'amber'):''}
+let verdict=feasible?['good',`خطتك مريحة: تخلص في ${numUnit(needDays,'يوم')} ويتبقى ${numUnit(slack,'يوم')} احتياطي فوق يومي المراجعة. اثبت على ${numUnit(perday,'وحدة')} يوميًا.`]
+:tight?['',`على الحافة: تحتاج ${numUnit(needDays,'يوم')} من ${numUnit(days,'يوم')}، بلا يومي مراجعة كاملين. ارفع معدلك إلى ${numUnit(Math.ceil(neededPerDay),'وحدة')} يوميًا لتستعيد المراجعة.`]
+:['bad',`المعدل الحالي لا يكفي: تحتاج ${numUnit(needDays,'يوم')} والمتاح ${numUnit(days,'يوم')}. ارفع معدلك إلى ${numUnit(Math.ceil(neededPerDay),'وحدة')} يوميًا على الأقل، أو ركّز على الوحدات الأهم.`];
+let gradeNote=finalNeeded<=0?`تقديرك المستهدف ${pct(target)} مضمون حسابيًا بدرجتك الحالية — النهائي لرفع التقدير أكثر.`
+:finalNeeded>finalMax?`التقدير المستهدف ${pct(target)} غير ممكن حسابيًا: تحتاج ${ltr(fmt(finalNeeded))} والنهائي من ${ltr(fmt(finalMax))} فقط. أقصى تقدير ممكن ${pct(current+finalMax)}.`
+:`عشان توصل ${pct(target)} محتاج ${ltr(fmt(finalNeeded))} من ${ltr(fmt(finalMax))} في النهائي (${pct(finalPct)} من ورقة الامتحان).`;
+let gradePlain=finalNeeded<=0?`تقديرك المستهدف ${iso(fmt(target)+'%')} مضمون حسابيًا بدرجتك الحالية — النهائي لرفع التقدير أكثر.`
+:finalNeeded>finalMax?`التقدير المستهدف ${iso(fmt(target)+'%')} غير ممكن حسابيًا: تحتاج ${iso(fmt(finalNeeded))} والنهائي من ${iso(fmt(finalMax))} فقط. أقصى تقدير ممكن ${iso(fmt(current+finalMax)+'%')}.`
+:`عشان توصل ${iso(fmt(target)+'%')} محتاج ${iso(fmt(finalNeeded))} من ${iso(fmt(finalMax))} في النهائي (${iso(fmt(finalPct)+'%')} من ورقة الامتحان).`;
+let html=`<div class="hero-num"><div class="num">${numUnit(days,'يوم')}</div><div class="lbl">متبقية على الامتحان — كل يوم بيفرق</div></div>
+<div class="stat-grid">${stat(numUnit(needDays,'يوم'),'مذاكرة بمعدلك')}${stat(numUnit(Math.ceil(neededPerDay),'وحدة'),'معدل مطلوب يوميًا')}${stat(finalNeeded<=0?ltr('0'):ltr(fmt(finalNeeded)+' / '+fmt(finalMax)),'درجة النهائي المطلوبة')}${stat(pct(target),'تقديرك المستهدف')}</div>
+${bar('كفاية الوقت (مذاكرة + مراجعة)',(needDays+2)/days*100,ltr(fmt(needDays+2))+' من '+numUnit(days,'يوم'),feasible?'':'coral')}
+${bar('تقدمك نحو التقدير المستهدف',current/target*100,ltr(fmt(current))+' من '+ltr(fmt(target)),'blue')}
+${finalMax>0&&finalNeeded>0?bar('نسبة النهائي المطلوبة',finalPct,pct(finalPct),finalNeeded>finalMax?'coral':'amber'):''}
 <div class="callout ${verdict[0]}"><b>قراءة الخطة:</b> ${verdict[1]}</div>
 <div class="callout info"><b>حساب الدرجة:</b> ${gradeNote}</div>
 <h3 style="margin:16px 0 4px">جدول خطة الأيام</h3>
 <table><thead><tr><th>اليوم</th><th>المهمة</th><th>الكمية</th></tr></thead><tbody>${planRows(days,units,perday,examDate)}</tbody></table>
 <p class="small">الخطوة التالية: ابدأ اليوم بوحدة واحدة فقط قبل أي شيء آخر، وعلّم على كل يوم تنجزه. لا وعد بنجاح؛ الخطة تنظيم فقط.</p>
 ${actionButtons('exam-study-plan.txt')}`;
-let plain=`باقي على الامتحان: ${days} يوم\nتحتاج ${needDays} يوم مذاكرة بمعدل ${perday} وحدة يوميًا، واترك آخر يومين مراجعة.\nالمعدل المطلوب لإنهاء ${units} وحدة مع المراجعة: ${Math.ceil(neededPerDay)} وحدة يوميًا.\n${gradeNote}\nلا وعد بنجاح؛ الخطة تنظيم فقط.`;
+let plain=`باقي على الامتحان: ${iso(days+' يوم')}\nتحتاج ${iso(needDays+' يوم')} مذاكرة بمعدل ${iso(perday+' وحدة')} يوميًا، واترك آخر يومين مراجعة.\nالمعدل المطلوب لإنهاء ${iso(units+' وحدة')} مع المراجعة: ${iso(Math.ceil(neededPerDay)+' وحدة')} يوميًا.\n${gradePlain}\nلا وعد بنجاح؛ الخطة تنظيم فقط.`;
 showResult(html,plain)}
-syncRange('units','units-out',' وحدة');syncRange('perday','perday-out',' / يوم');syncRange('target','target-out','٪');
-if(!$('exam').value){let d=new Date();d.setDate(d.getDate()+14);$('exam').value=iso(d)}
+syncRange('units','units-out',' وحدة');syncRange('perday','perday-out',' / يوم');syncRange('target','target-out','%');
+if(!$('exam').value){let d=new Date();d.setDate(d.getDate()+14);$('exam').value=isoDate(d)}
 setupCTA('exam-study-planner');renderRelated('exam-study-planner');
 </script></body></html>

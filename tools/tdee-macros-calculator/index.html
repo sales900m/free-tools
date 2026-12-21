@@ -6,7 +6,7 @@
 <meta name="description" content="لا يعرف سعرات الثبات ولا توزيع الماكروز فيأكل برقم عشوائي — احسب سعرات هدفك وبروتينك وكربوهيدراتك ودهونك مجانًا من المتصفح دون تسجيل.">
 <link rel="canonical" href="https://sales900m.github.io/free-tools/tools/tdee-macros-calculator/">
 <meta property="og:title" content="حاسبة سعراتي والماكروز">
-<meta property="og:description" content="بتاكل 1800 سعرة ولسه مش بتخس؟ يمكن رقمك أصلًا غلط!">
+<meta property="og:description" content="بتاكل <bdi class="ltr" dir="ltr">1800 سعرة</bdi> ولسه مش بتخس؟ يمكن رقمك أصلًا غلط!">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/tool-tdee-macros-calculator.webp">
 <link rel="icon" href="../../assets/favicon.svg">
@@ -25,7 +25,7 @@
 <span class="eyebrow">🔥 صحة ولياقة</span>
 <h1>حاسبة سعراتي والماكروز</h1>
 <div class="en">TDEE &amp; Macros Calculator</div>
-<p class="hook">بتاكل 1800 سعرة ولسه مش بتخس؟ يمكن رقمك أصلًا غلط!</p>
+<p class="hook">بتاكل <bdi class="ltr" dir="ltr">1800 سعرة</bdi> ولسه مش بتخس؟ يمكن رقمك أصلًا غلط!</p>
 </div></div>
 </section>
 
@@ -35,8 +35,8 @@
 <h2>رقمك الحقيقي يبدأ من هنا</h2>
 <p class="sub">حرّك السلايدرات واختار نشاطك وهدفك، وهنحسب سعرات الثبات وسعرات الهدف وتوزيع الماكروز وتقسيمها على وجباتك.</p>
 <div class="presets">
-<button type="button" class="preset" onclick="preset('m',30,80,175,'1.55','-500')">مثال: رجل 80كجم عايز يخس</button>
-<button type="button" class="preset" onclick="preset('f',28,65,165,'1.375','-500')">مثال: سيدة 65كجم نشاط خفيف</button>
+<button type="button" class="preset" onclick="preset('m',30,80,175,'1.55','-500')">مثال: رجل <bdi class="ltr" dir="ltr">80 كجم</bdi> عايز يخس</button>
+<button type="button" class="preset" onclick="preset('f',28,65,165,'1.375','-500')">مثال: سيدة <bdi class="ltr" dir="ltr">65 كجم</bdi> نشاط خفيف</button>
 <button type="button" class="preset" onclick="preset('m',24,70,178,'1.725','300')">مثال: شاب رياضي يبني عضلات</button>
 </div>
 <div class="form-grid">
@@ -58,16 +58,16 @@
 <div class="field full"><label>مستوى النشاط اليومي</label>
 <div class="choice-grid" id="act-choices">
 <button type="button" class="choice" data-value="1.2"><span>🪑</span>خامل<small>مكتب وقليل حركة</small></button>
-<button type="button" class="choice" data-value="1.375"><span>🚶</span>خفيف<small>مشي / تمرين 1–3 أيام</small></button>
-<button type="button" class="choice active" data-value="1.55"><span>🏃</span>متوسط<small>تمرين 3–5 أيام</small></button>
-<button type="button" class="choice" data-value="1.725"><span>🏋️</span>عالي<small>تمرين مكثف 6–7 أيام</small></button>
+<button type="button" class="choice" data-value="1.375"><span>🚶</span>خفيف<small>مشي / تمرين <bdi class="ltr" dir="ltr">1–3 أيام</bdi></small></button>
+<button type="button" class="choice active" data-value="1.55"><span>🏃</span>متوسط<small>تمرين <bdi class="ltr" dir="ltr">3–5 أيام</bdi></small></button>
+<button type="button" class="choice" data-value="1.725"><span>🏋️</span>عالي<small>تمرين مكثف <bdi class="ltr" dir="ltr">6–7 أيام</bdi></small></button>
 </div><input type="hidden" id="act" value="1.55"></div>
 
 <div class="field full"><label>هدفك</label>
 <div class="choice-grid" id="goal-choices">
-<button type="button" class="choice active" data-value="-500"><span>📉</span>إنقاص وزن<small>−500 سعرة</small></button>
+<button type="button" class="choice active" data-value="-500"><span>📉</span>إنقاص وزن<small><bdi class="ltr" dir="ltr">−500 سعرة</bdi></small></button>
 <button type="button" class="choice" data-value="0"><span>⚖️</span>ثبات<small>نفس سعرات الثبات</small></button>
-<button type="button" class="choice" data-value="300"><span>💪</span>زيادة عضلات<small>+300 سعرة</small></button>
+<button type="button" class="choice" data-value="300"><span>💪</span>زيادة عضلات<small><bdi class="ltr" dir="ltr">+300 سعرة</bdi></small></button>
 </div><input type="hidden" id="goal" value="-500"></div>
 </div>
 <button type="button" class="btn" style="width:100%;margin-top:18px" onclick="calc()">احسب سعراتي والماكروز</button>
@@ -92,9 +92,9 @@
 <section class="block">
 <div class="section-head"><div><h2>إزاي الرقم بيتحسب؟</h2><p>ثلاثة أسئلة بتتكرر قبل ما تبدأ.</p></div></div>
 <div class="faq">
-<details><summary>ما الفرق بين سعرات الثبات وسعرات الهدف؟</summary><p>سعرات الثبات (TDEE) هي تقدير ما يحرقه جسمك يوميًا بنشاطك الحالي. سعرات الهدف تعدّل الرقم حسب هدفك: نطرح 500 للإنقاص أو نضيف 300 لزيادة العضلات، بحد أدنى 1200 سعرة في هذه الأداة.</p></details>
-<details><summary>ليه البروتين محسوب 1.8 غرام لكل كيلو؟</summary><p>لأنه مستوى عملي شائع لدعم الشبع والحفاظ على العضلات أثناء الإنقاص أو البناء. الدهون 25% من السعرات، والباقي كربوهيدرات. عدّل التوزيع حسب شبعك وأدائك.</p></details>
-<details><summary>الرقم مش جايب نتيجة، أعمل إيه؟</summary><p>المعادلة نقطة بداية تقديرية. تابع وزنك ومتوسط أكلك أسبوعين على الأقل، ثم عدّل 100–200 سعرة صعودًا أو هبوطًا حسب الاتجاه، وراجع مستوى نشاطك الذي اخترته.</p></details>
+<details><summary>ما الفرق بين سعرات الثبات وسعرات الهدف؟</summary><p>سعرات الثبات (TDEE) هي تقدير ما يحرقه جسمك يوميًا بنشاطك الحالي. سعرات الهدف تعدّل الرقم حسب هدفك: نطرح <bdi class="ltr" dir="ltr">500</bdi> للإنقاص أو نضيف <bdi class="ltr" dir="ltr">300</bdi> لزيادة العضلات، بحد أدنى <bdi class="ltr" dir="ltr">1200 سعرة</bdi> في هذه الأداة.</p></details>
+<details><summary>ليه البروتين محسوب <bdi class="ltr" dir="ltr">1.8 غرام</bdi> لكل كيلو؟</summary><p>لأنه مستوى عملي شائع لدعم الشبع والحفاظ على العضلات أثناء الإنقاص أو البناء. الدهون <bdi class="ltr" dir="ltr">25%</bdi> من السعرات، والباقي كربوهيدرات. عدّل التوزيع حسب شبعك وأدائك.</p></details>
+<details><summary>الرقم مش جايب نتيجة، أعمل إيه؟</summary><p>المعادلة نقطة بداية تقديرية. تابع وزنك ومتوسط أكلك أسبوعين على الأقل، ثم عدّل <bdi class="ltr" dir="ltr">100–200 سعرة</bdi> صعودًا أو هبوطًا حسب الاتجاه، وراجع مستوى نشاطك الذي اخترته.</p></details>
 </div>
 </section>
 
@@ -127,7 +127,7 @@ function preset(sex,age,w,h,act,goal){
 function calc(){
   clearError();
   const age=num('age'),w=num('w'),h=num('h'),meals=Math.max(1,num('meals'));
-  if(age<14||age>100)return showError('ادخل عمرًا بين 14 و100 سنة.');
+  if(age<14||age>100)return showError('ادخل عمرًا بين '+iso('14')+' و'+iso('100')+' سنة.');
   if(w<30||w>300)return showError('ادخل وزنًا صحيحًا بالكيلوغرام.');
   if(h<120||h>230)return showError('ادخل طولًا صحيحًا بالسنتيمتر.');
   const bmr=10*w+6.25*h-5*age+($('sex').value==='m'?5:-161);
@@ -138,18 +138,18 @@ function calc(){
   const goalLbl=goalDelta<0?'إنقاص وزن':goalDelta>0?'زيادة عضلات':'ثبات وزن';
   const floored=tdee+goalDelta<1200;
   const rows=[['فطور',0.30],['غداء',0.40],['عشاء',0.30]];
-  const mealRows=meals===3?rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(target*r[1])}</td><td>${fmt(p*r[1])}غ</td><td>${fmt(carb*r[1])}غ</td></tr>`).join('')
-    :`<tr><td>كل وجبة (${fmt(meals)} وجبات)</td><td>${fmt(target/meals)}</td><td>${fmt(p/meals)}غ</td><td>${fmt(carb/meals)}غ</td></tr>`;
+  const mealRows=meals===3?rows.map(r=>`<tr><td>${r[0]}</td><td>${ltr(fmt(target*r[1]))}</td><td>${numUnit(fmt(p*r[1]),'غ')}</td><td>${numUnit(fmt(carb*r[1]),'غ')}</td></tr>`).join('')
+    :`<tr><td>كل وجبة (${numUnit(fmt(meals),'وجبات')})</td><td>${ltr(fmt(target/meals))}</td><td>${numUnit(fmt(p/meals),'غ')}</td><td>${numUnit(fmt(carb/meals),'غ')}</td></tr>`;
   const html=`
-  <div class="hero-num"><div class="lbl">سعرات هدفك اليومية · ${goalLbl}</div><div class="num">${fmt(target)}</div><div class="lbl">سعرة / يوم</div></div>
-  <div class="stat-grid">${stat(fmt(tdee),'سعرات الثبات TDEE')}${stat(fmt(bmr),'معدل الحرق الأساسي BMR')}${stat((goalDelta>0?'+':'')+fmt(goalDelta),'تعديل الهدف')}</div>
+  <div class="hero-num"><div class="lbl">سعرات هدفك اليومية · ${goalLbl}</div><div class="num">${ltr(fmt(target))}</div><div class="lbl">سعرة / يوم</div></div>
+  <div class="stat-grid">${stat(ltr(fmt(tdee)),'سعرات الثبات TDEE')}${stat(ltr(fmt(bmr)),'معدل الحرق الأساسي BMR')}${stat(ltr((goalDelta>0?'+':'')+fmt(goalDelta)),'تعديل الهدف')}</div>
   <h3>توزيع الماكروز</h3>
-  ${bar('🥩 بروتين',pf/target*100,fmt(p)+'غ · '+fmt(pf/target*100)+'%','coral')}
-  ${bar('🍞 كربوهيدرات',cf/target*100,fmt(carb)+'غ · '+fmt(cf/target*100)+'%','amber')}
-  ${bar('🥑 دهون',ff/target*100,fmt(fat)+'غ · '+fmt(ff/target*100)+'%','blue')}
+  ${bar('🥩 بروتين',pf/target*100,numUnit(fmt(p),'غ')+' · '+pct(fmt(pf/target*100)),'coral')}
+  ${bar('🍞 كربوهيدرات',cf/target*100,numUnit(fmt(carb),'غ')+' · '+pct(fmt(cf/target*100)),'amber')}
+  ${bar('🥑 دهون',ff/target*100,numUnit(fmt(fat),'غ')+' · '+pct(fmt(ff/target*100)),'blue')}
   <h3>تقسيم عملي على الوجبات</h3>
   <table><thead><tr><th>الوجبة</th><th>سعرات</th><th>بروتين</th><th>كارب</th></tr></thead><tbody>${mealRows}</tbody></table>
-  <div class="callout info"><b>إزاي تقرأ الرقم؟</b> ابدأ بسعرات الهدف أسبوعين، ووزّن نفسك في نفس التوقيت، وعدّل 100–200 سعرة حسب الاتجاه لا حسب يوم واحد.${floored?' ملحوظة: رُفع الهدف للحد الأدنى 1200 سعرة في هذه الأداة.':''}</div>
+  <div class="callout info"><b>إزاي تقرأ الرقم؟</b> ابدأ بسعرات الهدف أسبوعين، ووزّن نفسك في نفس التوقيت، وعدّل ${range(100,200,'سعرة')} حسب الاتجاه لا حسب يوم واحد.${floored?' ملحوظة: رُفع الهدف للحد الأدنى '+numUnit('1200','سعرة')+' في هذه الأداة.':''}</div>
   <div class="callout"><b>تنبيه:</b> نقطة بداية تقديرية للبالغين الأصحاء، ولا وعد بنزول وزن. عدّل حسب تقدمك واستشر مختصًا عند حالة صحية.</div>
   ${actionButtons('tdee-macros-calculator.txt')}`;
   const plain=`حاسبة سعراتي والماكروز\nسعرات الثبات: ${fmt(tdee)}\nسعرات الهدف (${goalLbl}): ${fmt(target)} سعرة/يوم\nبروتين: ${fmt(p)}غ | كربوهيدرات: ${fmt(carb)}غ | دهون: ${fmt(fat)}غ\nلكل وجبة (${fmt(meals)} وجبات): ${fmt(target/meals)} سعرة، ${fmt(p/meals)}غ بروتين\nتقدير للبالغين الأصحاء؛ عدّل حسب تقدمك واستشر مختصًا عند حالة صحية.`;

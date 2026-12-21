@@ -27,21 +27,21 @@
 <section class="card" id="form-card"><h2>ضيّق عينك زي المشاهد</h2>
 <p class="sub">مصغّرة واضحة كبيرة لكنها تنهار بحجم الهاتف — أغلب المشاهدين بيشوفوها صغيرة في الفيد. ارفعها وهنعرضها بالأحجام الحقيقية مع Blur يحاكي نظرة سريعة.</p>
 <div class="presets" aria-label="أمثلة جاهزة">
-<button class="preset" type="button" onclick="preset(0)">بدون Blur</button>
-<button class="preset" type="button" onclick="preset(2)">نظرة سريعة • Blur 2</button>
-<button class="preset" type="button" onclick="preset(4)">تضييق قوي • Blur 4</button>
+<button class="preset" type="button" onclick="preset(0)">بدون <bdi class="ltr" dir="ltr">Blur</bdi></button>
+<button class="preset" type="button" onclick="preset(2)">نظرة سريعة • <bdi class="ltr" dir="ltr">Blur 2</bdi></button>
+<button class="preset" type="button" onclick="preset(4)">تضييق قوي • <bdi class="ltr" dir="ltr">Blur 4</bdi></button>
 <button class="preset" type="button" onclick="demo()">▶ مصغّرة تجريبية</button>
 </div>
-<div class="drop" id="drop"><b>اسحب مصغّرتك هنا أو اضغط للاختيار</b><span class="small">يفضّل 1280×720 — PNG أو JPG</span>
+<div class="drop" id="drop"><b>اسحب مصغّرتك هنا أو اضغط للاختيار</b><span class="small">يفضّل <bdi class="ltr" dir="ltr">1280×720</bdi> — PNG أو JPG</span>
 <input id="file" type="file" accept="image/*" aria-label="ارفع صورة مصغرة"></div>
 <p class="hint" id="file-info">لسه ما اخترتش مصغّرة — جرّب التجريبية فورًا.</p>
 <div class="form-grid" style="margin-top:16px">
-<div class="field full"><label for="blur">Blur اختبار التضييق (Squint)</label>
+<div class="field full"><label for="blur"><bdi class="ltr" dir="ltr">Blur</bdi> اختبار التضييق (<bdi class="ltr" dir="ltr">Squint</bdi>)</label>
 <div class="range-row"><input id="blur" type="range" min="0" max="8" step="0.5" value="2"><output id="blur-out">2</output></div>
 <p class="hint">حرّكه وشوف إمتى الكلمات والوجه بيختفوا — المعاينة بتتحدث فورًا.</p></div>
 <div class="field full"><label for="words">عدد كلمات المصغّرة (اختياري)</label>
 <input id="words" type="number" min="0" max="20" value="3">
-<p class="hint">القاعدة العملية: 3–4 كلمات كبار بالكتير. هنحسبها في الدرجة.</p></div>
+<p class="hint">القاعدة العملية: <bdi class="ltr" dir="ltr">3–4</bdi> كلمات كبار بالكتير. هنحسبها في الدرجة.</p></div>
 </div>
 <button class="btn" type="button" onclick="calc()" style="width:100%;margin-top:18px">اختبر الأحجام والوضوح</button>
 <div id="error" class="error" role="alert"></div>
@@ -60,7 +60,7 @@
 
 <section class="block"><div class="section-head"><div><h2>إزاي تعدّي اختبار التضييق؟</h2><p>الدرجة هنا تقديرية من تباين وألوان وحواف الصورة — الحكم الحقيقي عينك عند 120px.</p></div></div>
 <div class="faq">
-<details><summary>إيه الحجم اللي أحكم عنده؟</summary><p>168px و120px هما الاختبار الحقيقي (فيد الهاتف والاقتراحات). لو الفكرة والكلمات مفهومة هناك في ثانية واحدة، المصغّرة شغالة. 640px دي مجرد معاينة مريحة للمصمم.</p></details>
+<details><summary>إيه الحجم اللي أحكم عنده؟</summary><p><bdi class="ltr" dir="ltr">168px</bdi> و<bdi class="ltr" dir="ltr">120px</bdi> هما الاختبار الحقيقي (فيد الهاتف والاقتراحات). لو الفكرة والكلمات مفهومة هناك في ثانية واحدة، المصغّرة شغالة. <bdi class="ltr" dir="ltr">640px</bdi> دي مجرد معاينة مريحة للمصمم.</p></details>
 <details><summary>ليه اختبار الأبيض والأسود؟</summary><p>بيكشف إن كان التباين (فاتح/غامق) شايل التصميم ولا الألوان بس. مصغّرة تنهار في الأبيض والأسود غالبًا هتضيع وسط فيد مزدحم — زوّد فرق الإضاءة بين النص والخلفية.</p></details>
 <details><summary>الدرجة دي بتتنبأ بـCTR؟</summary><p>لا. دي درجة وضوح تقديرية من تحليل بكسلات (تباين، تشبّع ألوان، كثافة حواف) وعدد الكلمات والـBlur. الـCTR الحقيقي بيتأثر بالعنوان والموضوع والجمهور — اعتبرها إنذار مبكر، مش وعد.</p></details>
 </div></section>
@@ -81,8 +81,8 @@ let img=new Image(),imgReady=false,imgName='';
 syncRange('blur','blur-out');
 $('blur').addEventListener('input',()=>{if(imgReady)calc()});
 $('words').addEventListener('change',()=>{if(imgReady)calc()});
-function preset(b){$('blur').value=b;$('blur-out').textContent=fmt(b);clearError();if(imgReady)calc();else demo()}
-function loadSrc(src,name){imgReady=false;img.onload=()=>{imgReady=true;imgName=name;$('file-info').textContent=name+' • '+fmt(img.naturalWidth)+'×'+fmt(img.naturalHeight)+'px';calc()};
+function preset(b){$('blur').value=b;$('blur-out').innerHTML=ltr(fmt(b));clearError();if(imgReady)calc();else demo()}
+function loadSrc(src,name){imgReady=false;img.onload=()=>{imgReady=true;imgName=name;$('file-info').innerHTML=esc(name)+' • '+dims(img.naturalWidth,img.naturalHeight);calc()};
 img.onerror=()=>showError('مش قادر أقرأ الصورة دي — جرّب PNG أو JPG.');img.src=src}
 $('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadSrc(URL.createObjectURL(f),f.name)});
 const drop=$('drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
@@ -95,7 +95,7 @@ x.fillStyle='#fda4af';x.beginPath();x.arc(980,330,150,0,7);x.fill();
 x.fillStyle='#081430';x.beginPath();x.arc(925,305,20,0,7);x.arc(1035,305,20,0,7);x.fill();
 x.strokeStyle='#081430';x.lineWidth=16;x.beginPath();x.arc(980,400,62,.1*Math.PI,.9*Math.PI);x.stroke();
 x.fillStyle='#fff';x.strokeStyle='#081430';x.lineWidth=18;x.textAlign='center';
-x.font='900 190px Cairo,sans-serif';x.strokeText('٥ أخطاء!',430,320);x.fillText('٥ أخطاء!',430,320);
+x.font='900 190px Cairo,sans-serif';x.strokeText('5 أخطاء!',430,320);x.fillText('5 أخطاء!',430,320);
 x.font='900 120px Cairo,sans-serif';x.strokeText('بتقتلك',430,500);x.fillText('بتقتلك',430,500);
 $('words').value=3;loadSrc(c.toDataURL('image/png'),'مصغّرة تجريبية')}
 function analyse(){const w=160,h=Math.max(1,Math.round(160*img.naturalHeight/img.naturalWidth));
@@ -119,18 +119,18 @@ if(words>4)tips.push('قلل الكلمات لـ3–4 وكبّر الخط — ا
 if(a.color<40)tips.push('الألوان باهتة: لون واحد صارخ للخلفية أو العنصر الرئيسي بيشد العين.');
 if(a.edges>85)tips.push('تفاصيل كتير: بسّط الخلفية وخلي عنصرًا واحدًا بطلًا (وجه/منتج/رقم).');
 if(!tips.length)tips.push('حافظ على البساطة دي، وجرّب نسخة تانية بزاوية/تعبير مختلف للاختبار A/B.');
-const sizes=[640,320,168,120].map(w=>'<div class="sizebox"><b>'+fmt(w)+'px'+(w===168?' — فيد الهاتف':w===120?' — الاقتراحات':'')+'</b><img src="'+img.src+'" alt="مصغّرة بعرض '+w+' بكسل" style="width:'+w+'px;filter:blur('+blur+'px)"></div>').join('');
+const sizes=[640,320,168,120].map(w=>'<div class="sizebox"><b>'+numUnit(w,'px')+(w===168?' — فيد الهاتف':w===120?' — الاقتراحات':'')+'</b><img src="'+img.src+'" alt="مصغّرة بعرض '+w+' بكسل" style="width:'+w+'px;filter:blur('+blur+'px)"></div>').join('');
 const plain='اختبار مصغّرة بحجم الهاتف: درجة وضوح تقديرية '+score+'/100 ('+verdict+') عند Blur '+blur+'. تباين '+Math.round(a.contrast)+'٪، ألوان '+Math.round(a.color)+'٪، حواف '+Math.round(a.edges)+'٪، كلمات '+words+'. الدرجة إرشادية ولا تتنبأ بـCTR. '+tips.join(' ');
 showResult(gauge(score,fmt(score),'درجة وضوح تقديرية / 100')
 +'<div class="callout '+(score>=75?'good':score>=55?'':'bad')+'" style="text-align:center"><b>'+verdict+'</b></div>'
-+bar('التباين فاتح/غامق',a.contrast,fmt(a.contrast)+'٪')
-+bar('حيوية الألوان',a.color,fmt(a.color)+'٪','coral')
-+bar('وضوح الحواف والتفاصيل',a.edges,fmt(a.edges)+'٪','blue')
-+bar('اقتصاد الكلمات ('+fmt(words)+')',wordScore,fmt(wordScore)+'٪','amber')
-+'<b>زي ما المشاهد هيشوفها (Blur '+fmt(blur,1)+'):</b><div class="sizes" style="margin-top:10px">'+sizes+'</div>'
-+'<div class="row2" style="margin-top:16px"><div class="sizebox dark"><b>أبيض وأسود • 168px</b><img src="'+img.src+'" alt="مصغّرة بالأبيض والأسود" style="width:168px;filter:grayscale(1) blur('+blur+'px)"></div>'
-+'<div class="sizebox"><b>وسط فيد الهاتف</b><div class="feed"><img src="'+img.src+'" alt="مصغّرة وسط فيد" style="filter:blur('+blur+'px)"><div><b>عنوان الفيديو بيظهر هنا تحت المصغّرة</b><span>قناتك • قبل ساعتين • ١٢ ألف مشاهدة</span></div></div></div></div>'
-+'<div class="callout info"><b>الخطوة الجاية:</b> '+tips.join(' ')+' لو الكلمات اختفت عند 120–168px أو في الأبيض والأسود، كبّر الخط وقلل الكلمات وزوّد التباين قبل أي حاجة تانية.</div>'
++bar('التباين فاتح/غامق',a.contrast,pct(fmt(a.contrast)))
++bar('حيوية الألوان',a.color,pct(fmt(a.color)),'coral')
++bar('وضوح الحواف والتفاصيل',a.edges,pct(fmt(a.edges)),'blue')
++bar('اقتصاد الكلمات ('+ltr(fmt(words))+')',wordScore,pct(fmt(wordScore)),'amber')
++'<b>زي ما المشاهد هيشوفها ('+ltr('Blur '+fmt(blur,1))+'):</b><div class="sizes" style="margin-top:10px">'+sizes+'</div>'
++'<div class="row2" style="margin-top:16px"><div class="sizebox dark"><b>أبيض وأسود • '+numUnit(168,'px')+'</b><img src="'+img.src+'" alt="مصغّرة بالأبيض والأسود" style="width:168px;filter:grayscale(1) blur('+blur+'px)"></div>'
++'<div class="sizebox"><b>وسط فيد الهاتف</b><div class="feed"><img src="'+img.src+'" alt="مصغّرة وسط فيد" style="filter:blur('+blur+'px)"><div><b>عنوان الفيديو بيظهر هنا تحت المصغّرة</b><span>قناتك • قبل ساعتين • '+ltr('12')+' ألف مشاهدة</span></div></div></div></div>'
++'<div class="callout info"><b>الخطوة الجاية:</b> '+tips.join(' ')+' لو الكلمات اختفت عند '+ltr('120–168px')+' أو في الأبيض والأسود، كبّر الخط وقلل الكلمات وزوّد التباين قبل أي حاجة تانية.</div>'
 +actionButtons('thumbnail-squint-test.txt'),plain)}
 setupCTA('thumbnail-mobile-squint-test');renderRelated('thumbnail-mobile-squint-test');
 </script></body></html>

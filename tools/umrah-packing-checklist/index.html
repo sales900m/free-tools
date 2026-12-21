@@ -15,14 +15,14 @@
 <section class="card" id="tool-form">
 <h2>جهّز شنطتك بدون نسيان ولا وزن زيادة</h2>
 <p class="sub">اختر المسافر والمدن والموسم وعدد الأيام، وهنقسّم لك القائمة بين شنطة اليد والشنطة الكبيرة وحاجات «لا تنسَ».</p>
-<div class="presets"><button class="preset" type="button" onclick="preset1(7,'مكة والمدينة','حار')">مثال: ٧ أيام مكة والمدينة</button>
-<button class="preset" type="button" onclick="preset1(5,'مكة فقط','حار')">مثال: ٥ أيام مكة فقط</button>
-<button class="preset" type="button" onclick="preset1(10,'مكة والمدينة','بارد')">مثال: ١٠ أيام موسم بارد</button></div>
+<div class="presets"><button class="preset" type="button" onclick="preset1(7,'مكة والمدينة','حار')">مثال: <bdi class="ltr" dir="ltr">7 أيام</bdi> مكة والمدينة</button>
+<button class="preset" type="button" onclick="preset1(5,'مكة فقط','حار')">مثال: <bdi class="ltr" dir="ltr">5 أيام</bdi> مكة فقط</button>
+<button class="preset" type="button" onclick="preset1(10,'مكة والمدينة','بارد')">مثال: <bdi class="ltr" dir="ltr">10 أيام</bdi> موسم بارد</button></div>
 <div class="form-grid">
 <div class="field full"><label>المسافر</label><div class="choice-grid" id="gender-choices">
 <button class="choice active" type="button" data-value="رجل"><span>🧳</span>رجل</button>
 <button class="choice" type="button" data-value="امرأة"><span>👜</span>امرأة</button></div><input type="hidden" id="gender" value="رجل"></div>
-<div class="field full"><label for="days">عدد أيام الرحلة</label><div class="range-row"><input type="range" id="days" min="3" max="21" step="1" value="7"><output id="days-out">٧ يوم</output></div></div>
+<div class="field full"><label for="days">عدد أيام الرحلة</label><div class="range-row"><input type="range" id="days" min="3" max="21" step="1" value="7"><output id="days-out"><bdi class="ltr" dir="ltr">7 يوم</bdi></output></div></div>
 <div class="field full"><label>المدن</label><div class="choice-grid" id="cities-choices">
 <button class="choice active" type="button" data-value="مكة والمدينة"><span>🗺️</span>مكة والمدينة</button>
 <button class="choice" type="button" data-value="مكة فقط"><span>📍</span>مكة فقط</button></div><input type="hidden" id="cities" value="مكة والمدينة"></div>
@@ -62,15 +62,15 @@ function setRange(id,val){const e=$(id);e.value=val;e.dispatchEvent(new Event('i
 bindChoices('gender-choices','gender');bindChoices('cities-choices','cities');bindChoices('season-choices','season');
 syncRange('days','days-out',' يوم');
 function preset1(d,c,s){setRange('days',d);setChoice('cities-choices','cities',c);setChoice('season-choices','season',s);calc()}
-function updatePack(){const boxes=document.querySelectorAll('.pack-check');const done=[...boxes].filter(b=>b.checked).length;const pct=boxes.length?Math.round(done/boxes.length*100):0;const g=$('pack-gauge');if(g)g.outerHTML='<div id="pack-gauge">'+gauge(pct,pct+'%','اتعبّى من القائمة')+'</div>';const t=$('pack-count');if(t)t.textContent=fmt(done)+' من '+fmt(boxes.length)+' حاجة جاهزة';boxes.forEach(b=>b.closest('.check-item').classList.toggle('done',b.checked))}
+function updatePack(){const boxes=document.querySelectorAll('.pack-check');const done=[...boxes].filter(b=>b.checked).length;const packPct=boxes.length?Math.round(done/boxes.length*100):0;const g=$('pack-gauge');if(g)g.outerHTML='<div id="pack-gauge">'+gauge(packPct,pct(packPct),'اتعبّى من القائمة')+'</div>';const t=$('pack-count');if(t)t.innerHTML=ltr(fmt(done)+' من '+fmt(boxes.length))+' حاجة جاهزة';boxes.forEach(b=>b.closest('.check-item').classList.toggle('done',b.checked))}
 function calc(){clearError();const d=num('days');if(d<1)return showError('اختر عدد أيام صحيح للرحلة.');
 const gender=$('gender').value,cities=$('cities').value,season=$('season').value;
 const items=[['🎒 شنطة اليد — خليها معاك',['جواز وتأشيرة وحجوزات','أدوية شخصية في علبها','شاحن وباور بانك','ملابس غيار خفيفة','مناديل ومعقم']],
-['🧳 الشنطة الكبيرة',[`ملابس داخلية × ${Math.min(d+1,10)}`,gender=='رجل'?'طقما إحرام':'عبايات مريحة × '+Math.ceil(d/2),'حذاء مشي مريح + شبشب','أدوات عناية بلا عطر قوي','كيس ملابس مستعملة',season=='بارد'?'جاكيت دافئ للموسم البارد':'جاكيت خفيف للموسم الحار']],
+['🧳 الشنطة الكبيرة',['ملابس داخلية '+iso('× '+Math.min(d+1,10)),gender=='رجل'?'طقما إحرام':'عبايات مريحة '+iso('× '+Math.ceil(d/2)),'حذاء مشي مريح + شبشب','أدوات عناية بلا عطر قوي','كيس ملابس مستعملة',season=='بارد'?'جاكيت دافئ للموسم البارد':'جاكيت خفيف للموسم الحار']],
 ['⭐ لا تنسَ',['محول كهرباء','قفل شنطة','نسخة صور المستندات على الهاتف','قائمة أدوية ومواعيدها']]];
 const total=items.reduce((a,[,l])=>a+l.length,0);
-let html=`<div id="pack-gauge">${gauge(0,'0%','اتعبّى من القائمة')}</div><p style="text-align:center" id="pack-count">٠ من ${fmt(total)} حاجة جاهزة</p>`;
-html+=`<div class="stat-grid">${stat(fmt(d)+' يوم','مدة الرحلة')}${stat(esc(cities),'المدن')}${stat(fmt(total),'حاجة في القائمة')}</div>`;
+let html=`<div id="pack-gauge">${gauge(0,pct(0),'اتعبّى من القائمة')}</div><p style="text-align:center" id="pack-count">${ltr('0 من '+fmt(total))} حاجة جاهزة</p>`;
+html+=`<div class="stat-grid">${stat(numUnit(d,'يوم'),'مدة الرحلة')}${stat(esc(cities),'المدن')}${stat(numUnit(total),'حاجة في القائمة')}</div>`;
 html+=items.map(([h,l])=>`<h3 style="margin:18px 0 10px">${h}</h3><div class="check-list">`+l.map(x=>`<label class="check-item"><input type="checkbox" class="pack-check" onchange="updatePack()"><b>${esc(x)}</b></label>`).join('')+'</div>').join('');
 html+=`<div class="callout info">علّم على كل حاجة وانت بتحطها في الشنطة وشوف نسبة التعبئة بتزيد. الوزن التقريبي بيختلف باختياراتك؛ راجع حد شركة الطيران. قائمة تجهيز عامة لا إرشاد ديني.</div>`;
 html+=`<div class="actions"><button class="btn" type="button" onclick="window.print()">اطبع القائمة</button></div>`+actionButtons('umrah-packing-checklist.txt');
