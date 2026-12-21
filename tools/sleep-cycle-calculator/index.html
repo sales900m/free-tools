@@ -1,12 +1,130 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أنام إمتى عشان أصحى فايق؟ | أدوات مفيدة مجانية</title><meta name="description" content="يختار وقت نوم عشوائيًا ويستيقظ مرهقًا — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="أنام إمتى عشان أصحى فايق؟"><meta property="og:description" content="بتصحى 6 الصبح؟ نومك 11:30 ممكن يكون أسوأ اختيار!"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>أنام إمتى عشان أصحى فايق؟</h1><p>Sleep Cycle Calculator</p><p>بتصحى 6 الصبح؟ نومك 11:30 ممكن يكون أسوأ اختيار!</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>يختار وقت نوم عشوائيًا ويستيقظ مرهقًا</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="wake">وقت الاستيقاظ</label><input id="wake" type="time" value="06:00" ><label for="lat">دقائق الاستغراق في النوم</label><input id="lat" type="number" value="15" ><button type="button" onclick="calc()">احسب الآن</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>مساعدات روتين نوم بسيطة من أمازون مصر</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: قناع نوم/وسادة/منبه شروق من Amazon.eg عبر Amazon Associates Egypt.</p></div>
-<p class="small">تنبيه: 90 دقيقة تقريب؛ لا علاج أرق؛ إفصاح أمازون</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let[h,m]=$('wake').value.split(':').map(Number);let wake=new Date();wake.setHours(h,m,0,0);let out='اختر وقت نوم:\n';[6,5,4].forEach(c=>{let t=new Date(wake-(c*90+num('lat'))*60000);out+=`${c} دورات (${c*1.5} ساعة): <b>${t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</b>\n`});show(out+'المواعيد تقديرية؛ دورات النوم تختلف بين الأشخاص. أقل من 7 ساعات للبالغين غير مفضل عادة.')} 
-setupCTA('sleep-cycle-calculator');</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنام إمتى عشان أصحى فايق؟ | أدوات مفيدة مجانية</title>
+<meta name="description" content="يختار وقت نوم عشوائيًا ويستيقظ مرهقًا — احسب مواعيد نوم 6 و5 و4 دورات قبل وقت استيقاظك مجانًا من المتصفح دون تسجيل.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/sleep-cycle-calculator/">
+<meta property="og:title" content="أنام إمتى عشان أصحى فايق؟">
+<meta property="og:description" content="بتصحى 6 الصبح؟ نومك 11:30 ممكن يكون أسوأ اختيار!">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../../assets/img/category-health.webp">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="../../"><span class="brand-mark">✦</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a>
+<nav class="nav"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav>
+</div></header>
+
+<section class="tool-hero">
+<img class="bg" src="../../assets/img/category-health.webp" alt="">
+<div class="wrap"><div class="tool-hero-in">
+<div class="crumb"><a href="../../">الرئيسية</a> ← صحة ولياقة ← أنام إمتى عشان أصحى فايق؟</div>
+<span class="eyebrow">🌙 صحة ولياقة</span>
+<h1>أنام إمتى عشان أصحى فايق؟</h1>
+<div class="en">Sleep Cycle Calculator</div>
+<p class="hook">بتصحى 6 الصبح؟ نومك 11:30 ممكن يكون أسوأ اختيار!</p>
+</div></div>
+</section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="form-card">
+<h2>نام على نهاية دورة، اصحى أخف</h2>
+<p class="sub">حدد وقت استيقاظك ووقت استغراقك المعتاد في النوم، وهنحسب مواعيد دخول السرير لـ6 و5 و4 دورات نوم كاملة.</p>
+<div class="presets">
+<button type="button" class="preset" onclick="preset('06:00',15)">مثال: صحيان 6 صباحًا</button>
+<button type="button" class="preset" onclick="preset('07:30',20)">مثال: صحيان 7:30</button>
+<button type="button" class="preset" onclick="preset('05:00',10)">مثال: فجر بدري 5</button>
+</div>
+<div class="form-grid">
+<div class="field"><label for="wake">وقت الاستيقاظ</label>
+<input type="time" id="wake" value="06:00"></div>
+<div class="field"><label for="lat">وقت الاستغراق في النوم</label>
+<div class="range-row"><input type="range" id="lat" min="0" max="60" step="5" value="15"><output id="lat-out"></output></div>
+<div class="hint">من دخول السرير لحد ما تنام فعلًا.</div></div>
+</div>
+<button type="button" class="btn" style="width:100%;margin-top:18px" onclick="calc()">احسب مواعيد نومي</button>
+<div id="error" class="error" role="alert"></div>
+<p class="small">🔒 تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم ولا تحتاج تسجيلًا.</p>
+<p class="small">تنبيه طبي: دورة 90 دقيقة تقريب شائع وتختلف بين الأشخاص؛ الأداة لا تعالج الأرق ولا اضطرابات النوم.</p>
+</section>
+
+<aside class="card result-card">
+<div id="result-empty" class="result-empty"><div class="big">🌙</div><p>بطاقات مواعيد نومك وخط الليل هيظهروا هنا.</p></div>
+<div id="result" class="result" aria-live="polite"></div>
+</aside>
+</div>
+
+<section class="cta-card">
+<h2>مساعدات روتين نوم بسيطة</h2>
+<p>قناع نوم أو وسادة مريحة أو منبه شروق من Amazon.eg ممكن يسهّلوا الالتزام بموعدك — اختيارات بسيطة، بدون وعود علاجية.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف الاختيار</a>
+<p class="small" style="color:#fecdd3">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: قناع نوم/وسادة/منبه شروق من Amazon.eg عبر Amazon Associates Egypt. إفصاح أمازون: بصفتنا شريكًا في Amazon Associates قد نربح من المشتريات المؤهلة.</p>
+</section>
+
+<section class="block">
+<div class="section-head"><div><h2>حكاية دورات النوم</h2><p>ثلاثة أسئلة قبل ما تظبط المنبه.</p></div></div>
+<div class="faq">
+<details><summary>ليه 90 دقيقة للدورة؟</summary><p>متوسط شائع لدورة نوم كاملة عند البالغين، لكنه تقريب يختلف بين الأشخاص والليالي. استخدم المواعيد كنقطة بداية ولاحظ إحساسك صباحًا أسبوعًا.</p></details>
+<details><summary>أختار 6 دورات ولا 5؟</summary><p>6 دورات تعني 9 ساعات نوم و5 تعني 7.5 ساعة. أغلب البالغين يحتاجون 7 ساعات فأكثر، فابدأ بالأطول ما أمكن، و4 دورات (6 ساعات) حل اضطراري لا عادة.</p></details>
+<details><summary>لسه بصحى مرهق، أعمل إيه؟</summary><p>ثبّت موعد الصحيان، وقلل الشاشات والكافيين قبل النوم، وراجع الشخير وانقطاع النفس. استمرار الإرهاق أو الأرق يستحق استشارة مختص نوم.</p></details>
+</div>
+</section>
+
+<section class="block related-wrap">
+<div class="section-head"><div><h2>أدوات ذات صلة</h2></div></div>
+<div id="related" class="related-grid"></div>
+</section>
+</main>
+
+<footer><div class="wrap foot-grid">
+<div><b style="color:#fff">أدوات مفيدة مجانية | Free Tools</b><p class="small">أدوات عربية مجانية تعمل من متصفحك دون تسجيل.</p></div>
+<div><a href="../../#tools">كل الأدوات</a> · <a href="../../#how">كيف تعمل</a><p class="small">© <span data-year></span> Free Tools</p></div>
+</div></footer>
+<div class="sticky-cta"><button type="button" class="btn" onclick="document.getElementById('form-card').scrollIntoView({behavior:'smooth'})">احسب مواعيد نومي</button></div>
+
+<script src="../../assets/config.js"></script>
+<script src="../../assets/tools-data.js"></script>
+<script src="../../assets/shared.js"></script>
+<script>
+function preset(wake,lat){$('wake').value=wake;$('lat').value=lat;$('lat').dispatchEvent(new Event('input'));calc();}
+function fmtTime(d){return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
+function calc(){
+  clearError();
+  const v=$('wake').value;
+  if(!v||!/^\d{2}:\d{2}$/.test(v))return showError('اختار وقت الاستيقاظ الأول.');
+  const lat=num('lat');
+  if(lat<0||lat>120)return showError('ادخل دقائق استغراق بين 0 و120.');
+  const [h,m]=v.split(':').map(Number);
+  const wake=new Date();wake.setHours(h,m,0,0);
+  const opts=[6,5,4].map(c=>{
+    const t=new Date(wake.getTime()-(c*90+lat)*60000);
+    return {c,t,hours:c*1.5};
+  });
+  const badge={6:'⭐ الأفضل عادة',5:'👍 خيار جيد',4:'⚠️ اضطراري'};
+  const cards=opts.map(o=>stat(fmtTime(o.t),fmt(o.c)+' دورات · '+fmt(o.hours,1)+' ساعة · '+badge[o.c])).join('');
+  const bars=opts.map((o,i)=>bar('🌙 '+fmt(o.c)+' دورات — نام '+fmtTime(o.t),o.hours/9*100,fmt(o.hours,1)+' ساعة',i===0?'violet':i===1?'blue':'amber')).join('');
+  const html=`
+  <div class="hero-num"><div class="lbl">عشان تصحى ${fmtTime(wake)} فايق، ادخل السرير</div><div class="num">${fmtTime(opts[0].t)}</div><div class="lbl">6 دورات كاملة · 9 ساعات نوم + ${fmt(lat)} دقيقة استغراق</div></div>
+  <div class="stat-grid">${cards}</div>
+  <h3>قارن خياراتك</h3>${bars}
+  <h3>خط الليل</h3>
+  <div class="timeline">
+    <div class="tl"><div class="tl-dot">🛏️</div><div><b>${fmtTime(opts[0].t)} — ادخل السرير (6 دورات)</b><span>أو ${fmtTime(opts[1].t)} لـ5 دورات لو يومك طويل</span></div></div>
+    <div class="tl"><div class="tl-dot">💤</div><div><b>بعد ~${fmt(lat)} دقيقة — بداية النوم الفعلي</b><span>دورات 90 دقيقة تقريبية متتالية</span></div></div>
+    <div class="tl"><div class="tl-dot">☀️</div><div><b>${fmtTime(wake)} — الاستيقاظ</b><span>على نهاية دورة كاملة، لا في منتصفها</span></div></div>
+  </div>
+  <div class="callout info"><b>إزاي تختار؟</b> ابدأ بـ6 دورات إن أمكن، و5 خيار جيد، أما 4 دورات (6 ساعات) فأقل من 7 ساعات المفضلة عادة للبالغين — خليها اضطرارية.</div>
+  <div class="callout"><b>تنبيه:</b> المواعيد تقديرية؛ دورات النوم تختلف بين الأشخاص، والأداة لا تعالج الأرق.</div>
+  ${actionButtons('sleep-cycle-calculator.txt')}`;
+  const plain=`أنام إمتى عشان أصحى فايق؟\nالاستيقاظ: ${fmtTime(wake)} · الاستغراق: ${fmt(lat)} دقيقة\n`+opts.map(o=>`${o.c} دورات (${fmt(o.hours,1)} ساعة): نام ${fmtTime(o.t)}`).join('\n')+`\nالمواعيد تقديرية؛ دورات 90 دقيقة تقريب، وأقل من 7 ساعات للبالغين غير مفضل عادة.`;
+  showResult(html,plain);
+}
+syncRange('lat','lat-out',' دقيقة');
+setupCTA('sleep-cycle-calculator');renderRelated('sleep-cycle-calculator');
+</script>
+</body>
+</html>

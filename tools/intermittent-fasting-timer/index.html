@@ -1,12 +1,154 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مؤقت صيامي 16:8 | أدوات مفيدة مجانية</title><meta name="description" content="ينسى وقت آخر وجبة ومتى تفتح نافذة الأكل — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="مؤقت صيامي 16:8"><meta property="og:description" content="آخر أكلة كانت 9 بالليل؟ يبقى فطارك مش 9 الصبح!"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>مؤقت صيامي 16:8</h1><p>Intermittent Fasting Timer</p><p>آخر أكلة كانت 9 بالليل؟ يبقى فطارك مش 9 الصبح!</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>ينسى وقت آخر وجبة ومتى تفتح نافذة الأكل</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="plan">الخطة (ساعات صيام)</label><select id="plan"><option value="12">12:12</option><option value="14">14:10</option><option value="16">16:8</option><option value="18">18:6</option></select><label for="start">آخر وجبة</label><input id="start" type="time" value="21:00" ><button type="button" onclick="calc()">احسب الآن</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>شوف خيارات مشروبات بدون سكر لو تناسبك</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: إلكتروليتات/مشروبات بدون سكر من iHerb دون ادعاء ضرورة عبر iHerb Affiliate Program.</p></div>
-<p class="small">تنبيه: سكري/أدوية/حمل/اضطراب أكل: استشر طبيبًا؛ لا فوائد علاجية</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let[h,m]=$('start').value.split(':').map(Number);let end=new Date();end.setHours(h+parseInt($('plan').value),m,0,0);show(`نافذة الأكل تفتح: <b>${end.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</b> ${end.getDate()!=new Date().getDate()?'غدًا':''}\nالمؤقت لتنظيم الوقت فقط وليس توصية بالصيام. توقف واستشر طبيبًا عند دوخة/هبوط، ولا تصم دون إشراف مع أدوية أو حالة صحية.`)}
-setupCTA('intermittent-fasting-timer');</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مؤقت صيامي 16:8 | أدوات مفيدة مجانية</title>
+<meta name="description" content="ينسى وقت آخر وجبة ومتى تفتح نافذة الأكل — احسب موعد فتح نافذة أكلك وعدّادك النسبي مجانًا من المتصفح دون تسجيل.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/intermittent-fasting-timer/">
+<meta property="og:title" content="مؤقت صيامي 16:8">
+<meta property="og:description" content="آخر أكلة كانت 9 بالليل؟ يبقى فطارك مش 9 الصبح!">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../../assets/img/category-health.webp">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="../../"><span class="brand-mark">✦</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a>
+<nav class="nav"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav>
+</div></header>
+
+<section class="tool-hero">
+<img class="bg" src="../../assets/img/category-health.webp" alt="">
+<div class="wrap"><div class="tool-hero-in">
+<div class="crumb"><a href="../../">الرئيسية</a> ← صحة ولياقة ← مؤقت صيامي 16:8</div>
+<span class="eyebrow">⏳ صحة ولياقة</span>
+<h1>مؤقت صيامي 16:8</h1>
+<div class="en">Intermittent Fasting Timer</div>
+<p class="hook">آخر أكلة كانت 9 بالليل؟ يبقى فطارك مش 9 الصبح!</p>
+</div></div>
+</section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="form-card">
+<h2>امتى تفتح نافذة أكلك؟</h2>
+<p class="sub">اختار خطتك ووقت آخر وجبة، وهنرسم لك خط اليوم: بداية الصيام، فتح النافذة، وغلقها — مع عدّاد نسبي من دلوقتي.</p>
+<div class="presets">
+<button type="button" class="preset" onclick="preset('16','21:00')">مثال: 16:8 وآخر وجبة 9 مساءً</button>
+<button type="button" class="preset" onclick="preset('14','20:00')">مثال: 14:10 أخف</button>
+<button type="button" class="preset" onclick="preset('12','22:00')">مثال: 12:12 للمبتدئ</button>
+</div>
+<div class="form-grid">
+<div class="field full"><label>خطة الصيام</label>
+<div class="choice-grid" id="plan-choices">
+<button type="button" class="choice" data-value="12"><span>🌱</span>12:12<small>صيام 12س · أكل 12س</small></button>
+<button type="button" class="choice" data-value="14"><span>🌤️</span>14:10<small>صيام 14س · أكل 10س</small></button>
+<button type="button" class="choice active" data-value="16"><span>⏳</span>16:8<small>صيام 16س · أكل 8س</small></button>
+<button type="button" class="choice" data-value="18"><span>🔥</span>18:6<small>صيام 18س · أكل 6س</small></button>
+</div><input type="hidden" id="plan" value="16"></div>
+<div class="field full"><label for="start">وقت آخر وجبة</label>
+<input type="time" id="start" value="21:00">
+<div class="hint">لو الوقت لسه ما جاش النهاردة، هنحسبه من امبارح تلقائيًا.</div></div>
+</div>
+<button type="button" class="btn" style="width:100%;margin-top:18px" onclick="calc()">احسب نافذتي</button>
+<div id="error" class="error" role="alert"></div>
+<p class="small">🔒 تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم ولا تحتاج تسجيلًا.</p>
+<p class="small">تنبيه طبي: المؤقت لتنظيم الوقت فقط وليس توصية بالصيام. مع سكري أو أدوية أو حمل أو اضطراب أكل استشر طبيبًا، ولا ادعاء بفوائد علاجية.</p>
+</section>
+
+<aside class="card result-card">
+<div id="result-empty" class="result-empty"><div class="big">⏳</div><p>موعد فتح نافذة الأكل وخطك الزمني هيظهروا هنا.</p></div>
+<div id="result" class="result" aria-live="polite"></div>
+</aside>
+</div>
+
+<section class="cta-card">
+<h2>مشروبات بدون سكر لفترة الصيام؟</h2>
+<p>شوف خيارات إلكتروليتات/مشروبات بدون سكر من iHerb لو تناسبك — دون أي ادعاء بضرورتها، والماء يظل الأساس.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف الاختيار</a>
+<p class="small" style="color:#fecdd3">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: إلكتروليتات/مشروبات بدون سكر من iHerb دون ادعاء ضرورة عبر iHerb Affiliate Program.</p>
+</section>
+
+<section class="block">
+<div class="section-head"><div><h2>قبل ما تصوم</h2><p>ثلاثة أسئلة مهمة عن المؤقت.</p></div></div>
+<div class="faq">
+<details><summary>أبدأ بـ12:12 ولا 16:8؟</summary><p>المؤقت لا يوصي بخطة بعينها. كثيرون يبدؤون بالأخف ويراقبون الطاقة والنوم والجوع، وأي خطة تسبب دوخة أو هبوطًا تستحق التوقف واستشارة طبيب.</p></details>
+<details><summary>إيه اللي يكسر الصيام؟</summary><p>الأداة تحسب الوقت فقط ولا تحدد قواعد مشروباتك. عمومًا المشروبات ذات السعرات تُعامل كأكل في أغلب الأنظمة، لكن التفاصيل تختلف حسب هدفك وحالتك الصحية.</p></details>
+<details><summary>مين لازم يستشير طبيب الأول؟</summary><p>مرضى السكري، ومن يتناول أدوية بمواعيد مع الأكل، والحوامل والمرضعات، ومن لديهم تاريخ اضطراب أكل، وأي شخص يشعر بدوخة أو هبوط أثناء الصيام.</p></details>
+</div>
+</section>
+
+<section class="block related-wrap">
+<div class="section-head"><div><h2>أدوات ذات صلة</h2></div></div>
+<div id="related" class="related-grid"></div>
+</section>
+</main>
+
+<footer><div class="wrap foot-grid">
+<div><b style="color:#fff">أدوات مفيدة مجانية | Free Tools</b><p class="small">أدوات عربية مجانية تعمل من متصفحك دون تسجيل.</p></div>
+<div><a href="../../#tools">كل الأدوات</a> · <a href="../../#how">كيف تعمل</a><p class="small">© <span data-year></span> Free Tools</p></div>
+</div></footer>
+<div class="sticky-cta"><button type="button" class="btn" onclick="document.getElementById('form-card').scrollIntoView({behavior:'smooth'})">احسب نافذتي</button></div>
+
+<script src="../../assets/config.js"></script>
+<script src="../../assets/tools-data.js"></script>
+<script src="../../assets/shared.js"></script>
+<script>
+let tickTimer=null;
+function setChoice(groupId,hiddenId,value){
+  $(hiddenId).value=value;
+  document.querySelectorAll('#'+groupId+' .choice').forEach(b=>b.classList.toggle('active',b.dataset.value===String(value)));
+}
+function preset(plan,start){setChoice('plan-choices','plan',plan);$('start').value=start;calc();}
+function fmtTime(d){return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
+function dayLbl(d,now){
+  const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const diff=Math.round((a-b)/86400000);
+  return diff===0?'النهاردة':diff===1?'بكرة':diff===-1?'امبارح':'';
+}
+function durText(ms){
+  const mins=Math.max(0,Math.round(ms/60000)),h=Math.floor(mins/60),m=mins%60;
+  return h?fmt(h)+' ساعة و'+fmt(m)+' دقيقة':fmt(m)+' دقيقة';
+}
+function calc(){
+  clearError();
+  const v=$('start').value;
+  if(!v||!/^\d{2}:\d{2}$/.test(v))return showError('اختار وقت آخر وجبة الأول.');
+  const plan=parseInt($('plan').value,10),eat=24-plan;
+  const [h,m]=v.split(':').map(Number);
+  const now=new Date();
+  let start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0,0);
+  if(start>now)start=new Date(start.getTime()-86400000);
+  const open=new Date(start.getTime()+plan*3600000);
+  const close=new Date(open.getTime()+eat*3600000);
+  const inFast=now<open,inEat=now>=open&&now<close;
+  const elapsed=now-start,progress=clamp(elapsed/(plan*3600000)*100,0,100);
+  const status=inFast?`لسه في الصيام — فاضل <b id="countdown">${durText(open-now)}</b> على فتح النافذة`
+    :inEat?`نافذة الأكل مفتوحة — فاضل <b id="countdown">${durText(close-now)}</b> على غلقها`
+    :`نافذة الأكل خلصت من <b>${durText(now-close)}</b> — حدّث وقت آخر وجبة لبدء دورة جديدة`;
+  const html=`
+  <div class="hero-num"><div class="lbl">نافذة الأكل تفتح ${dayLbl(open,now)}</div><div class="num">${fmtTime(open)}</div><div class="lbl">خطة ${fmt(plan)}:${fmt(eat)} · تغلق ${fmtTime(close)} ${dayLbl(close,now)}</div></div>
+  <div class="callout ${inEat?'good':'info'}">${status}</div>
+  ${bar('⏳ تقدّم الصيام',progress,fmt(progress)+'%','coral')}
+  ${bar('🍽️ نافذة الأكل من اليوم',eat/24*100,fmt(eat)+' ساعات')}
+  <h3>خط يومك</h3>
+  <div class="timeline">
+    <div class="tl"><div class="tl-dot">🍽️</div><div><b>${fmtTime(start)} ${dayLbl(start,now)} — آخر وجبة</b><span>بداية عدّ الصيام (${fmt(plan)} ساعة)</span></div></div>
+    <div class="tl"><div class="tl-dot">🔓</div><div><b>${fmtTime(open)} ${dayLbl(open,now)} — تفتح نافذة الأكل</b><span>أول وجبة بعد الصيام</span></div></div>
+    <div class="tl"><div class="tl-dot">🔒</div><div><b>${fmtTime(close)} ${dayLbl(close,now)} — تغلق النافذة</b><span>آخر وجبة قبل صيام جديد (${fmt(eat)} ساعات أكل)</span></div></div>
+  </div>
+  <div class="stat-grid">${stat(fmt(plan)+'س','مدة الصيام')}${stat(fmt(eat)+'س','نافذة الأكل')}${stat(durText(elapsed),'منذ آخر وجبة')}</div>
+  <div class="callout"><b>تنبيه:</b> المؤقت لتنظيم الوقت فقط وليس توصية بالصيام. توقف واستشر طبيبًا عند دوخة/هبوط، ولا تصم دون إشراف مع أدوية أو حالة صحية.</div>
+  ${actionButtons('intermittent-fasting-timer.txt')}`;
+  const plain=`مؤقت صيامي ${plan}:${eat}\nآخر وجبة: ${fmtTime(start)} ${dayLbl(start,now)}\nنافذة الأكل تفتح: ${fmtTime(open)} ${dayLbl(open,now)} وتغلق: ${fmtTime(close)} ${dayLbl(close,now)}\n${inFast?'فاضل '+durText(open-now)+' على فتح النافذة':inEat?'النافذة مفتوحة، فاضل '+durText(close-now)+' على غلقها':'النافذة انتهت'}\nالمؤقت لتنظيم الوقت فقط وليس توصية بالصيام؛ استشر طبيبًا مع أدوية أو حالة صحية.`;
+  showResult(html,plain);
+  clearInterval(tickTimer);
+  const target=inFast?open:inEat?close:null;
+  if(target){tickTimer=setInterval(()=>{const el=$('countdown');if(!el)return clearInterval(tickTimer);const left=target-new Date();if(left<=0){clearInterval(tickTimer);calc();}else el.textContent=durText(left);},30000);}
+}
+bindChoices('plan-choices','plan');
+setupCTA('intermittent-fasting-timer');renderRelated('intermittent-fasting-timer');
+</script>
+</body>
+</html>

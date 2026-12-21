@@ -1,13 +1,134 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كاشف المنطقة الآمنة للفيديو العمودي | أدوات مفيدة مجانية</title><meta name="description" content="نص/وجه سليم في المونتاج ثم تغطيه أزرار المنصة — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="كاشف المنطقة الآمنة للفيديو العمودي"><meta property="og:description" content="النص ده هيختفي بعد ما تنشر الريل!"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>كاشف المنطقة الآمنة للفيديو العمودي</h1><p>Reels, TikTok &amp; Shorts Safe Zone Checker</p><p>النص ده هيختفي بعد ما تنشر الريل!</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>نص/وجه سليم في المونتاج ثم تغطيه أزرار المنصة</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label>ارفع لقطة 9:16</label><input id="file" type="file" accept="image/*"><label for="platform">المنصة</label><select id="platform"><option value="tiktok">TikTok</option><option value="reels">Reels</option><option value="shorts">Shorts</option></select><div style="position:relative;max-width:360px;margin:auto"><img id="prev" class="preview" alt="معاينة"><div id="overlay" style="position:absolute;inset:0;pointer-events:none"></div></div><button type="button" onclick="calc()">اعرض المنطقة الآمنة</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>جدول محتواك على أكثر من منصة مع Buffer</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Buffer جدولة وإدارة منشورات عبر Buffer Partner Program.</p></div>
-<p class="small">تنبيه: Overlays تقريبية تتغير؛ لا ملفات رسمية؛ إفصاح</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>$('file').onchange=e=>{$('prev').src=URL.createObjectURL(e.target.files[0])};
-function calc(){let o=$('overlay');let bottom=$('platform').value=='tiktok'?'22%':$('platform').value=='reels'?'20%':'18%';o.innerHTML=`<div style="position:absolute;top:0;left:0;right:0;height:12%;background:#ef444488"></div><div style="position:absolute;bottom:0;left:0;right:0;height:${bottom};background:#ef444488"></div><div style="position:absolute;bottom:25%;right:0;width:18%;height:45%;background:#f59e0b88"></div><div style="position:absolute;top:14%;bottom:24%;left:4%;right:20%;border:3px solid #22c55e"></div>`;show('الأخضر منطقة آمنة تقريبية، الأحمر/البرتقالي خطر تغطية. الـOverlays تقريبية وتتغير مع تحديثات التطبيقات. افحص الوجه والنص والمنتج وCTA.')}
-setupCTA('vertical-video-safe-zone-checker');</script></body></html>
+<title>كاشف المنطقة الآمنة للفيديو العمودي | أدوات مفيدة مجانية</title>
+<meta name="description" content="شوف فين أزرار TikTok وReels وShorts هتغطي وجهك ونصك قبل النشر: ارفع لقطة 9:16 أو جرّب نموذجًا مدمجًا واعرض المنطقة الآمنة — مجانًا وداخل متصفحك.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/vertical-video-safe-zone-checker/">
+<meta property="og:type" content="website"><meta property="og:title" content="كاشف المنطقة الآمنة للفيديو العمودي"><meta property="og:description" content="النص ده هيختفي بعد ما تنشر الريل!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/category-creator.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/vertical-video-safe-zone-checker/">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css">
+<style>
+.drop.drag{border-color:var(--teal);background:#ccfbf1}.drop b{display:block;font-family:Cairo;font-size:19px}.drop input{margin-top:12px;background:#fff}
+.danger{position:absolute;background:repeating-linear-gradient(45deg,rgba(239,68,68,.45) 0 10px,rgba(239,68,68,.28) 10px 20px);z-index:2;pointer-events:none}
+.warnzone{position:absolute;background:repeating-linear-gradient(45deg,rgba(245,158,11,.5) 0 10px,rgba(245,158,11,.3) 10px 20px);z-index:2;pointer-events:none}
+.zlabel{position:absolute;z-index:5;background:#081430d9;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;pointer-events:none}
+.rail{position:absolute;z-index:4;display:grid;gap:14px;pointer-events:none}.rail span{width:40px;height:40px;border-radius:50%;background:rgba(8,20,48,.55);color:#fff;display:grid;place-items:center;font-size:18px;border:1.5px solid #ffffff66}
+.captionmock{position:absolute;z-index:4;inset-inline-start:12px;pointer-events:none;color:#fff;text-shadow:0 1px 6px #0009;font-size:13px;line-height:1.6}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13.5px;font-weight:700;margin-top:10px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-inline-end:5px}
+</style></head><body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
+<nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
+
+<section class="tool-hero"><img class="bg" src="../../assets/img/category-creator.webp" alt="هاتف يعرض فيديو عمودي بمنطقة آمنة وإطارات كاروسيل ومصغّرة وتيشيرت">
+<div class="wrap"><div class="tool-hero-in"><p class="crumb"><a href="../../">الرئيسية</a> ← صناع محتوى وتصميم</p>
+<span class="eyebrow">📱 صناع محتوى وتصميم</span>
+<h1>كاشف المنطقة الآمنة للفيديو العمودي</h1><p class="en">Reels, TikTok &amp; Shorts Safe Zone Checker</p>
+<p class="hook">النص ده هيختفي بعد ما تنشر الريل!</p></div></div></section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="form-card"><h2>افحص لقطتك قبل النشر</h2>
+<p class="sub">نص/وجه سليم في المونتاج ثم تغطيه أزرار المنصة — ارفع لقطة 9:16 من فيديوك وهنرسم فوقها مناطق الخطر والمنطقة الآمنة لكل منصة.</p>
+<div class="presets" aria-label="أمثلة جاهزة">
+<button class="preset" type="button" onclick="preset('tiktok')">TikTok — أخطر أسفل</button>
+<button class="preset" type="button" onclick="preset('reels')">Reels</button>
+<button class="preset" type="button" onclick="preset('shorts')">Shorts</button>
+<button class="preset" type="button" onclick="demo()">▶ نموذج مدمج للتجربة</button>
+</div>
+<div class="drop" id="drop"><b>اسحب لقطة 9:16 هنا أو اضغط للاختيار</b><span class="small">Screenshot من المونتاج أو غلاف الفيديو — PNG أو JPG</span>
+<input id="file" type="file" accept="image/*" aria-label="ارفع لقطة 9:16"></div>
+<p class="hint" id="file-info">لسه ما اخترتش لقطة — النموذج المدمج جاهز للتجربة الفورية.</p>
+<div class="form-grid" style="margin-top:16px">
+<div class="field full"><label>المنصة</label>
+<div class="choice-grid" id="platform-choices">
+<button class="choice active" type="button" data-value="tiktok"><span>♪</span>TikTok<small>وصف وأزرار أثقل</small></button>
+<button class="choice" type="button" data-value="reels"><span>◎</span>Reels<small>إنستجرام</small></button>
+<button class="choice" type="button" data-value="shorts"><span>▶</span>Shorts<small>يوتيوب</small></button>
+</div><input id="platform" type="hidden" value="tiktok"></div>
+<div class="field full"><label>إظهار عناصر الواجهة التجريبية</label>
+<div class="choice-grid" id="ui-choices">
+<button class="choice active" type="button" data-value="on"><span>♥</span>مع الأزرار<small>قلب وتعليق ومشاركة</small></button>
+<button class="choice" type="button" data-value="off"><span>▢</span>مناطق فقط<small>أحمر وأخضر</small></button>
+</div><input id="showui" type="hidden" value="on"></div>
+</div>
+<button class="btn" type="button" onclick="calc()" style="width:100%;margin-top:18px">اعرض المنطقة الآمنة</button>
+<div id="error" class="error" role="alert"></div>
+<p class="small" style="margin-top:14px">🔒 خصوصيتك محفوظة: اللقطة بتتعرض وتتفحص داخل متصفحك فقط ولا تُرفع إلى أي خادم.</p>
+</section>
+
+<aside class="card result-card"><div id="result-empty" class="result-empty"><div class="big">📱</div>
+<p><b>هاتفك التجريبي هيظهر هنا</b><br>ارفع لقطة أو اضغط «نموذج مدمج» وشوف بنفسك إيه هيتغطى بعد النشر.</p></div>
+<div id="result" class="result" aria-live="polite"></div></aside>
+</div>
+
+<section class="cta-card"><h2>بتنشر على أكتر من منصة؟</h2>
+<p>الخطوة التالية (اختيارية): بعد ما تظبط المنطقة الآمنة لكل منصة، جدول محتواك ووزّعه من مكان واحد مع Buffer بدل النشر اليدوي المتكرر.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف Buffer ←</a>
+<p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Buffer جدولة وإدارة منشورات عبر Buffer Partner Program.</p></section>
+
+<section class="block"><div class="section-head"><div><h2>قواعد المنطقة الآمنة في 30 ثانية</h2><p>المناطق دي تقريبية وبتتغير مع تحديثات التطبيقات — اعتبرها هامش أمان، مش ملفًا رسميًا من المنصات.</p></div></div>
+<div class="faq">
+<details><summary>أحط النص والوجه فين بالضبط؟</summary><p>جوّه المستطيل الأخضر: ابعد عن أعلى 12٪ (شريط البحث/التبويبات)، وعن أسفل 18–22٪ حسب المنصة (الوصف واسم الحساب والموسيقى)، وعن شريط الأزرار الجانبي. العنوان والـCTA والمنتج لازم يعيشوا في النص.</p></details>
+<details><summary>ليه TikTok أخطر من Shorts في الأسفل؟</summary><p>لأن وصف TikTok وأزراره بياخدوا مساحة أكبر من أسفل الشاشة (حوالي 22٪ في تقديرنا مقابل 20٪ Reels و18٪ Shorts). لو بتصمم نسخة واحدة للكل، صمّم على أضيق منطقة — TikTok — وهتكون آمنة في الباقي غالبًا.</p></details>
+<details><summary>لقطتي مش 9:16 بالضبط، هتشتغل؟</summary><p>أيوه، هنعرضها مملوءة إطار الهاتف 9:16 زي ما المنصة هتعرضها (قصّ من الأطراف). لو لقطتك أعرض أو أقصر، راجع إيه اتقصّ من الجوانب قبل ما تعتمد التصميم.</p></details>
+</div></section>
+
+<section class="block related-wrap"><h2 style="font-size:28px;font-weight:900;margin-bottom:18px">أدوات ذات صلة</h2>
+<div id="related" class="related-grid"></div></section>
+</main>
+
+<footer><div class="wrap foot-grid"><div><b style="color:#fff;font-family:Cairo">أدوات مفيدة مجانية | Free Tools</b>
+<p class="small">20 أداة عربية تعمل من متصفحك — بدون تسجيل، وبياناتك على جهازك.</p></div>
+<div><a href="../../#tools">كل الأدوات</a> • <a href="../../#how">كيف تعمل؟</a> • <a href="../../#faq">الأسئلة</a>
+<p class="small">© <span data-year></span> Free Tools</p></div></div></footer>
+<div class="sticky-cta"><button class="btn" type="button" onclick="document.getElementById('form-card').scrollIntoView({behavior:'smooth'})">افحص المنطقة الآمنة مجانًا 📱</button></div>
+
+<script src="../../assets/config.js"></script><script src="../../assets/tools-data.js"></script><script src="../../assets/shared.js"></script>
+<script>
+const ZONES={tiktok:{name:'TikTok',top:12,bottom:22,side:18},reels:{name:'Reels',top:12,bottom:20,side:16},shorts:{name:'Shorts',top:10,bottom:18,side:15}};
+let imgSrc='',imgInfo='';
+bindChoices('platform-choices','platform');bindChoices('ui-choices','showui');
+document.querySelectorAll('#platform-choices .choice,#ui-choices .choice').forEach(b=>b.addEventListener('click',()=>{if(imgSrc)calc()}));
+function setPlatform(v){$('platform').value=v;document.querySelectorAll('#platform-choices .choice').forEach(b=>b.classList.toggle('active',b.dataset.value===v))}
+function preset(p){setPlatform(p);clearError();if(imgSrc)calc();else demo()}
+function loadSrc(src,name,w,h){imgSrc=src;imgInfo=name+(w?' • '+fmt(w)+'×'+fmt(h)+'px':'');$('file-info').textContent=imgInfo;calc()}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>loadSrc(u,f.name,im.naturalWidth,im.naturalHeight);im.onerror=()=>showError('مش قادر أقرأ الصورة دي — جرّب PNG أو JPG.');im.src=u});
+const drop=$('drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>loadSrc(u,f.name,im.naturalWidth,im.naturalHeight);im.src=u}else showError('اسحب ملف صورة (PNG أو JPG).')});
+function demo(){const c=document.createElement('canvas');c.width=720;c.height=1280;const x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,720,1280);g.addColorStop(0,'#123a6d');g.addColorStop(.6,'#0d9488');g.addColorStop(1,'#081430');x.fillStyle=g;x.fillRect(0,0,720,1280);
+x.fillStyle='#fbbf24';x.beginPath();x.arc(360,470,150,0,7);x.fill();
+x.fillStyle='#fda4af';x.beginPath();x.arc(360,440,105,0,7);x.fill();
+x.fillStyle='#081430';x.beginPath();x.arc(322,425,13,0,7);x.arc(398,425,13,0,7);x.fill();
+x.strokeStyle='#081430';x.lineWidth=10;x.beginPath();x.arc(360,465,48,.15*Math.PI,.85*Math.PI);x.stroke();
+x.fillStyle='#fb7185';x.beginPath();x.roundRect(170,590,380,300,60);x.fill();
+x.fillStyle='#fff';x.font='900 64px Cairo,sans-serif';x.textAlign='center';
+x.fillText('العنوان هنا',360,220);x.font='700 40px Cairo,sans-serif';x.fillText('نص مهم في المنتصف',360,980);
+x.fillStyle='rgba(255,255,255,.85)';x.font='700 34px Cairo,sans-serif';x.fillText('نص قريب من الأسفل… خطر!',360,1190);
+loadSrc(c.toDataURL('image/png'),'نموذج مدمج 9:16',720,1280)}
+function calc(){clearError();
+if(!imgSrc){showError('ارفع لقطة 9:16 أولًا — أو اضغط «نموذج مدمج للتجربة».');return}
+const z=ZONES[$('platform').value]||ZONES.tiktok,ui=$('showui').value==='on';
+const safeTop=z.top+2,safeBottom=z.bottom+2,safeSide=z.side+2;
+const safeW=100-4-safeSide,safeH=100-safeTop-safeBottom,safePct=safeW*safeH/100;
+const rail=ui?'<div class="rail" style="inset-inline-end:10px;bottom:'+(z.bottom+6)+'%"><span>♥</span><span>💬</span><span>↗</span><span>♪</span></div>'
++'<div class="captionmock" style="bottom:3%"><b>@حسابك</b><br>وصف الفيديو والهاشتاجات هنا…<br>♪ اسم الصوت</div>':'';
+const plain='منطقة آمنة تقريبية ('+z.name+'): ابعد عن أعلى '+z.top+'٪ وأسفل '+z.bottom+'٪ وشريط أزرار جانبي بعرض '+z.side+'٪. المساحة الآمنة حوالي '+Math.round(safePct)+'٪ من الشاشة. المناطق تقريبية وتتغير مع تحديثات التطبيقات؛ افحص الوجه والنص والمنتج والـCTA داخل الإطار الأخضر.';
+showResult('<div class="hero-num"><div class="num">'+fmt(safePct)+'٪ آمنة</div><div class="lbl">من شاشة '+z.name+' — الباقي معرّض للتغطية</div></div>'
++'<div class="phone"><div class="phone-screen"><img src="'+imgSrc+'" alt="لقطتك داخل إطار هاتف 9:16">'
++'<div class="danger" style="top:0;left:0;right:0;height:'+z.top+'%"></div>'
++'<div class="danger" style="bottom:0;left:0;right:0;height:'+z.bottom+'%"></div>'
++'<div class="warnzone" style="bottom:'+(z.bottom+3)+'%;inset-inline-end:0;width:'+z.side+'%;height:42%"></div>'
++'<div class="safe-zone" style="top:'+safeTop+'%;bottom:'+safeBottom+'%;inset-inline-start:4%;inset-inline-end:'+safeSide+'%"></div>'
++'<span class="safe-label" style="top:calc('+safeTop+'% + 6px);inset-inline-start:calc(4% + 6px)">المنطقة الآمنة</span>'
++'<span class="zlabel" style="top:4px;inset-inline-start:8px">أعلى '+fmt(z.top)+'٪</span>'
++'<span class="zlabel" style="bottom:4px;inset-inline-end:8px">أسفل '+fmt(z.bottom)+'٪</span>'+rail
++'</div></div>'
++'<div class="legend"><span><i class="sw" style="background:#ef4444"></i>خطر تغطية</span><span><i class="sw" style="background:#f59e0b"></i>أزرار جانبية</span><span><i class="sw" style="background:#2dd4bf"></i>آمن تقريبًا</span></div>'
++'<div class="stat-grid">'+stat(fmt(z.top)+'٪','خطر علوي')+stat(fmt(z.bottom)+'٪','خطر سفلي')+stat(fmt(z.side)+'٪','شريط الأزرار')+stat(fmt(safePct)+'٪','مساحة آمنة')+'</div>'
++bar('ارتفاع المنطقة الآمنة',safeH,fmt(safeH)+'٪ من الشاشة')
++bar('عرض المنطقة الآمنة',safeW,fmt(safeW)+'٪ من الشاشة','blue')
++'<div class="callout"><b>افحص بنفسك:</b> الوجه والعيون، العنوان، أي نص صغير، المنتج، وزر/دعوة الـCTA — كلهم لازم يكونوا جوّه الإطار الأخضر المتقطع. أي عنصر على الأحمر أو البرتقالي هيتغطى جزئيًا أو كليًا بعد النشر.</div>'
++'<div class="callout info"><b>الخطوة الجاية:</b> حرّك العناصر المعرّضة لقلب الشاشة في المونتاج، ولو بتنشر على الكل صمّم على TikTok (أضيق أسفل). المناطق تقريبية وتتغير مع تحديثات التطبيقات وليست ملفات رسمية من المنصات.</div>'
++actionButtons('safe-zone-'+$('platform').value+'.txt'),plain)}
+setupCTA('vertical-video-safe-zone-checker');renderRelated('vertical-video-safe-zone-checker');
+</script></body></html>

@@ -1,12 +1,76 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كم جيجا تحتاج في سفرك؟ | أدوات مفيدة مجانية</title><meta name="description" content="لا يعرف 1 أم 5 أم 20GB فيشتري عشوائيًا أو تجوال غالٍ — أداة مجانية تعمل من المتصفح دون تسجيل.">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كم جيجا تحتاج في سفرك؟ | أدوات مفيدة مجانية</title><meta name="description" content="احسب بيانات سفرك من الخرائط والفيديو والسوشيال والعمل، وشوف الباقة المقترحة وجدول بدائل أصغر وأكبر — مجانية من المتصفح دون تسجيل.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/travel-data-calculator/">
 <meta property="og:title" content="كم جيجا تحتاج في سفرك؟"><meta property="og:description" content="سافرت 7 أيام؟ ممكن تكون اشتريت جيجا زيادة بـ3 أضعاف احتياجك!"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>كم جيجا تحتاج في سفرك؟</h1><p>Travel Data Calculator</p><p>سافرت 7 أيام؟ ممكن تكون اشتريت جيجا زيادة بـ3 أضعاف احتياجك!</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>لا يعرف 1 أم 5 أم 20GB فيشتري عشوائيًا أو تجوال غالٍ</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="days">أيام السفر</label><input id="days" type="number" value="7" ><label for="maps">ساعات خرائط يوميًا</label><input id="maps" type="number" value="1" ><label for="video">ساعات فيديو يوميًا</label><input id="video" type="number" value="0.5" ><label for="social">ساعات سوشيال/واتساب يوميًا</label><input id="social" type="number" value="2" ><label for="work">ساعات عمل/اجتماعات يوميًا</label><input id="work" type="number" value="0" ><button type="button" onclick="calc()">احسب الآن</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>باقة eSIM لوجهتك قبل السفر؟ شوف Airalo</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: باقات Airalo eSIM حسب الوجهة عبر Airalo Affiliate Program.</p></div>
-<p class="small">تنبيه: لا وعد تغطية/سرعة/أرخص؛ توافق جهاز؛ إفصاح</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let mb=num('maps')*15+num('video')*700+num('social')*80+num('work')*500;let total=mb*num('days')/1000*1.2;show(`استهلاك يومي تقديري: <b>${fmt(mb)} MB</b>\nإجمالي ${num('days')} أيام + هامش أمان 20%: <b>${fmt(total,1)} GB</b>\nاختر باقة أعلى من الرقم بقليل. تأكد هاتفك يدعم eSIM ومفتوح الشبكة قبل الشراء. التقدير يختلف بالجودة والتطبيقات.`)}
-setupCTA('travel-data-calculator');</script></body></html>
+<meta property="og:image" content="../../assets/img/category-life.webp">
+<link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
+<nav class="nav"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
+<section class="tool-hero"><img class="bg" src="../../assets/img/category-life.webp" alt="">
+<div class="wrap tool-hero-in"><p class="crumb"><a href="../../">الرئيسية</a> ← بيت وحياة وسفر</p>
+<span class="eyebrow">بيت وحياة وسفر</span><h1>كم جيجا تحتاج في سفرك؟</h1><p class="en">Travel Data Calculator</p><p class="hook">سافرت 7 أيام؟ ممكن تكون اشتريت جيجا زيادة بـ3 أضعاف احتياجك!</p></div></section>
+<main class="wrap">
+<div class="layout">
+<section class="card" id="tool-form">
+<h2>احسب جيجاتك قبل ما تشتري باقة</h2>
+<p class="sub">حرّك السلايدرز على استخدامك اليومي المتوقع، وهنطلع لك الباقة المناسبة بدل التخمين أو التجوال الغالي.</p>
+<div class="presets"><button class="preset" type="button" onclick="preset2(7,2,0.5,2,0)">سياحة خفيفة ٧ أيام</button>
+<button class="preset" type="button" onclick="preset2(5,1,1,3,4)">شغل عن بعد</button>
+<button class="preset" type="button" onclick="preset2(10,2,3,4,0)">فيديو وسوشيال كتير</button></div>
+<div class="form-grid">
+<div class="field full"><label for="days">أيام السفر</label><div class="range-row"><input type="range" id="days" min="1" max="30" step="1" value="7"><output id="days-out"></output></div><p class="hint">مدة الرحلة كلها</p></div><div class="field full"><label for="maps">ساعات خرائط يوميًا</label><div class="range-row"><input type="range" id="maps" min="0" max="6" step="0.5" value="1"><output id="maps-out"></output></div><p class="hint">ملاحة وبحث عن أماكن</p></div><div class="field full"><label for="video">ساعات فيديو يوميًا</label><div class="range-row"><input type="range" id="video" min="0" max="8" step="0.5" value="0.5"><output id="video-out"></output></div><p class="hint">يوتيوب وريلز وبث مباشر — أثقل استهلاك</p></div><div class="field full"><label for="social">ساعات سوشيال / واتساب يوميًا</label><div class="range-row"><input type="range" id="social" min="0" max="8" step="0.5" value="2"><output id="social-out"></output></div><p class="hint">تصفح ورسائل ومكالمات صوتية</p></div><div class="field full"><label for="work">ساعات عمل / اجتماعات يوميًا</label><div class="range-row"><input type="range" id="work" min="0" max="8" step="0.5" value="0"><output id="work-out"></output></div><p class="hint">اجتماعات فيديو ورفع ملفات</p></div>
+</div>
+<button class="btn teal" type="button" style="width:100%;margin-top:18px" onclick="calc()">احسب الباقة المناسبة</button>
+
+<p class="small">🔒 تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم ولا تحتاج تسجيلًا.</p>
+<div id="error" class="error" role="alert"></div></section>
+<aside class="card result-card" aria-live="polite">
+<div id="result-empty" class="result-empty"><div class="big">📶</div><p>حرّك سلايدرز استخدامك اليومي واضغط «احسب الباقة المناسبة».</p></div>
+<div id="result" class="result"></div></aside>
+</div>
+<section class="cta-card"><h2>باقة eSIM لوجهتك قبل السفر؟ شوف Airalo</h2>
+<p>الخطوة التالية (اختيارية): اختر باقة قريبة من الرقم اللي طلع لك وقارنها بوجهتك ومدة رحلتك.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف الاختيار</a>
+<p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: باقات Airalo eSIM حسب الوجهة عبر Airalo Affiliate Program.</p></section>
+<section class="block"><div class="section-head"><div><h2>كيف تعمل؟ أسئلة سريعة</h2></div></div>
+<div class="faq"><details><summary>الأرقام دي محسوبة إزاي؟</summary><p>تقدير تقريبي لكل ساعة: خرائط ١٥ ميجا، فيديو ٧٠٠ ميجا، سوشيال ٨٠ ميجا، عمل واجتماعات ٥٠٠ ميجا، وبعدين بنضيف هامش أمان ٢٠٪. الاستهلاك الفعلي بيختلف بجودة الفيديو والتطبيقات.</p></details>
+<details><summary>أشتري باقة أكبر ولا على قد الرقم؟</summary><p>اختار أول باقة أعلى من نتيجتك بشوية. لو استخدامك هيقل عشان واي فاي الفندق، الباقة الأصغر في جدول البدائل ممكن تكفيك أيام أقل من رحلتك.</p></details>
+<details><summary>هل أي هاتف ينفع مع eSIM؟</summary><p>لا، لازم هاتفك يدعم eSIM ويكون مفتوح الشبكة. اتأكد من إعدادات هاتفك قبل الشراء، ومفيش وعد بتغطية أو سرعة أو إن ده الأرخص.</p></details></div></section>
+<section class="block related-wrap"><div class="section-head"><div><h2>أدوات ذات صلة</h2></div></div>
+<div id="related" class="related-grid"></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a>
+<p class="small">20 أداة عربية مجانية من قناة Free Tools • © <span data-year></span></p></div>
+<p class="small"><a href="../../#tools">كل الأدوات</a> • <a href="../../#how">كيف تعمل</a></p></div></footer>
+<div class="sticky-cta"><button class="btn" type="button" onclick="document.getElementById('tool-form').scrollIntoView({behavior:'smooth'})">ابدأ الحساب مجانًا</button></div>
+<script src="../../assets/config.js"></script><script src="../../assets/tools-data.js"></script><script src="../../assets/shared.js"></script>
+<script>
+function setChoice(gid,hid,val){const g=$(gid);if(!g)return;g.querySelectorAll('.choice').forEach(b=>b.classList.toggle('active',b.dataset.value==String(val)));if($(hid))$(hid).value=val}
+function setRange(id,val){const e=$(id);e.value=val;e.dispatchEvent(new Event('input'))}
+
+function syncDec(id,suffix){const r=$(id),o=$(id+'-out');const f=()=>o.textContent=fmt(+r.value,1).replace(/٫٠$/,'')+suffix;r.addEventListener('input',f);f()}
+syncRange('days','days-out',' يوم');['maps','video','social','work'].forEach(id=>syncDec(id,' ساعة'));
+function preset2(d,m,v,s,w){setRange('days',d);setRange('maps',m);setRange('video',v);setRange('social',s);setRange('work',w);calc()}
+function calc(){clearError();const days=num('days');if(days<1)return showError('اختر عدد أيام سفر صحيح.');
+const parts=[['خرائط وملاحة',num('maps')*15,''],['فيديو وبث',num('video')*700,'coral'],['سوشيال وواتساب',num('social')*80,'blue'],['عمل واجتماعات',num('work')*500,'violet']];
+const mb=parts.reduce((a,p)=>a+p[1],0);if(mb<=0)return showError('حرّك سلايدر واحد على الأقل فوق الصفر عشان نحسب استهلاكك.');
+const total=mb*days/1000*1.2;const tiers=[1,2,3,5,10,15,20,30,50,100];
+const rec=tiers.find(t=>t>=total)||100;const idx=tiers.indexOf(rec);
+const smaller=idx>0?tiers[idx-1]:null,bigger=idx<tiers.length-1?tiers[idx+1]:null;
+const daysFor=t=>Math.floor(t*1000/(mb*1.2));
+let html=`<div class="hero-num"><div class="num">${fmt(rec)} GB</div><div class="lbl">الباقة المقترحة لرحلة ${fmt(days)} يوم (احتياجك المحسوب ${fmt(total,1)} GB)</div></div>`;
+html+=`<div class="stat-grid">${stat(fmt(mb)+' MB','استهلاك يومي تقديري')}${stat(fmt(mb*days/1000,1)+' GB','قبل هامش الأمان')}${stat(fmt(total/days,2)+' GB','متوسط اليوم بالهامش')}</div>`;
+html+='<h3 style="margin:16px 0 4px">استهلاكك اليومي جاي منين؟</h3>'+parts.map(([n,v,c])=>bar(n,mb?v/mb*100:0,fmt(v)+' MB',c)).join('');
+html+='<h3 style="margin:18px 0 4px">جدول البدائل</h3><table><tr><th>الباقة</th><th>تكفي تقريبًا</th><th>مناسبة لو</th></tr>';
+if(smaller)html+=`<tr><td>${fmt(smaller)} GB</td><td>${fmt(daysFor(smaller))} يوم</td><td>هتعتمد على واي فاي كتير</td></tr>`;
+html+=`<tr><td><b>${fmt(rec)} GB ✓</b></td><td>${fmt(daysFor(rec))} يوم</td><td>استخدامك زي ما اخترته بالظبط</td></tr>`;
+if(bigger)html+=`<tr><td>${fmt(bigger)} GB</td><td>${fmt(daysFor(bigger))} يوم</td><td>عايز احتياطي وراحة بال</td></tr>`;
+html+='</table>';
+const top=parts.reduce((a,p)=>p[1]>a[1]?p:a,parts[0]);
+html+=`<div class="callout info">أكبر مستهلك عندك هو «${top[0]}». تأكد إن هاتفك يدعم eSIM ومفتوح الشبكة قبل الشراء. التقدير بيختلف بالجودة والتطبيقات، وده مش وعد تغطية أو سرعة.</div>`;
+html+=actionButtons('travel-data-calculator.txt');
+const plain=`باقة سفر مقترحة: ${rec} GB لرحلة ${days} يوم\nاستهلاك يومي تقديري: ${fmt(mb)} MB\nإجمالي + هامش أمان 20%: ${fmt(total,1)} GB\n`+parts.map(([n,v])=>n+': '+fmt(v)+' MB/يوم').join('\n')+'\nتأكد هاتفك يدعم eSIM ومفتوح الشبكة قبل الشراء.';
+showResult(html,plain)}
+setupCTA('travel-data-calculator');renderRelated('travel-data-calculator');
+</script></body></html>

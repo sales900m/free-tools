@@ -1,13 +1,136 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اختبار الصورة المصغرة بحجم الهاتف | أدوات مفيدة مجانية</title><meta name="description" content="مصغرة واضحة كبيرة لكنها تنهار بحجم الهاتف — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="اختبار الصورة المصغرة بحجم الهاتف"><meta property="og:description" content="صورتك المصغرة حلوة… بس محدش شايفها!"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>اختبار الصورة المصغرة بحجم الهاتف</h1><p>YouTube Thumbnail Mobile Squint Test</p><p>صورتك المصغرة حلوة… بس محدش شايفها!</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>مصغرة واضحة كبيرة لكنها تنهار بحجم الهاتف</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label>ارفع صورة مصغرة</label><input id="file" type="file" accept="image/*"><label for="blur">Blur اختبار التضييق 0-8</label><input id="blur" type="number" value="2" ><div id="sizes"></div><button type="button" onclick="calc()">اختبر الأحجام</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>صمّم نسخة أقوى بسرعة مع Adobe Express</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Adobe Express وCreative Cloud عبر Adobe Affiliate Program.</p></div>
-<p class="small">تنبيه: لا ضمان CTR؛ درجة إرشادية؛ إفصاح؛ علامة Adobe</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>let src='';$('file').onchange=e=>{src=URL.createObjectURL(e.target.files[0]);calc()};
-function calc(){if(!src){show('ارفع صورة أولًا');return}$('sizes').innerHTML=[640,320,168,120].map(w=>`<div><p>${w}px</p><img src="${src}" style="width:${w}px;max-width:100%;filter:blur(${num('blur')}px)"></div>`).join('')+`<div style="background:#111;padding:10px"><img src="${src}" style="width:168px;filter:grayscale(1)"></div>`;show('لو الكلمات اختفت عند 120-168px أو في الأبيض والأسود، كبّر الخط وقلل الكلمات وزود التباين. الدرجة إرشادية لا تتنبأ بـCTR.')}
-setupCTA('thumbnail-mobile-squint-test');</script></body></html>
+<title>اختبار الصورة المصغرة بحجم الهاتف | أدوات مفيدة مجانية</title>
+<meta name="description" content="مصغّرتك واضحة كبيرة لكنها قد تنهار بحجم الهاتف: عاينها عند 640 و320 و168 و120 بكسل، جرّب Blur التضييق والأبيض والأسود، وخد درجة وضوح تقديرية — مجانًا وداخل متصفحك.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/thumbnail-mobile-squint-test/">
+<meta property="og:type" content="website"><meta property="og:title" content="اختبار الصورة المصغرة بحجم الهاتف"><meta property="og:description" content="صورتك المصغرة حلوة… بس محدش شايفها!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/category-creator.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/thumbnail-mobile-squint-test/">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css">
+<style>
+.drop.drag{border-color:var(--teal);background:#ccfbf1}.drop b{display:block;font-family:Cairo;font-size:19px}.drop input{margin-top:12px;background:#fff}
+.sizes{display:grid;gap:16px}.sizebox{background:#f8fbff;border:1px solid #e2eaf6;border-radius:18px;padding:14px;text-align:center}
+.sizebox b{font-family:Cairo;display:block;margin-bottom:8px}.sizebox img{margin:auto;border-radius:10px;max-width:100%}
+.sizebox.dark{background:#111827;color:#fff;border-color:#111827}
+.feed{max-width:300px;margin:auto;background:#fff;border:1px solid #e2eaf6;border-radius:18px;overflow:hidden;text-align:right;box-shadow:var(--shadow2)}
+.feed img{width:100%;border-radius:0}.feed div{padding:10px 12px}.feed b{font-family:Cairo;font-size:15px;line-height:1.5;display:block}.feed span{color:var(--muted);font-size:12.5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.row2{grid-template-columns:1fr}}
+</style></head><body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
+<nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
+
+<section class="tool-hero"><img class="bg" src="../../assets/img/category-creator.webp" alt="مصغّرة فيديو بزر تشغيل وهاتف عمودي وإطارات كاروسيل وتيشيرت">
+<div class="wrap"><div class="tool-hero-in"><p class="crumb"><a href="../../">الرئيسية</a> ← صناع محتوى وتصميم</p>
+<span class="eyebrow">🖼️ صناع محتوى وتصميم</span>
+<h1>اختبار الصورة المصغرة بحجم الهاتف</h1><p class="en">YouTube Thumbnail Mobile Squint Test</p>
+<p class="hook">صورتك المصغرة حلوة… بس محدش شايفها!</p></div></div></section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="form-card"><h2>ضيّق عينك زي المشاهد</h2>
+<p class="sub">مصغّرة واضحة كبيرة لكنها تنهار بحجم الهاتف — أغلب المشاهدين بيشوفوها صغيرة في الفيد. ارفعها وهنعرضها بالأحجام الحقيقية مع Blur يحاكي نظرة سريعة.</p>
+<div class="presets" aria-label="أمثلة جاهزة">
+<button class="preset" type="button" onclick="preset(0)">بدون Blur</button>
+<button class="preset" type="button" onclick="preset(2)">نظرة سريعة • Blur 2</button>
+<button class="preset" type="button" onclick="preset(4)">تضييق قوي • Blur 4</button>
+<button class="preset" type="button" onclick="demo()">▶ مصغّرة تجريبية</button>
+</div>
+<div class="drop" id="drop"><b>اسحب مصغّرتك هنا أو اضغط للاختيار</b><span class="small">يفضّل 1280×720 — PNG أو JPG</span>
+<input id="file" type="file" accept="image/*" aria-label="ارفع صورة مصغرة"></div>
+<p class="hint" id="file-info">لسه ما اخترتش مصغّرة — جرّب التجريبية فورًا.</p>
+<div class="form-grid" style="margin-top:16px">
+<div class="field full"><label for="blur">Blur اختبار التضييق (Squint)</label>
+<div class="range-row"><input id="blur" type="range" min="0" max="8" step="0.5" value="2"><output id="blur-out">2</output></div>
+<p class="hint">حرّكه وشوف إمتى الكلمات والوجه بيختفوا — المعاينة بتتحدث فورًا.</p></div>
+<div class="field full"><label for="words">عدد كلمات المصغّرة (اختياري)</label>
+<input id="words" type="number" min="0" max="20" value="3">
+<p class="hint">القاعدة العملية: 3–4 كلمات كبار بالكتير. هنحسبها في الدرجة.</p></div>
+</div>
+<button class="btn" type="button" onclick="calc()" style="width:100%;margin-top:18px">اختبر الأحجام والوضوح</button>
+<div id="error" class="error" role="alert"></div>
+<p class="small" style="margin-top:14px">🔒 خصوصيتك محفوظة: المصغّرة بتتحلّل داخل متصفحك فقط (Canvas) ولا تُرفع إلى أي خادم.</p>
+</section>
+
+<aside class="card result-card"><div id="result-empty" class="result-empty"><div class="big">🖼️</div>
+<p><b>معاينات الهاتف هتظهر هنا</b><br>ارفع مصغّرتك وشوفها زي ما المشاهد هيشوفها: صغيرة، سريعة، ووسط زحمة الفيد.</p></div>
+<div id="result" class="result" aria-live="polite"></div></aside>
+</div>
+
+<section class="cta-card"><h2>المصغّرة انهارت في الاختبار؟</h2>
+<p>الخطوة التالية (اختيارية): صمّم نسخة أقوى بسرعة — خط أكبر، كلمات أقل، تباين أعلى — مع Adobe Express وCreative Cloud.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف Adobe Express ←</a>
+<p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Adobe Express وCreative Cloud عبر Adobe Affiliate Program. Adobe علامة لمالكها؛ الدرجة إرشادية ولا ضمان لأي CTR.</p></section>
+
+<section class="block"><div class="section-head"><div><h2>إزاي تعدّي اختبار التضييق؟</h2><p>الدرجة هنا تقديرية من تباين وألوان وحواف الصورة — الحكم الحقيقي عينك عند 120px.</p></div></div>
+<div class="faq">
+<details><summary>إيه الحجم اللي أحكم عنده؟</summary><p>168px و120px هما الاختبار الحقيقي (فيد الهاتف والاقتراحات). لو الفكرة والكلمات مفهومة هناك في ثانية واحدة، المصغّرة شغالة. 640px دي مجرد معاينة مريحة للمصمم.</p></details>
+<details><summary>ليه اختبار الأبيض والأسود؟</summary><p>بيكشف إن كان التباين (فاتح/غامق) شايل التصميم ولا الألوان بس. مصغّرة تنهار في الأبيض والأسود غالبًا هتضيع وسط فيد مزدحم — زوّد فرق الإضاءة بين النص والخلفية.</p></details>
+<details><summary>الدرجة دي بتتنبأ بـCTR؟</summary><p>لا. دي درجة وضوح تقديرية من تحليل بكسلات (تباين، تشبّع ألوان، كثافة حواف) وعدد الكلمات والـBlur. الـCTR الحقيقي بيتأثر بالعنوان والموضوع والجمهور — اعتبرها إنذار مبكر، مش وعد.</p></details>
+</div></section>
+
+<section class="block related-wrap"><h2 style="font-size:28px;font-weight:900;margin-bottom:18px">أدوات ذات صلة</h2>
+<div id="related" class="related-grid"></div></section>
+</main>
+
+<footer><div class="wrap foot-grid"><div><b style="color:#fff;font-family:Cairo">أدوات مفيدة مجانية | Free Tools</b>
+<p class="small">20 أداة عربية تعمل من متصفحك — بدون تسجيل، وبياناتك على جهازك.</p></div>
+<div><a href="../../#tools">كل الأدوات</a> • <a href="../../#how">كيف تعمل؟</a> • <a href="../../#faq">الأسئلة</a>
+<p class="small">© <span data-year></span> Free Tools</p></div></div></footer>
+<div class="sticky-cta"><button class="btn" type="button" onclick="document.getElementById('form-card').scrollIntoView({behavior:'smooth'})">اختبر مصغّرتك مجانًا 🖼️</button></div>
+
+<script src="../../assets/config.js"></script><script src="../../assets/tools-data.js"></script><script src="../../assets/shared.js"></script>
+<script>
+let img=new Image(),imgReady=false,imgName='';
+syncRange('blur','blur-out');
+$('blur').addEventListener('input',()=>{if(imgReady)calc()});
+$('words').addEventListener('change',()=>{if(imgReady)calc()});
+function preset(b){$('blur').value=b;$('blur-out').textContent=fmt(b);clearError();if(imgReady)calc();else demo()}
+function loadSrc(src,name){imgReady=false;img.onload=()=>{imgReady=true;imgName=name;$('file-info').textContent=name+' • '+fmt(img.naturalWidth)+'×'+fmt(img.naturalHeight)+'px';calc()};
+img.onerror=()=>showError('مش قادر أقرأ الصورة دي — جرّب PNG أو JPG.');img.src=src}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadSrc(URL.createObjectURL(f),f.name)});
+const drop=$('drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))loadSrc(URL.createObjectURL(f),f.name);else showError('اسحب ملف صورة (PNG أو JPG).')});
+function demo(){const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#f59e0b');g.addColorStop(1,'#ef4444');x.fillStyle=g;x.fillRect(0,0,1280,720);
+x.fillStyle='#081430';x.beginPath();x.arc(980,360,230,0,7);x.fill();
+x.fillStyle='#fda4af';x.beginPath();x.arc(980,330,150,0,7);x.fill();
+x.fillStyle='#081430';x.beginPath();x.arc(925,305,20,0,7);x.arc(1035,305,20,0,7);x.fill();
+x.strokeStyle='#081430';x.lineWidth=16;x.beginPath();x.arc(980,400,62,.1*Math.PI,.9*Math.PI);x.stroke();
+x.fillStyle='#fff';x.strokeStyle='#081430';x.lineWidth=18;x.textAlign='center';
+x.font='900 190px Cairo,sans-serif';x.strokeText('٥ أخطاء!',430,320);x.fillText('٥ أخطاء!',430,320);
+x.font='900 120px Cairo,sans-serif';x.strokeText('بتقتلك',430,500);x.fillText('بتقتلك',430,500);
+$('words').value=3;loadSrc(c.toDataURL('image/png'),'مصغّرة تجريبية')}
+function analyse(){const w=160,h=Math.max(1,Math.round(160*img.naturalHeight/img.naturalWidth));
+const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
+let sum=0,sum2=0,sat=0,n=w*h;const lum=new Float32Array(n);
+for(let i=0,p=0;i<d.length;i+=4,p++){const r=d[i],g=d[i+1],b=d[i+2];
+const l=.2126*r+.7152*g+.0722*b;lum[p]=l;sum+=l;sum2+=l*l;
+const mx=Math.max(r,g,b),mn=Math.min(r,g,b);sat+=mx? (mx-mn)/mx:0}
+const mean=sum/n,std=Math.sqrt(Math.max(0,sum2/n-mean*mean));
+let edge=0,ec=0;for(let yy=0;yy<h;yy++)for(let xx=1;xx<w;xx++){edge+=Math.abs(lum[yy*w+xx]-lum[yy*w+xx-1]);ec++}
+return{contrast:clamp(std/55*100,0,100),color:clamp(sat/n*190,0,100),edges:clamp(edge/ec/22*100,0,100),mean}}
+function calc(){clearError();
+if(!imgReady||!img.naturalWidth){showError('ارفع مصغّرة أولًا — أو اضغط «مصغّرة تجريبية».');return}
+const blur=clamp(num('blur'),0,8),words=Math.max(0,num('words')),a=analyse();
+const wordScore=words===0?70:clamp(110-words*14,15,100);
+let score=Math.round(clamp(a.contrast*.4+a.color*.25+a.edges*.2+wordScore*.15-blur*2.5+6,2,98));
+const verdict=score>=75?'واضحة حتى وهي صغيرة — كمل بيها':score>=55?'مقبولة، بس فيه حاجة هتضيع في الفيد':'بتنهار بحجم الهاتف — أعد تصميمها أكبر وأبسط';
+const tips=[];if(a.contrast<55)tips.push('زوّد التباين: نص فاتح على خلفية غامقة أو العكس، مع حدود سميكة للخط.');
+if(words>4)tips.push('قلل الكلمات لـ3–4 وكبّر الخط — العنوان بيشرح الباقي.');
+if(a.color<40)tips.push('الألوان باهتة: لون واحد صارخ للخلفية أو العنصر الرئيسي بيشد العين.');
+if(a.edges>85)tips.push('تفاصيل كتير: بسّط الخلفية وخلي عنصرًا واحدًا بطلًا (وجه/منتج/رقم).');
+if(!tips.length)tips.push('حافظ على البساطة دي، وجرّب نسخة تانية بزاوية/تعبير مختلف للاختبار A/B.');
+const sizes=[640,320,168,120].map(w=>'<div class="sizebox"><b>'+fmt(w)+'px'+(w===168?' — فيد الهاتف':w===120?' — الاقتراحات':'')+'</b><img src="'+img.src+'" alt="مصغّرة بعرض '+w+' بكسل" style="width:'+w+'px;filter:blur('+blur+'px)"></div>').join('');
+const plain='اختبار مصغّرة بحجم الهاتف: درجة وضوح تقديرية '+score+'/100 ('+verdict+') عند Blur '+blur+'. تباين '+Math.round(a.contrast)+'٪، ألوان '+Math.round(a.color)+'٪، حواف '+Math.round(a.edges)+'٪، كلمات '+words+'. الدرجة إرشادية ولا تتنبأ بـCTR. '+tips.join(' ');
+showResult(gauge(score,fmt(score),'درجة وضوح تقديرية / 100')
++'<div class="callout '+(score>=75?'good':score>=55?'':'bad')+'" style="text-align:center"><b>'+verdict+'</b></div>'
++bar('التباين فاتح/غامق',a.contrast,fmt(a.contrast)+'٪')
++bar('حيوية الألوان',a.color,fmt(a.color)+'٪','coral')
++bar('وضوح الحواف والتفاصيل',a.edges,fmt(a.edges)+'٪','blue')
++bar('اقتصاد الكلمات ('+fmt(words)+')',wordScore,fmt(wordScore)+'٪','amber')
++'<b>زي ما المشاهد هيشوفها (Blur '+fmt(blur,1)+'):</b><div class="sizes" style="margin-top:10px">'+sizes+'</div>'
++'<div class="row2" style="margin-top:16px"><div class="sizebox dark"><b>أبيض وأسود • 168px</b><img src="'+img.src+'" alt="مصغّرة بالأبيض والأسود" style="width:168px;filter:grayscale(1) blur('+blur+'px)"></div>'
++'<div class="sizebox"><b>وسط فيد الهاتف</b><div class="feed"><img src="'+img.src+'" alt="مصغّرة وسط فيد" style="filter:blur('+blur+'px)"><div><b>عنوان الفيديو بيظهر هنا تحت المصغّرة</b><span>قناتك • قبل ساعتين • ١٢ ألف مشاهدة</span></div></div></div></div>'
++'<div class="callout info"><b>الخطوة الجاية:</b> '+tips.join(' ')+' لو الكلمات اختفت عند 120–168px أو في الأبيض والأسود، كبّر الخط وقلل الكلمات وزوّد التباين قبل أي حاجة تانية.</div>'
++actionButtons('thumbnail-squint-test.txt'),plain)}
+setupCTA('thumbnail-mobile-squint-test');renderRelated('thumbnail-mobile-squint-test');
+</script></body></html>

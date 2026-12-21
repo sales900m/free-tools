@@ -1,12 +1,134 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فاضل كام يوم؟ مخطط مذاكرة وحاسبة درجة | أدوات مفيدة مجانية</title><meta name="description" content="تسويف ولا يعرف ساعات يومية ولا درجة نهائي مطلوبة — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="فاضل كام يوم؟ مخطط مذاكرة وحاسبة درجة"><meta property="og:description" content="الامتحان بعد 12 يوم ولسه ما بدأتش؟ احسبها بالساعة…"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>فاضل كام يوم؟ مخطط مذاكرة وحاسبة درجة</h1><p>Exam Countdown Study Planner &amp; Grade Calculator</p><p>الامتحان بعد 12 يوم ولسه ما بدأتش؟ احسبها بالساعة…</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>تسويف ولا يعرف ساعات يومية ولا درجة نهائي مطلوبة</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="exam">تاريخ الامتحان</label><input id="exam" type="date" value="" ><label for="units">وحدات/محاضرات كل المواد</label><input id="units" type="number" value="40" ><label for="perday">وحدات تقدر تخلصها يوميًا</label><input id="perday" type="number" value="3" ><label for="current">درجتك الحالية</label><input id="current" type="number" value="18" ><label for="currentmax">من</label><input id="currentmax" type="number" value="40" ><label for="target">تقدير مستهدف % من المادة</label><input id="target" type="number" value="85" ><button type="button" onclick="calc()">احسب الآن</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>كورس يقوّيك في المادة؟ شوف Coursera</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Coursera Plus وكورسات حسب المادة عبر Coursera Affiliate Program.</p></div>
-<p class="small">تنبيه: لا وعد نجاح؛ إفصاح؛ أسعار تتغير</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let days=Math.ceil((new Date($('exam').value)-new Date())/86400000);let needDays=Math.ceil(num('units')/num('perday'));let finalNeeded=num('target')-num('current');let finalMax=100-num('currentmax');show(`باقي: <b>${fmt(days)} يوم</b>\nتحتاج ${fmt(needDays)} يوم مذاكرة بمعدلك، واترك آخر يومين مراجعة.\nعشان توصل ${num('target')}% محتاج ${fmt(finalNeeded)} من ${fmt(finalMax)} في النهائي (${fmt(finalNeeded/finalMax*100)}%).\nلا وعد بنجاح؛ الخطة تنظيم فقط.`)}
-setupCTA('exam-study-planner');</script></body></html>
+<title>فاضل كام يوم؟ مخطط مذاكرة وحاسبة درجة | أدوات مفيدة مجانية</title>
+<meta name="description" content="احسب الأيام المتبقية للامتحان، وخطة مذاكرة يومية بالوحدات، والدرجة المطلوبة في النهائي للوصول لتقديرك المستهدف، مجانًا.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/exam-study-planner/">
+<meta property="og:type" content="website"><meta property="og:title" content="فاضل كام يوم؟ مخطط مذاكرة وحاسبة درجة"><meta property="og:description" content="الامتحان بعد 12 يوم ولسه ما بدأتش؟ احسبها بالساعة…"><meta property="og:image" content="../../assets/img/category-productivity.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/exam-study-planner/">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
+<nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
+
+<section class="tool-hero"><img class="bg" src="../../assets/img/category-productivity.webp" alt="" fetchpriority="high">
+<div class="wrap"><div class="tool-hero-in">
+<p class="crumb"><a href="../../">الرئيسية</a> ← <a href="../../#tools">كل الأدوات</a> ← إنتاجية وتعليم ووظائف</p>
+<span class="eyebrow">📚 إنتاجية وتعليم ووظائف</span>
+<h1>فاضل كام يوم؟ مخطط مذاكرة وحاسبة درجة</h1>
+<p class="en">Exam Countdown Study Planner &amp; Grade Calculator</p>
+<p class="hook">الامتحان بعد 12 يوم ولسه ما بدأتش؟ احسبها بالساعة…</p>
+</div></div></section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="tool-form">
+<h2>خطط مذاكرتك لحد يوم الامتحان</h2>
+<p class="sub">حدّد التاريخ وعدد الوحدات ومعدلك اليومي، وهنبني لك جدول أيام ونحسب درجة النهائي المطلوبة لتقديرك.</p>
+<div class="presets">
+<button class="preset" type="button" onclick="preset(12,40,4,30,40,85)">امتحان بعد ١٢ يوم</button>
+<button class="preset" type="button" onclick="preset(30,60,3,32,40,90)">شهر كامل بهدوء</button>
+<button class="preset" type="button" onclick="preset(7,21,4,20,40,75)">أسبوع ضغط</button>
+</div>
+<div class="form-grid">
+<div class="field full"><label for="exam">تاريخ الامتحان</label><input id="exam" type="date"></div>
+<div class="field full"><label for="units">وحدات/محاضرات كل المواد</label>
+<div class="range-row"><input id="units" type="range" min="1" max="200" step="1" value="40"><output id="units-out"></output></div></div>
+<div class="field full"><label for="perday">وحدات تقدر تخلصها يوميًا</label>
+<div class="range-row"><input id="perday" type="range" min="1" max="15" step="1" value="3"><output id="perday-out"></output></div>
+<p class="hint">كن صادقًا مع نفسك: معدل تقدر تثبت عليه كل يوم، لا معدل يوم الحماس.</p></div>
+<div class="field"><label for="current">درجتك الحالية (أعمال سنة/ميدتيرم)</label><input id="current" type="number" min="0" max="100" value="28"></div>
+<div class="field"><label for="currentmax">من كم؟</label><input id="currentmax" type="number" min="0" max="100" value="40">
+<p class="hint">الباقي من ١٠٠ هو درجة الامتحان النهائي.</p></div>
+<div class="field full"><label for="target">التقدير المستهدف من المادة</label>
+<div class="range-row"><input id="target" type="range" min="50" max="100" step="1" value="85"><output id="target-out"></output></div></div>
+</div>
+<button class="btn teal" type="button" style="width:100%;margin-top:18px" onclick="calc()">ابنِ خطة المذاكرة ←</button>
+<p class="small">🔒 خصوصيتك: حساباتك تتم داخل متصفحك فقط، ولا تُرفع أي بيانات إلى خادم.</p>
+<p class="small">تنبيه: لا وعد بنجاح أو تقدير؛ الخطة تنظيم للوقت فقط، والأسعار/الكورسات المقترحة تتغير.</p>
+</section>
+
+<aside class="card result-card" aria-live="polite">
+<div id="result-empty" class="result-empty"><div class="big">📚</div><p>خطتك هتظهر هنا: أيام متبقية، جدول مذاكرة بالأيام، ودرجة النهائي المطلوبة بالضبط.</p></div>
+<div id="result" class="result"></div>
+<div id="error" class="error" role="alert"></div>
+</aside>
+</div>
+
+<section class="cta-card">
+<h2>كورس يقوّيك في المادة؟ شوف Coursera</h2>
+<p>لو وحدة واقفة معاك، شرح متخصص من Coursera Plus وكورسات حسب المادة قد يختصر عليك أيامًا من التخبط.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف الاختيار ←</a>
+<p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Coursera Plus وكورسات حسب المادة عبر Coursera Affiliate Program.</p>
+</section>
+
+<section class="block">
+<div class="section-head"><div><h2>كيف تعمل؟ وأسئلة شائعة</h2><p>خطة واقعية بمعدلك أنت، مع يومين مراجعة محجوزين قبل الامتحان.</p></div></div>
+<div class="faq">
+<details><summary>ليه آخر يومين مراجعة مش مذاكرة جديدة؟</summary><p>لأن تثبيت ما ذاكرته وحل امتحانات سابقة قبل الامتحان أنفع من حشو وحدة جديدة تنساها. الخطة تحجز آخر يومين للمراجعة تلقائيًا عند حساب المعدل المطلوب.</p></details>
+<details><summary>درجة النهائي المطلوبة بتتحسب إزاي؟</summary><p>المطلوب = التقدير المستهدف − درجتك الحالية، ودرجة النهائي القصوى = ١٠٠ − الدرجة القصوى لأعمال السنة. لو المطلوب أكبر من القصوى، فالتقدير غير ممكن حسابيًا مهما ذاكرت.</p></details>
+<details><summary>الخطة ضاغطة جدًا، أعمل إيه؟</summary><p>ارفع المعدل اليومي قليلًا، أو قلّص الوحدات بالتركيز على الأهم والأكثر تكرارًا في الامتحانات، أو اخفض التقدير المستهدف لهدف واقعي. لا تخدع نفسك بمعدل لن تثبت عليه.</p></details>
+</div>
+</section>
+
+<section class="block related-wrap"><h2 style="font-size:28px;font-weight:900;margin-bottom:18px">أدوات ذات صلة</h2><div id="related" class="related-grid"></div></section>
+</main>
+
+<footer><div class="wrap foot-grid">
+<div><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a>
+<p class="small">20 أداة عربية مجانية تعمل من متصفحك، بدون تسجيل وبدون رفع بياناتك.</p></div>
+<div><p><a href="../../#tools">كل الأدوات</a> • <a href="../../#how">كيف تعمل؟</a></p>
+<p class="small">© <span data-year></span> Free Tools — أدوات مفيدة مجانية</p></div>
+</div></footer>
+<div class="sticky-cta"><button class="btn teal" type="button" onclick="document.getElementById('tool-form').scrollIntoView({behavior:'smooth'})">ابنِ خطة المذاكرة</button></div>
+
+<script src="../../assets/config.js"></script>
+<script src="../../assets/tools-data.js"></script>
+<script src="../../assets/shared.js"></script>
+<script>
+function iso(d){return d.toISOString().slice(0,10)}
+function preset(days,units,perday,current,currentmax,target){clearError();let d=new Date();d.setDate(d.getDate()+days);$('exam').value=iso(d);$('units').value=units;$('perday').value=perday;$('current').value=current;$('currentmax').value=currentmax;$('target').value=target;syncAll();calc()}
+function syncAll(){['units','perday','target'].forEach(id=>$(id).dispatchEvent(new Event('input')))}
+function planRows(days,units,perday,examDate){
+let studyDays=Math.max(days-2,0),chunk=studyDays<=21?1:7,rows='',done=0,day=0;
+let fmtD=d=>d.toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'numeric'});
+while(done<units&&day<studyDays){let span=Math.min(chunk,studyDays-day),take=Math.min(units-done,perday*span);
+let from=new Date();from.setDate(from.getDate()+day);let to=new Date();to.setDate(to.getDate()+day+span-1);
+rows+=`<tr><td>${span===1?fmtD(from):fmtD(from)+' ← '+fmtD(to)}</td><td>الوحدات ${fmt(done+1)}–${fmt(done+take)}</td><td>${fmt(take)} وحدة</td></tr>`;done+=take;day+=span}
+if(done<units)rows+=`<tr><td>⚠️ متبقٍ</td><td>الوحدات ${fmt(done+1)}–${fmt(units)}</td><td>${fmt(units-done)} وحدة بلا وقت</td></tr>`;
+if(days>=2){let r1=new Date(examDate);r1.setDate(r1.getDate()-2);let r2=new Date(examDate);r2.setDate(r2.getDate()-1);
+rows+=`<tr><td>${fmtD(r1)} ← ${fmtD(r2)}</td><td>مراجعة شاملة + امتحانات سابقة</td><td>يومان</td></tr>`}
+rows+=`<tr><td>${fmtD(examDate)}</td><td><b>يوم الامتحان</b> — نوم كافٍ وفطور خفيف</td><td>🎯</td></tr>`;
+return rows}
+function calc(){clearError();
+if(!$('exam').value){showError('اختار تاريخ الامتحان الأول.');return}
+let examDate=new Date($('exam').value+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);
+let days=Math.round((examDate-today)/86400000);
+let units=num('units'),perday=num('perday'),current=num('current'),currentmax=num('currentmax'),target=num('target');
+if(days<=0){showError('تاريخ الامتحان لازم يكون في المستقبل — اختار تاريخًا قادمًا.');return}
+if(units<1||perday<1){showError('عدد الوحدات والمعدل اليومي لازم يكونا أكبر من صفر.');return}
+if(currentmax<0||currentmax>100||current<0||current>currentmax){showError('راجع درجتك الحالية: لا يمكن أن تتجاوز الدرجة القصوى لأعمال السنة.');return}
+let needDays=Math.ceil(units/perday),studyWindow=Math.max(days-2,1);
+let neededPerDay=units/studyWindow,slack=days-2-needDays;
+let finalNeeded=target-current,finalMax=100-currentmax;
+let finalPct=finalMax>0?finalNeeded/finalMax*100:0;
+let feasible=needDays+2<=days,tight=!feasible&&needDays<=days;
+let verdict=feasible?['good',`خطتك مريحة: تخلص في ${fmt(needDays)} يوم ويتبقى ${fmt(slack)} يوم احتياطي فوق يومي المراجعة. اثبت على ${fmt(perday)} وحدة يوميًا.`]
+:tight?['',`على الحافة: تحتاج ${fmt(needDays)} يوم من ${fmt(days)}، بلا يومي مراجعة كاملين. ارفع معدلك إلى ${fmt(Math.ceil(neededPerDay))} وحدة يوميًا لتستعيد المراجعة.`]
+:['bad',`المعدل الحالي لا يكفي: تحتاج ${fmt(needDays)} يوم والمتاح ${fmt(days)}. ارفع معدلك إلى ${fmt(Math.ceil(neededPerDay))} وحدة يوميًا على الأقل، أو ركّز على الوحدات الأهم.`];
+let gradeNote=finalNeeded<=0?`تقديرك المستهدف ${fmt(target)}٪ مضمون حسابيًا بدرجتك الحالية — النهائي لرفع التقدير أكثر.`
+:finalNeeded>finalMax?`التقدير المستهدف ${fmt(target)}٪ غير ممكن حسابيًا: تحتاج ${fmt(finalNeeded)} والنهائي من ${fmt(finalMax)} فقط. أقصى تقدير ممكن ${fmt(current+finalMax)}٪.`
+:`عشان توصل ${fmt(target)}٪ محتاج ${fmt(finalNeeded)} من ${fmt(finalMax)} في النهائي (${fmt(finalPct)}٪ من ورقة الامتحان).`;
+let html=`<div class="hero-num"><div class="num">${fmt(days)} يوم</div><div class="lbl">متبقية على الامتحان — كل يوم بيفرق</div></div>
+<div class="stat-grid">${stat(fmt(needDays)+' يوم','مذاكرة بمعدلك')}${stat(fmt(Math.ceil(neededPerDay))+' وحدة','معدل مطلوب يوميًا')}${stat(finalNeeded<=0?'٠':fmt(finalNeeded)+' / '+fmt(finalMax),'درجة النهائي المطلوبة')}${stat(fmt(target)+'%','تقديرك المستهدف')}</div>
+${bar('كفاية الوقت (مذاكرة + مراجعة)',(needDays+2)/days*100,fmt(needDays+2)+' من '+fmt(days)+' يوم',feasible?'':'coral')}
+${bar('تقدمك نحو التقدير المستهدف',current/target*100,fmt(current)+' من '+fmt(target),'blue')}
+${finalMax>0&&finalNeeded>0?bar('نسبة النهائي المطلوبة',finalPct,fmt(finalPct)+'%',finalNeeded>finalMax?'coral':'amber'):''}
+<div class="callout ${verdict[0]}"><b>قراءة الخطة:</b> ${verdict[1]}</div>
+<div class="callout info"><b>حساب الدرجة:</b> ${gradeNote}</div>
+<h3 style="margin:16px 0 4px">جدول خطة الأيام</h3>
+<table><thead><tr><th>اليوم</th><th>المهمة</th><th>الكمية</th></tr></thead><tbody>${planRows(days,units,perday,examDate)}</tbody></table>
+<p class="small">الخطوة التالية: ابدأ اليوم بوحدة واحدة فقط قبل أي شيء آخر، وعلّم على كل يوم تنجزه. لا وعد بنجاح؛ الخطة تنظيم فقط.</p>
+${actionButtons('exam-study-plan.txt')}`;
+let plain=`باقي على الامتحان: ${days} يوم\nتحتاج ${needDays} يوم مذاكرة بمعدل ${perday} وحدة يوميًا، واترك آخر يومين مراجعة.\nالمعدل المطلوب لإنهاء ${units} وحدة مع المراجعة: ${Math.ceil(neededPerDay)} وحدة يوميًا.\n${gradeNote}\nلا وعد بنجاح؛ الخطة تنظيم فقط.`;
+showResult(html,plain)}
+syncRange('units','units-out',' وحدة');syncRange('perday','perday-out',' / يوم');syncRange('target','target-out','٪');
+if(!$('exam').value){let d=new Date();d.setDate(d.getDate()+14);$('exam').value=iso(d)}
+setupCTA('exam-study-planner');renderRelated('exam-study-planner');
+</script></body></html>

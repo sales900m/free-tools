@@ -1,12 +1,135 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قبل ما تطلب من فريلانسر: مولّد بريف | أدوات مفيدة مجانية</title><meta name="description" content="طلب غامض يؤدي عروضًا متباينة وتعديلات لا نهائية — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="قبل ما تطلب من فريلانسر: مولّد بريف"><meta property="og:description" content="هتطلب لوجو؟ جملة واحدة غلط هتكلّفك أسبوع تعديلات…"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>قبل ما تطلب من فريلانسر: مولّد بريف</h1><p>Freelance Project Brief &amp; Budget Range Builder</p><p>هتطلب لوجو؟ جملة واحدة غلط هتكلّفك أسبوع تعديلات…</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>طلب غامض يؤدي عروضًا متباينة وتعديلات لا نهائية</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="service">نوع الخدمة</label><select id="service"><option value="هوية بصرية ولوجو">هوية/لوجو</option><option value="فيديو قصير">فيديو</option><option value="تصاميم سوشيال ميديا">سوشيال</option><option value="كتابة محتوى">كتابة</option><option value="موقع">موقع</option></select><label>هدف المشروع</label><input id="goal" value="زيادة مبيعات منتج جديد"><label>الجمهور</label><input id="aud" value="شباب مصر 20-35"><label>أمثلة تعجبك / أسلوب</label><input id="style" value="بسيط، ألوان هادئة"><label>التسليمات</label><input id="deliv" value="3 مفاهيم + ملفات مصدر"><label>الموعد النهائي</label><input id="deadline" type="date"><label for="budget">ميزانية تقريبية دولار</label><input id="budget" type="number" value="100" ><button type="button" onclick="calc()">احسب الآن</button> <button type="button" class="secondary" onclick="navigator.clipboard.writeText(document.getElementById('result').innerText);alert('تم النسخ')">انسخ البريف</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>ابعت البريف لفريلانسر أو اطلب الخدمة من Fiverr</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: خدمات Fiverr تصميم/فيديو/تسويق عبر Fiverr Affiliate Program.</p></div>
-<p class="small">تنبيه: نطاق إرشادي لا عرض سعر؛ لا وعد جودة؛ إفصاح</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){show(`بريف مشروع: ${$('service').value}\nالهدف: ${$('goal').value}\nالجمهور: ${$('aud').value}\nالأسلوب/أمثلة: ${$('style').value}\nالتسليمات: ${$('deliv').value}\nالموعد: ${$('deadline').value||'يُتفق عليه'}\nميزانية تقريبية: $${fmt(num('budget'))} (نطاق إرشادي لا عرض سعر)\nأسئلة قبل البدء: عدد التعديلات؟ حقوق الاستخدام؟ صيغ الملفات؟`)}
-setupCTA('freelance-brief-builder');</script></body></html>
+<title>قبل ما تطلب من فريلانسر: مولّد بريف | أدوات مفيدة مجانية</title>
+<meta name="description" content="حوّل طلبك الغامض إلى بريف مشروع منسق جاهز للنسخ والإرسال لأي فريلانسر، مع نطاق ميزانية ومدة إرشادية، مجانًا.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/freelance-brief-builder/">
+<meta property="og:type" content="website"><meta property="og:title" content="قبل ما تطلب من فريلانسر: مولّد بريف"><meta property="og:description" content="هتطلب لوجو؟ جملة واحدة غلط هتكلّفك أسبوع تعديلات…"><meta property="og:image" content="../../assets/img/category-productivity.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/freelance-brief-builder/">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
+<nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
+
+<section class="tool-hero"><img class="bg" src="../../assets/img/category-productivity.webp" alt="" fetchpriority="high">
+<div class="wrap"><div class="tool-hero-in">
+<p class="crumb"><a href="../../">الرئيسية</a> ← <a href="../../#tools">كل الأدوات</a> ← إنتاجية وتعليم ووظائف</p>
+<span class="eyebrow">✍️ إنتاجية وتعليم ووظائف</span>
+<h1>قبل ما تطلب من فريلانسر: مولّد بريف</h1>
+<p class="en">Freelance Project Brief &amp; Budget Range Builder</p>
+<p class="hook">هتطلب لوجو؟ جملة واحدة غلط هتكلّفك أسبوع تعديلات…</p>
+</div></div></section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="tool-form">
+<h2>اكتب بريف يفهمه أي فريلانسر</h2>
+<p class="sub">طلب غامض = عروض متباينة وتعديلات لا نهائية. املأ الحقول الموجهة وهنصيغ لك بريفًا منسقًا جاهزًا للإرسال.</p>
+<div class="presets">
+<button class="preset" type="button" onclick="preset('logo')">مثال: لوجو مقهى</button>
+<button class="preset" type="button" onclick="preset('video')">مثال: فيديو منتج</button>
+<button class="preset" type="button" onclick="preset('site')">مثال: متجر إلكتروني</button>
+</div>
+<div class="form-grid">
+<div class="field full"><label>نوع الخدمة</label>
+<div class="choice-grid" id="service-choices">
+<button class="choice active" type="button" data-value="هوية بصرية ولوجو"><span>◆</span>هوية/لوجو</button>
+<button class="choice" type="button" data-value="فيديو قصير"><span>▶</span>فيديو</button>
+<button class="choice" type="button" data-value="تصاميم سوشيال ميديا"><span>▦</span>سوشيال</button>
+<button class="choice" type="button" data-value="كتابة محتوى"><span>✎</span>كتابة</button>
+<button class="choice" type="button" data-value="موقع"><span>⌘</span>موقع</button>
+</div><input id="service" type="hidden" value="هوية بصرية ولوجو"></div>
+<div class="field full"><label for="goal">هدف المشروع — إيه النجاح بالنسبة لك؟</label>
+<input id="goal" type="text" value="زيادة مبيعات منتج جديد" placeholder="مثال: إطلاق هوية مقهى جديد تجذب شباب الجامعة"></div>
+<div class="field"><label for="aud">الجمهور المستهدف</label>
+<input id="aud" type="text" value="شباب مصر 20-35" placeholder="مثال: أمهات 25-40 في القاهرة"></div>
+<div class="field"><label for="style">أمثلة تعجبك / الأسلوب</label>
+<input id="style" type="text" value="بسيط، ألوان هادئة" placeholder="روابط أو وصف: بسيط، جريء، فاخر…"></div>
+<div class="field full"><label for="deliv">التسليمات بالضبط</label>
+<input id="deliv" type="text" value="3 مفاهيم + ملفات مصدر" placeholder="مثال: لوجو + نسخ ألوان + ملفات AI/PNG + دليل استخدام">
+<p class="hint">كلما حدّدت التسليمات وصيغ الملفات، قلّت التعديلات والمفاجآت.</p></div>
+<div class="field"><label for="deadline">الموعد النهائي</label><input id="deadline" type="date"></div>
+<div class="field"><label for="urgency">درجة الاستعجال</label>
+<select id="urgency"><option value="عادي">عادي — جودة أولًا</option><option value="مستعجل">مستعجل — أسرع تنفيذ</option><option value="مرن">مرن — أفضل سعر</option></select></div>
+<div class="field full"><label for="budget">ميزانية تقريبية (دولار)</label>
+<div class="range-row"><input id="budget" type="range" min="10" max="2000" step="10" value="100"><output id="budget-out"></output></div>
+<p class="hint">هنحوّلها لنطاق إرشادي للتفاوض، لا عرض سعر ملزم.</p></div>
+</div>
+<button class="btn teal" type="button" style="width:100%;margin-top:18px" onclick="calc()">ولّد البريف المنسق ←</button>
+<p class="small">🔒 خصوصيتك: البريف يُبنى داخل متصفحك فقط؛ لا تُرفع تفاصيل مشروعك إلى أي خادم.</p>
+<p class="small">تنبيه: نطاق الميزانية والمدة إرشادي لا عرض سعر، ولا وعد بجودة أي منفّذ.</p>
+</section>
+
+<aside class="card result-card" aria-live="polite">
+<div id="result-empty" class="result-empty"><div class="big">✍️</div><p>بريفك المنسق هيظهر هنا جاهزًا للنسخ أو التنزيل، مع بطاقة ميزانية ومدة إرشادية.</p></div>
+<div id="result" class="result"></div>
+<div id="error" class="error" role="alert"></div>
+</aside>
+</div>
+
+<section class="cta-card">
+<h2>ابعت البريف لفريلانسر أو اطلب الخدمة من Fiverr</h2>
+<p>بريف واضح يعني عروضًا قابلة للمقارنة. خدمات Fiverr في التصميم والفيديو والتسويق بداية عملية لطلبك.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف الاختيار ←</a>
+<p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: خدمات Fiverr تصميم/فيديو/تسويق عبر Fiverr Affiliate Program.</p>
+</section>
+
+<section class="block">
+<div class="section-head"><div><h2>كيف تعمل؟ وأسئلة شائعة</h2><p>خمس دقائق بريف واضح توفّر أسبوعًا من التعديلات.</p></div></div>
+<div class="faq">
+<details><summary>ليه البريف مهم قبل طلب عروض الأسعار؟</summary><p>لأن الفريلانسر يسعّر ما فهمه؛ فإذا كان الطلب غامضًا جاءت العروض متباينة وغير قابلة للمقارنة، وظهرت التكاليف لاحقًا في صورة تعديلات إضافية.</p></details>
+<details><summary>نطاق الميزانية ده سعر السوق؟</summary><p>لا، هو نطاق تفاوض إرشادي حول ميزانيتك أنت (من ٨٠٪ إلى ١٣٠٪ منها) يساعدك على قبول عرض أو رفضه. السعر الفعلي يحدده نطاق العمل وخبرة المنفّذ.</p></details>
+<details><summary>إيه الأسئلة اللي لازم أتفق عليها قبل البدء؟</summary><p>عدد جولات التعديلات، حقوق الاستخدام التجاري، صيغ الملفات النهائية وملفات المصدر، ومواعيد التسليمات المرحلية والدفعات.</p></details>
+</div>
+</section>
+
+<section class="block related-wrap"><h2 style="font-size:28px;font-weight:900;margin-bottom:18px">أدوات ذات صلة</h2><div id="related" class="related-grid"></div></section>
+</main>
+
+<footer><div class="wrap foot-grid">
+<div><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a>
+<p class="small">20 أداة عربية مجانية تعمل من متصفحك، بدون تسجيل وبدون رفع بياناتك.</p></div>
+<div><p><a href="../../#tools">كل الأدوات</a> • <a href="../../#how">كيف تعمل؟</a></p>
+<p class="small">© <span data-year></span> Free Tools — أدوات مفيدة مجانية</p></div>
+</div></footer>
+<div class="sticky-cta"><button class="btn teal" type="button" onclick="document.getElementById('tool-form').scrollIntoView({behavior:'smooth'})">ولّد البريف</button></div>
+
+<script src="../../assets/config.js"></script>
+<script src="../../assets/tools-data.js"></script>
+<script src="../../assets/shared.js"></script>
+<script>
+const DURATIONS={'هوية بصرية ولوجو':'٣–٧ أيام','فيديو قصير':'٢–٥ أيام','تصاميم سوشيال ميديا':'٢–٤ أيام','كتابة محتوى':'٢–٥ أيام','موقع':'٧–٢١ يومًا'};
+const EXAMPLES={
+logo:{service:'هوية بصرية ولوجو',goal:'إطلاق هوية مقهى مختص جديد تجذب شباب الجامعة',aud:'طلاب وشباب 18-30 في مدينة جامعية',style:'بسيط ودافئ، ألوان ترابية، خط عربي واضح',deliv:'3 مفاهيم لوجو + نسخ ألوان وأبيض/أسود + ملفات AI وPNG وSVG + دليل استخدام صفحة واحدة',budget:150,urgency:'عادي'},
+video:{service:'فيديو قصير',goal:'فيديو إعلاني 30 ثانية يزيد طلبات منتج عناية بالبشرة',aud:'سيدات مصر 25-40 مهتمات بالعناية الطبيعية',style:'إيقاع سريع، لقطات قبل/بعد، نصوص عربية كبيرة على الشاشة',deliv:'فيديو عمودي 9:16 بجودة 1080 + نسخة مربعة + ملف الترجمة',budget:80,urgency:'مستعجل'},
+site:{service:'موقع',goal:'متجر إلكتروني لبيع منتجات يدوية مع الدفع عند الاستلام',aud:'عملاء داخل مصر يطلبون من الهاتف',style:'نظيف وسريع، عربي RTL بالكامل، صور منتجات كبيرة',deliv:'متجر كامل + ربط دفع وشحن + تدريب ساعة على الإدارة',budget:600,urgency:'مرن'}};
+function setService(v){$('service').value=v;document.querySelectorAll('#service-choices .choice').forEach(b=>b.classList.toggle('active',b.dataset.value===v))}
+function preset(k){clearError();let e=EXAMPLES[k];setService(e.service);$('goal').value=e.goal;$('aud').value=e.aud;$('style').value=e.style;$('deliv').value=e.deliv;$('budget').value=e.budget;$('urgency').value=e.urgency;$('budget').dispatchEvent(new Event('input'));calc()}
+function calc(){clearError();
+let service=$('service').value,goal=$('goal').value.trim(),aud=$('aud').value.trim(),style=$('style').value.trim(),deliv=$('deliv').value.trim(),budget=num('budget'),urgency=$('urgency').value;
+if(!goal){showError('اكتب هدف المشروع الأول — ده أهم سطر في البريف.');return}
+if(!deliv){showError('حدّد التسليمات بالضبط عشان العروض تكون قابلة للمقارنة.');return}
+if(budget<=0){showError('حدّد ميزانية تقريبية أكبر من صفر.');return}
+let low=Math.round(budget*0.8),high=Math.round(budget*1.3),duration=DURATIONS[service]||'يُتفق عليها';
+let deadlineTxt='يُتفق عليه',daysLeft=null;
+if($('deadline').value){let d=new Date($('deadline').value+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);daysLeft=Math.round((d-t)/86400000);
+deadlineTxt=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+let brief=`بريف مشروع: ${service}
+الهدف: ${goal}
+الجمهور المستهدف: ${aud||'يُحدَّد مع المنفّذ'}
+الأسلوب/أمثلة تعجبني: ${style||'مفتوح لاقتراحات المنفّذ مع أمثلة'}
+التسليمات المطلوبة: ${deliv}
+الموعد النهائي: ${deadlineTxt}
+درجة الاستعجال: ${urgency}
+ميزانية تقريبية: $${fmt(budget)} (نطاق إرشادي $${fmt(low)}–$${fmt(high)}، لا عرض سعر)
+مدة تنفيذ إرشادية: ${duration}
+أسئلة قبل البدء: عدد جولات التعديلات؟ حقوق الاستخدام التجاري؟ صيغ الملفات وملفات المصدر؟ مواعيد التسليمات المرحلية والدفعات؟`;
+let warn=daysLeft!==null&&daysLeft<0?`<div class="callout bad"><b>انتبه:</b> الموعد النهائي الذي اخترته في الماضي — عدّله قبل إرسال البريف.</div>`
+:daysLeft!==null&&daysLeft<=3?`<div class="callout"><b>موعد ضاغط:</b> متبقٍ ${fmt(daysLeft)} يوم فقط؛ توقّع سعر استعجال أو قلّص التسليمات.</div>`:'';
+let html=`<div class="stat-grid">${stat('$'+fmt(low)+'–$'+fmt(high),'نطاق ميزانية إرشادي')}${stat(duration,'مدة تنفيذ إرشادية')}${stat(daysLeft===null?'يُتفق عليه':fmt(daysLeft)+' يوم','حتى الموعد النهائي')}</div>
+${warn}
+<h3 style="margin:8px 0">البريف المنسق — جاهز للإرسال</h3>
+<pre style="white-space:pre-wrap;background:#f8fbff;border:1px solid #e2eaf6;border-radius:18px;padding:18px;font-family:inherit;line-height:1.9;margin:0">${esc(brief)}</pre>
+<div class="callout info"><b>قبل ما تبعت:</b> أرفق أمثلة تعجبك وأمثلة لا تعجبك، واتفق كتابةً على التعديلات وحقوق الاستخدام وصيغ الملفات.</div>
+<p class="small">الخطوة التالية: انسخ البريف وابعه لثلاثة فريلانسرز على الأقل، وقارن العروض على نفس التسليمات.</p>
+${actionButtons('freelance-brief.txt')}`;
+showResult(html,brief)}
+bindChoices('service-choices','service');syncRange('budget','budget-out',' $');
+setupCTA('freelance-brief-builder');renderRelated('freelance-brief-builder');
+</script></body></html>

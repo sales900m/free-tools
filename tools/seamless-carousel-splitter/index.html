@@ -1,13 +1,131 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مقسّم الكاروسيل السلس | أدوات مفيدة مجانية</title><meta name="description" content="صورة عريضة تُقص وتقسيم يدوي يفسد الفواصل والوجوه — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="مقسّم الكاروسيل السلس"><meta property="og:description" content="صورتك العريضة مش لازم تتقص… خلّيها تتحرك مع السحب!"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>مقسّم الكاروسيل السلس</h1><p>Seamless Instagram Carousel Splitter</p><p>صورتك العريضة مش لازم تتقص… خلّيها تتحرك مع السحب!</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>صورة عريضة تُقص وتقسيم يدوي يفسد الفواصل والوجوه</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label>ارفع صورة عريضة</label><input id="file" type="file" accept="image/*"><label for="slices">عدد الشرائح 2-10</label><input id="slices" type="number" value="5" ><label for="ratio">مقاس الشريحة</label><select id="ratio"><option value="0.8">4:5</option><option value="1">1:1</option><option value="0.75">3:4</option></select><button type="button" onclick="calc()">قسّم الصورة</button><div id="out"></div>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>قوالب كاروسيل وتصاميم جاهزة؟ جرّب Kittl</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Kittl قوالب وتصاميم Merch عبر Kittl Affiliate Program.</p></div>
-<p class="small">تنبيه: إفصاح؛ لا إيحاء شراكة إنستجرام؛ لا ضمان وصول</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>let img=new Image();$('file').onchange=e=>{img.src=URL.createObjectURL(e.target.files[0])};
-function calc(){if(!img.src){show('ارفع صورة أولًا');return}let n=Math.min(10,Math.max(2,num('slices')));let r=parseFloat($('ratio').value);let sh=img.naturalHeight,sw=sh*r;let total=sw*n;let sx=Math.max(0,(img.naturalWidth-total)/2);let scale=Math.min(1,img.naturalWidth/total);sw*=scale;sh*=scale;sx=Math.max(0,(img.naturalWidth-sw*n)/2);$('out').innerHTML='';for(let i=0;i<n;i++){let c=document.createElement('canvas');c.width=1080;c.height=1080/r;let x=c.getContext('2d');x.drawImage(img,sx+i*sw,(img.naturalHeight-sh)/2,sw,sh,0,0,c.width,c.height);let a=document.createElement('a');a.textContent='تنزيل شريحة '+(i+1);a.download='slide-'+String(i+1).padStart(2,'0')+'.jpg';a.href=c.toDataURL('image/jpeg',0.92);a.className='btn';a.style.margin='6px';$('out').appendChild(a)}show('تم تقسيم الصورة إلى '+n+' شرائح مرقمة. راجع خطوط القطع قبل النشر.')}
-setupCTA('seamless-carousel-splitter');</script></body></html>
+<title>مقسّم الكاروسيل السلس | أدوات مفيدة مجانية</title>
+<meta name="description" content="قسّم صورتك العريضة إلى شرائح كاروسيل إنستجرام سلسة 4:5 أو 1:1 أو 3:4 من المتصفح، عاين خطوط القطع ونزّل كل شريحة مرقّمة — مجانًا وبدون رفع صورتك لأي خادم.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/seamless-carousel-splitter/">
+<meta property="og:type" content="website"><meta property="og:title" content="مقسّم الكاروسيل السلس"><meta property="og:description" content="صورتك العريضة مش لازم تتقص… خلّيها تتحرك مع السحب!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/category-creator.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/seamless-carousel-splitter/">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css">
+<style>
+.drop.drag{border-color:var(--teal);background:#ccfbf1}.drop b{display:block;font-family:Cairo;font-size:19px}.drop input{margin-top:12px;background:#fff}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}.slide{flex:0 0 auto;width:128px;scroll-snap-align:start;text-align:center}.slide img{width:128px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow2)}.slide b{display:block;font-family:Cairo;margin:6px 0 4px}.slide a{font-size:13px;font-weight:800;color:var(--teal)}
+.cutwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:12px 0}.cutwrap img{width:100%}.cutline{position:absolute;top:0;bottom:0;width:0;border-inline-start:3px dashed #fb7185}.cutnum{position:absolute;top:6px;background:#081430cc;color:#fff;border-radius:99px;padding:0 9px;font-size:12px;font-weight:800;transform:translateX(50%)}
+</style></head><body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
+<nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
+
+<section class="tool-hero"><img class="bg" src="../../assets/img/category-creator.webp" alt="هاتف فيديو عمودي وإطارات كاروسيل ومصغّرة وتيشيرت بتصميم ملون">
+<div class="wrap"><div class="tool-hero-in"><p class="crumb"><a href="../../">الرئيسية</a> ← صناع محتوى وتصميم</p>
+<span class="eyebrow">🎠 صناع محتوى وتصميم</span>
+<h1>مقسّم الكاروسيل السلس</h1><p class="en">Seamless Instagram Carousel Splitter</p>
+<p class="hook">صورتك العريضة مش لازم تتقص… خلّيها تتحرك مع السحب!</p></div></div></section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="form-card"><h2>قسّم صورتك لشرائح سلسة</h2>
+<p class="sub">صورة عريضة تُقص وتقسيم يدوي يفسد الفواصل والوجوه — ارفعها هنا وهنقطّعها من المنتصف بدقة، مع معاينة لخطوط القطع قبل التنزيل.</p>
+<div class="presets" aria-label="إعدادات جاهزة">
+<button class="preset" type="button" onclick="preset(3,'0.8')">3 شرائح • 4:5</button>
+<button class="preset" type="button" onclick="preset(5,'0.8')">5 شرائح • 4:5 الأكثر انتشارًا</button>
+<button class="preset" type="button" onclick="preset(8,'1')">8 شرائح • 1:1</button>
+<button class="preset" type="button" onclick="preset(10,'0.75')">10 شرائح • 3:4</button>
+<button class="preset" type="button" onclick="demo()">▶ جرّب بصورة تجريبية</button>
+</div>
+<div class="drop" id="drop"><b>اسحب صورتك العريضة هنا أو اضغط للاختيار</b><span class="small">PNG أو JPG — كل ما كانت أعرض وأعلى دقة، كانت الشرائح أنضف</span>
+<input id="file" type="file" accept="image/*" aria-label="ارفع صورة عريضة"></div>
+<p class="hint" id="file-info">لسه ما اخترتش صورة.</p>
+<div class="form-grid" style="margin-top:16px">
+<div class="field full"><label for="slices">عدد الشرائح</label>
+<div class="range-row"><input id="slices" type="range" min="2" max="10" step="1" value="5"><output id="slices-out">5</output></div>
+<p class="hint">من شريحتين لعشر شرائح — حد الكاروسيل المعتاد.</p></div>
+<div class="field full"><label>مقاس الشريحة</label>
+<div class="choice-grid" id="ratio-choices">
+<button class="choice active" type="button" data-value="0.8"><span>▯</span>4:5<small>1080×1350 • يملأ الشاشة</small></button>
+<button class="choice" type="button" data-value="1"><span>▢</span>1:1<small>1080×1080 • مربع</small></button>
+<button class="choice" type="button" data-value="0.75"><span>▯</span>3:4<small>1080×1440 • أطول</small></button>
+</div><input id="ratio" type="hidden" value="0.8"></div>
+<div class="field"><label for="format">صيغة التنزيل</label>
+<select id="format"><option value="image/jpeg">JPG — أخف للرفع</option><option value="image/png">PNG — جودة قصوى</option></select></div>
+<div class="field"><label for="outw">عرض كل شريحة</label>
+<select id="outw"><option value="1080">1080px (القياسي)</option><option value="1440">1440px (أعلى)</option><option value="720">720px (أخف)</option></select></div>
+</div>
+<button class="btn" type="button" onclick="calc()" style="width:100%;margin-top:18px">قسّم الصورة وعاين الشرائح</button>
+<div id="error" class="error" role="alert"></div>
+<p class="small" style="margin-top:14px">🔒 خصوصيتك محفوظة: الصورة بتتقصّ بالكامل داخل متصفحك (Canvas) ولا تُرفع إلى أي خادم.</p>
+</section>
+
+<aside class="card result-card"><div id="result-empty" class="result-empty"><div class="big">🎠</div>
+<p><b>شرائحك هتظهر هنا</b><br>ارفع صورة عريضة، اختر عدد الشرائح والمقاس، واضغط «قسّم الصورة» — أو جرّب الصورة التجريبية فورًا.</p></div>
+<div id="result" class="result" aria-live="polite"></div></aside>
+</div>
+
+<section class="cta-card"><h2>عايز قوالب كاروسيل وتصاميم جاهزة؟</h2>
+<p>الخطوة التالية (اختيارية): صمّم الكاروسيل الجاي من قوالب وخطوط وعناصر جاهزة للسوشيال والميرش مع Kittl، بدل ما تبدأ من صفحة فاضية كل مرة.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف Kittl ←</a>
+<p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Kittl قوالب وتصاميم Merch عبر Kittl Affiliate Program. لا إيحاء بشراكة مع إنستجرام، ولا ضمان لوصول أو تفاعل.</p></section>
+
+<section class="block"><div class="section-head"><div><h2>إزاي تطلع كاروسيل سلس فعلًا؟</h2><p>ثلاث حاجات تفرق بين كاروسيل يتحرك بسلاسة وكاروسيل مقصوص.</p></div></div>
+<div class="faq">
+<details><summary>أجهّز الصورة الأصلية بمقاس كام؟</summary><p>اضرب مقاس الشريحة في عدد الشرائح: 5 شرائح 4:5 يعني صورة 5400×1350 بكسل مثاليًا. لو صورتك أصغر، الأداة هتكبّر الشرائح لحد 1080px وقد تلاحظ نعومة بسيطة — هننبّهك في النتيجة بنسبة التكبير.</p></details>
+<details><summary>ليه الوجوه والنصوص بتتقطع عند الفواصل؟</summary><p>لأن خط القطع بيعدي في أي مكان. عاين خطوط القطع الحمرا في النتيجة، ولو وجه أو كلمة على الخط، غيّر عدد الشرائح أو حرّك التصميم الأصلي بحيث العناصر المهمة تبقى في قلب كل شريحة والفواصل تعدي في خلفية هادية.</p></details>
+<details><summary>أرفع الشرائح بأي ترتيب وصيغة؟</summary><p>نزّل الكل وارفعها بالترتيب الرقمي slide-01 ثم slide-02 وهكذا. JPG أخف وأسرع في الرفع، وPNG أفضل لو فيها نصوص حادة أو ألوان مسطحة — بس حجمها أكبر.</p></details>
+</div></section>
+
+<section class="block related-wrap"><h2 style="font-size:28px;font-weight:900;margin-bottom:18px">أدوات ذات صلة</h2>
+<div id="related" class="related-grid"></div></section>
+</main>
+
+<footer><div class="wrap foot-grid"><div><b style="color:#fff;font-family:Cairo">أدوات مفيدة مجانية | Free Tools</b>
+<p class="small">20 أداة عربية تعمل من متصفحك — بدون تسجيل، وبياناتك على جهازك.</p></div>
+<div><a href="../../#tools">كل الأدوات</a> • <a href="../../#how">كيف تعمل؟</a> • <a href="../../#faq">الأسئلة</a>
+<p class="small">© <span data-year></span> Free Tools</p></div></div></footer>
+<div class="sticky-cta"><button class="btn" type="button" onclick="document.getElementById('form-card').scrollIntoView({behavior:'smooth'})">قسّم صورتك مجانًا 🎠</button></div>
+
+<script src="../../assets/config.js"></script><script src="../../assets/tools-data.js"></script><script src="../../assets/shared.js"></script>
+<script>
+let img=new Image(),imgReady=false,slideURLs=[];
+bindChoices('ratio-choices','ratio');syncRange('slices','slices-out');
+function setRatio(v){$('ratio').value=v;document.querySelectorAll('#ratio-choices .choice').forEach(b=>b.classList.toggle('active',b.dataset.value===String(v)))}
+function preset(n,r){$('slices').value=n;$('slices-out').textContent=fmt(n);setRatio(r);clearError();if(imgReady)calc();else toast('اتظبط '+fmt(n)+' شرائح — ارفع صورة أو جرّب التجريبية')}
+function loadSrc(src,name){imgReady=false;img.onload=()=>{imgReady=true;$('file-info').textContent=name+' • '+fmt(img.naturalWidth)+'×'+fmt(img.naturalHeight)+'px';calc()};img.onerror=()=>showError('مش قادر أقرأ الصورة دي — جرّب PNG أو JPG تانية.');img.src=src}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadSrc(URL.createObjectURL(f),f.name)});
+const drop=$('drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))loadSrc(URL.createObjectURL(f),f.name);else showError('اسحب ملف صورة (PNG أو JPG).')});
+function demo(){const c=document.createElement('canvas');c.width=2700;c.height=675;const x=c.getContext('2d');x.scale(.5,.5);
+const g=x.createLinearGradient(0,0,5400,1350);g.addColorStop(0,'#0d9488');g.addColorStop(.5,'#2563eb');g.addColorStop(1,'#fb7185');x.fillStyle=g;x.fillRect(0,0,5400,1350);
+x.fillStyle='#fbbf24';x.beginPath();x.arc(4400,340,210,0,7);x.fill();
+x.fillStyle='rgba(8,20,48,.55)';[0,1100,2200,3300,4300].forEach((px,i)=>{x.beginPath();x.moveTo(px,1350);x.lineTo(px+560,520+i*50);x.lineTo(px+1250,1350);x.fill()});
+x.fillStyle='rgba(255,255,255,.92)';x.font='900 170px Cairo,sans-serif';x.textAlign='center';x.fillText('اسحب… وهتكمل الصورة',2700,310);
+loadSrc(c.toDataURL('image/png'),'صورة تجريبية بانورامية')}
+function downloadAll(){slideURLs.forEach((u,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=u.url;a.download=u.name;a.click()},i*350));toast('بينزّل '+fmt(slideURLs.length)+' شرائح بالترتيب ✓')}
+function calc(){clearError();
+if(!imgReady||!img.naturalWidth){showError('ارفع صورة عريضة أولًا — أو اضغط «جرّب بصورة تجريبية».');return}
+const n=clamp(Math.round(num('slices')),2,10),r=parseFloat($('ratio').value),outW=+($('outw').value),outH=Math.round(outW/r);
+const mime=$('format').value,ext=mime==='image/png'?'png':'jpg';
+let sh=img.naturalHeight,sw=sh*r;const total=sw*n,scale=Math.min(1,img.naturalWidth/total);sw*=scale;sh*=scale;
+const sx=Math.max(0,(img.naturalWidth-sw*n)/2),sy=Math.max(0,(img.naturalHeight-sh)/2);
+const usedPct=(sw*n)/img.naturalWidth*100,upscale=outW/sw;
+slideURLs=[];let slides='';
+for(let i=0;i<n;i++){const c=document.createElement('canvas');c.width=outW;c.height=outH;
+c.getContext('2d').drawImage(img,sx+i*sw,sy,sw,sh,0,0,outW,outH);
+const url=c.toDataURL(mime,0.92),name='slide-'+String(i+1).padStart(2,'0')+'.'+ext;
+slideURLs.push({url,name});
+slides+='<div class="slide"><img src="'+url+'" alt="شريحة '+(i+1)+'"><b>شريحة '+fmt(i+1)+'</b><a href="'+url+'" download="'+name+'">تنزيل ↓</a></div>'}
+let cuts='';for(let i=0;i<n;i++){const left=(sx+i*sw)/img.naturalWidth*100;
+if(i>0)cuts+='<div class="cutline" style="left:'+left+'%"></div>';
+cuts+='<span class="cutnum" style="left:'+(left+sw/img.naturalWidth*50)+'%">'+fmt(i+1)+'</span>'}
+const warn=upscale>1.15?'callout':'callout good';
+const warnTxt=upscale>1.15?'⚠️ كل شريحة أصلها '+fmt(Math.round(sw))+'px وهنكبّرها لـ'+fmt(outW)+'px ('+fmt(upscale,1)+'×) — ممكن تلاحظ نعومة. صورة أعرض/أعلى دقة هتفرق.'
+:'✅ دقة مريحة: أصل كل شريحة '+fmt(Math.round(sw))+'px مقابل مخرجات '+fmt(outW)+'px — حدة كويسة للنشر.';
+const cropTxt=usedPct<97?'استخدمنا '+fmt(usedPct)+'٪ من عرض صورتك وقصّينا الباقي من الطرفين بالتساوي عشان النسبة تظبط.':'استخدمنا عرض صورتك كله تقريبًا من غير قص يُذكر.';
+const plain='كاروسيل سلس: '+n+' شرائح، كل شريحة '+outW+'×'+outH+'px ('+ext.toUpperCase()+') من صورة '+img.naturalWidth+'×'+img.naturalHeight+'px. '+cropTxt+' راجع خطوط القطع قبل النشر وارفع بالترتيب الرقمي.';
+showResult('<div class="hero-num"><div class="num">'+fmt(n)+' شرائح جاهزة</div><div class="lbl">كل شريحة '+fmt(outW)+'×'+fmt(outH)+'px • '+ext.toUpperCase()+'</div></div>'
++'<b>معاينة خطوط القطع على صورتك:</b><div class="cutwrap"><img src="'+img.src+'" alt="الصورة الأصلية مع خطوط القطع">'+cuts+'</div>'
++'<b>الشرائح بالترتيب (اسحب أفقيًا):</b><div class="strip">'+slides+'</div>'
++'<div class="stat-grid">'+stat(fmt(n),'شريحة')+stat(fmt(outW)+'×'+fmt(outH),'مقاس الشريحة px')+stat(fmt(img.naturalWidth)+'×'+fmt(img.naturalHeight),'صورتك الأصلية px')+stat(fmt(usedPct)+'٪','من العرض مستخدم')+'</div>'
++'<div class="'+warn+'">'+warnTxt+'<br>'+cropTxt+'</div>'
++'<div class="callout info"><b>الخطوة الجاية:</b> نزّل الكل وارفعهم بترتيبهم الرقمي في منشور كاروسيل واحد. لو وجه أو كلمة على خط قطع أحمر، غيّر عدد الشرائح وجرّب تاني.</div>'
++'<div class="actions"><button class="btn" type="button" onclick="downloadAll()">تنزيل الكل ('+fmt(n)+')</button>'
++'<button class="btn teal" type="button" onclick="copyResult()">نسخ الملخص</button>'
++'<button class="btn light" type="button" onclick="shareResult()">مشاركة</button></div>',plain)}
+setupCTA('seamless-carousel-splitter');renderRelated('seamless-carousel-splitter');
+</script></body></html>

@@ -1,13 +1,112 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>هل الـCV بتاعك شبه الوظيفة؟ | أدوات مفيدة مجانية</title><meta name="description" content="يرسل نفس CV لكل وظيفة ولا يعرف الكلمات الناقصة — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="هل الـCV بتاعك شبه الوظيفة؟"><meta property="og:description" content="بعتّ الـCV 100 مرة ومحدش رد؟ يمكن المشكلة كلمة واحدة ناقصة…"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>هل الـCV بتاعك شبه الوظيفة؟</h1><p>CV–Job Match Checker</p><p>بعتّ الـCV 100 مرة ومحدش رد؟ يمكن المشكلة كلمة واحدة ناقصة…</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>يرسل نفس CV لكل وظيفة ولا يعرف الكلمات الناقصة</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label>نص الـCV</label><textarea id="cv" rows="7" placeholder="الصق سيرتك الذاتية"></textarea><label>نص إعلان الوظيفة</label><textarea id="job" rows="7" placeholder="الصق إعلان الوظيفة"></textarea><button type="button" onclick="calc()">احسب الآن</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>قالب CV جاهز واحترافي؟ جرّب Kickresume</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Kickresume منشئ CV وخطاب تغطية عبر Kickresume Affiliate Program.</p></div>
-<p class="small">تنبيه: لا وعد وظيفة؛ لا حشو كاذب؛ لا اختراق ATS؛ إفصاح</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function words(s){let stop=new Set('the and for with you will our are this that من إلى في على أن ما لا هو هي مع عن عند بعد قبل خبرة عمل وظيفة'.split(' '));return [...new Set(s.toLowerCase().match(/[a-z][a-z+#.-]{2,}|[\u0600-\u06FF]{3,}/g)||[])].filter(w=>!stop.has(w))}
-function calc(){let cv=$('cv').value.toLowerCase(),job=words($('job').value);if(!cv||!job.length){show('الصق النصين أولًا');return}let found=job.filter(w=>cv.includes(w)),missing=job.filter(w=>!cv.includes(w));show(`نسبة تطابق الكلمات: <b>${fmt(found.length/job.length*100)}%</b> (${found.length}/${job.length})\nموجود: ${found.slice(0,30).join('، ')||'—'}\nناقص راجعه: ${missing.slice(0,30).join('، ')||'—'}\nأضف فقط مهارات حقيقية عندك بصياغة الإعلان، مع أفعال إنجاز وأرقام. نصوصك لا تغادر المتصفح.`)}
-setupCTA('cv-job-match-checker');</script></body></html>
+<title>هل الـCV بتاعك شبه الوظيفة؟ | أدوات مفيدة مجانية</title>
+<meta name="description" content="الصق سيرتك الذاتية وإعلان الوظيفة واعرف نسبة تطابق الكلمات المفتاحية، وما الموجود وما الناقص، مجانًا ودون رفع بياناتك.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/cv-job-match-checker/">
+<meta property="og:type" content="website"><meta property="og:title" content="هل الـCV بتاعك شبه الوظيفة؟"><meta property="og:description" content="بعتّ الـCV 100 مرة ومحدش رد؟ يمكن المشكلة كلمة واحدة ناقصة…"><meta property="og:image" content="../../assets/img/category-productivity.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/cv-job-match-checker/">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
+<nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
+
+<section class="tool-hero"><img class="bg" src="../../assets/img/category-productivity.webp" alt="" fetchpriority="high">
+<div class="wrap"><div class="tool-hero-in">
+<p class="crumb"><a href="../../">الرئيسية</a> ← <a href="../../#tools">كل الأدوات</a> ← إنتاجية وتعليم ووظائف</p>
+<span class="eyebrow">🎯 إنتاجية وتعليم ووظائف</span>
+<h1>هل الـCV بتاعك شبه الوظيفة؟</h1>
+<p class="en">CV–Job Match Checker</p>
+<p class="hook">بعتّ الـCV 100 مرة ومحدش رد؟ يمكن المشكلة كلمة واحدة ناقصة…</p>
+</div></div></section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="tool-form">
+<h2>قارن سيرتك بإعلان الوظيفة</h2>
+<p class="sub">نفس الـCV لكل وظيفة؟ الصق النصين هنا وهنطلع لك الكلمات المفتاحية الموجودة والناقصة قبل ما تبعت.</p>
+<div class="presets">
+<button class="preset" type="button" onclick="preset('marketing')">مثال: تسويق رقمي</button>
+<button class="preset" type="button" onclick="preset('support')">مثال: خدمة عملاء</button>
+<button class="preset" type="button" onclick="preset('clear')">مسح النصين</button>
+</div>
+<div class="form-grid">
+<div class="field full"><label for="cv">نص الـCV بتاعك</label>
+<textarea id="cv" rows="8" placeholder="الصق سيرتك الذاتية هنا: المسمى، الخبرات، المهارات، الأدوات…" oninput="countWords()"></textarea>
+<p class="hint" id="cv-count">٠ كلمة</p></div>
+<div class="field full"><label for="job">نص إعلان الوظيفة</label>
+<textarea id="job" rows="8" placeholder="الصق إعلان الوظيفة كاملًا: المتطلبات والمهارات والمسؤوليات…" oninput="countWords()"></textarea>
+<p class="hint" id="job-count">٠ كلمة</p></div>
+</div>
+<button class="btn teal" type="button" style="width:100%;margin-top:18px" onclick="calc()">احسب نسبة المطابقة ←</button>
+<p class="small">🔒 خصوصيتك: النصان يتحللان داخل متصفحك فقط؛ لا يُرفع الـCV ولا الإعلان إلى أي خادم.</p>
+<p class="small">تنبيه: لا وعد بوظيفة، ولا حشو كاذب، ولا اختراق لأنظمة ATS — أضف فقط مهارات حقيقية عندك فعلًا.</p>
+</section>
+
+<aside class="card result-card" aria-live="polite">
+<div id="result-empty" class="result-empty"><div class="big">🎯</div><p>نتيجتك هتظهر هنا: نسبة مطابقة، ووسوم بالكلمات الموجودة والناقصة، واقتراحات تحسين فورية.</p></div>
+<div id="result" class="result"></div>
+<div id="error" class="error" role="alert"></div>
+</aside>
+</div>
+
+<section class="cta-card">
+<h2>قالب CV جاهز واحترافي؟ جرّب Kickresume</h2>
+<p>بعد ما تظبط الكلمات المفتاحية، قدّمها في قالب نظيف يليق بالوظيفة: منشئ CV وخطاب تغطية من Kickresume.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف الاختيار ←</a>
+<p class="small" style="color:#ffe4e6">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Kickresume منشئ CV وخطاب تغطية عبر Kickresume Affiliate Program.</p>
+</section>
+
+<section class="block">
+<div class="section-head"><div><h2>كيف تعمل؟ وأسئلة شائعة</h2><p>المقارنة كلمات مفتاحية فقط — القرار النهائي دائمًا لإنسان يقرأ سيرتك.</p></div></div>
+<div class="faq">
+<details><summary>النسبة دي بتتحسب إزاي؟</summary><p>نستخرج الكلمات المفتاحية المميزة من إعلان الوظيفة (بعد حذف كلمات الربط الشائعة)، ثم نحسب كم كلمة منها موجودة حرفيًا في نص الـCV. النسبة = الموجود ÷ كل كلمات الإعلان.</p></details>
+<details><summary>أضيف كل الكلمات الناقصة؟</summary><p>لا. أضف فقط ما ينطبق عليك فعلًا، وبصياغة الإعلان نفسها، واربط كل مهارة بإنجاز أو رقم. الحشو الكاذب يضرّك في المقابلة أكثر مما ينفعك في الفرز.</p></details>
+<details><summary>هل نصوصي بتتسجل أو بتتبعت لحد؟</summary><p>لا. التحليل كله يحدث داخل متصفحك، ولا يغادر الـCV أو الإعلان جهازك. أغلق الصفحة ويختفي كل شيء.</p></details>
+</div>
+</section>
+
+<section class="block related-wrap"><h2 style="font-size:28px;font-weight:900;margin-bottom:18px">أدوات ذات صلة</h2><div id="related" class="related-grid"></div></section>
+</main>
+
+<footer><div class="wrap foot-grid">
+<div><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a>
+<p class="small">20 أداة عربية مجانية تعمل من متصفحك، بدون تسجيل وبدون رفع بياناتك.</p></div>
+<div><p><a href="../../#tools">كل الأدوات</a> • <a href="../../#how">كيف تعمل؟</a></p>
+<p class="small">© <span data-year></span> Free Tools — أدوات مفيدة مجانية</p></div>
+</div></footer>
+<div class="sticky-cta"><button class="btn teal" type="button" onclick="document.getElementById('tool-form').scrollIntoView({behavior:'smooth'})">احسب نسبة المطابقة</button></div>
+
+<script src="../../assets/config.js"></script>
+<script src="../../assets/tools-data.js"></script>
+<script src="../../assets/shared.js"></script>
+<script>
+const EXAMPLES={
+marketing:{cv:'أخصائي تسويق رقمي بخبرة 3 سنوات في إدارة حملات إعلانية على فيسبوك وجوجل، وتحليل البيانات باستخدام Google Analytics، وكتابة المحتوى والتسويق بالبريد الإلكتروني. حققت نموًا في المبيعات بنسبة 40% خلال ستة أشهر.',
+job:'مطلوب أخصائي تسويق رقمي لإدارة حملات إعلانية على فيسبوك وجوجل وتيك توك، مع خبرة في SEO وتحليل البيانات وGoogle Analytics وإدارة الميزانية وكتابة المحتوى وتحسين معدل التحويل CRO والتسويق بالبريد الإلكتروني.'},
+support:{cv:'ممثل خدمة عملاء بخبرة سنتين في الرد على المكالمات والبريد الإلكتروني والمحادثة المباشرة، مهارات تواصل ممتازة بالعربية، وحل المشكلات واستخدام أنظمة CRM ومتابعة الشكاوى حتى الحل.',
+job:'مطلوب ممثل خدمة عملاء للرد على المكالمات والبريد الإلكتروني والمحادثة المباشرة، خبرة في أنظمة CRM وZendesk، مهارات تواصل ممتازة بالعربية والإنجليزية، وحل المشكلات وتحقيق مؤشرات رضا العملاء CSAT.'}};
+function preset(k){clearError();if(k==='clear'){$('cv').value='';$('job').value=''}else{$('cv').value=EXAMPLES[k].cv;$('job').value=EXAMPLES[k].job}countWords();if(k!=='clear')calc()}
+function countWords(){const n=id=>{const v=$(id).value.trim();return v?v.split(/\s+/).length:0};$('cv-count').textContent=fmt(n('cv'))+' كلمة';$('job-count').textContent=fmt(n('job'))+' كلمة'}
+function words(s){let stop=new Set('the and for with you will our are this that من إلى في على أن ما لا هو هي مع عن عند بعد قبل خبرة عمل وظيفة'.split(' '));return [...new Set(s.toLowerCase().match(/[a-z][a-z+#.-]{2,}|[؀-ۿ]{3,}/g)||[])].filter(w=>!stop.has(w))}
+function tags(list,cls){return list.length?`<div class="tags">${list.slice(0,30).map(w=>`<span class="tag ${cls}">${esc(w)}</span>`).join('')}</div>`:'<p class="small">— لا شيء هنا —</p>'}
+function calc(){clearError();let cv=$('cv').value.toLowerCase().trim(),job=words($('job').value);
+if(!cv){showError('الصق نص الـCV الأول عشان نقارنه بالإعلان.');return}
+if(!job.length){showError('الصق نص إعلان الوظيفة الأول — محتاجين كلماته المفتاحية.');return}
+let found=job.filter(w=>cv.includes(w)),missing=job.filter(w=>!cv.includes(w));
+let pct=Math.round(found.length/job.length*100);
+let verdict=pct>=75?['good','مطابقة قوية: سيرتك تتكلم لغة الإعلان. راجع الناقص القليل وأضف الحقيقي منه فقط.']:pct>=50?['info','مطابقة متوسطة: الأساس موجود، لكن كلمات مهمة ناقصة قد تُسقطك في الفرز الأول.']:pct>=30?['','مطابقة ضعيفة: الـCV عام أكثر من اللازم لهذه الوظيفة. خصّصه قبل الإرسال.']:['bad','مطابقة منخفضة جدًا: إما الوظيفة بعيدة عن خبرتك، أو سيرتك لا تذكر مهاراتك بصياغة الإعلان.'];
+let tips=[missing.length?`ابدأ بأهم الناقص: ${missing.slice(0,5).join('، ')} — أضف ما ينطبق عليك فعلًا في قسم المهارات وضمن خبراتك.`:'كل كلمات الإعلان موجودة تقريبًا؛ ركّز الآن على الإنجازات والأرقام.',
+'طابق المسمى الوظيفي في عنوان سيرتك مع مسمى الإعلان إن كان يصف دورك فعلًا.',
+'اربط كل مهارة بفعل إنجاز ورقم: «زدت المبيعات ٤٠٪» أقوى من «مسؤول عن التسويق».',
+'لا تحشو كلمات لا تملكها؛ المقابلة تكشف الحشو أسرع من أي نظام فرز.'];
+let html=`${gauge(pct,fmt(pct)+'%','نسبة تطابق الكلمات')}
+<div class="stat-grid">${stat(fmt(found.length),'كلمة موجودة')}${stat(fmt(missing.length),'كلمة ناقصة')}${stat(fmt(job.length),'كلمة في الإعلان')}</div>
+${bar('تغطية كلمات الإعلان',pct,fmt(pct)+'%',pct>=50?'':'coral')}
+<h3 style="margin:16px 0 8px">✓ موجود في سيرتك</h3>${tags(found,'')}
+<h3 style="margin:16px 0 8px">✕ ناقص — راجعه</h3>${tags(missing,'money')}
+<div class="callout ${verdict[0]}"><b>قراءة النتيجة:</b> ${verdict[1]}</div>
+<h3 style="margin:16px 0 8px">اقتراحات تحسين</h3>
+<div class="check-list">${tips.map(t=>`<label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done',this.checked)"><span>${esc(t)}</span></label>`).join('')}</div>
+<p class="small" style="margin-top:14px">الخطوة التالية: عدّل نسخة مخصصة لهذه الوظيفة فقط، ثم أعد الفحص حتى تتجاوز ٧٥٪ دون حشو كاذب. نصوصك لم تغادر متصفحك.</p>
+${actionButtons('cv-job-match.txt')}`;
+let plain=`نسبة تطابق الكلمات: ${pct}% (${found.length}/${job.length})\nموجود: ${found.slice(0,30).join('، ')||'—'}\nناقص راجعه: ${missing.slice(0,30).join('، ')||'—'}\n${verdict[1]}\nأضف فقط مهارات حقيقية عندك بصياغة الإعلان، مع أفعال إنجاز وأرقام.`;
+showResult(html,plain)}
+setupCTA('cv-job-match-checker');renderRelated('cv-job-match-checker');countWords();
+</script></body></html>

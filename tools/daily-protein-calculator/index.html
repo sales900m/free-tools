@@ -1,12 +1,151 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كم بروتين أحتاج؟ | أدوات مفيدة مجانية</title><meta name="description" content="أرقام بروتين متضاربة ولا يعرف هدفه ولا توزيعه ولا فجوته — أداة مجانية تعمل من المتصفح دون تسجيل.">
-<meta property="og:title" content="كم بروتين أحتاج؟"><meta property="og:description" content="وزنك 80 كيلو؟ الـ100 غرام بروتين ممكن تكون قليلة جدًا!"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../../assets/style.css"></head><body>
-<header><div><a href="../../index.html">🏠 أدوات مفيدة مجانية | Free Tools</a></div><h1>كم بروتين أحتاج؟</h1><p>Daily Protein Calculator</p><p>وزنك 80 كيلو؟ الـ100 غرام بروتين ممكن تكون قليلة جدًا!</p></header>
-<main><section class="card"><h2>المشكلة</h2><p>أرقام بروتين متضاربة ولا يعرف هدفه ولا توزيعه ولا فجوته</p><p class="small">تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم.</p><label for="w">الوزن كجم</label><input id="w" type="number" value="80" ><label for="goal">الهدف</label><select id="goal"><option value="0.8">صحة عامة</option><option value="1.2">نشاط</option><option value="1.8">بناء عضلات</option><option value="2">خسارة دهون وحفاظ عضلات</option></select><label for="meals">عدد الوجبات</label><input id="meals" type="number" value="3" ><label for="current">بروتينك الحالي غ/يوم</label><input id="current" type="number" value="70" ><button type="button" onclick="calc()">احسب الآن</button>
-<div id="result" class="result" style="display:none" aria-live="polite"></div>
-<div class="cta"><strong>الخطوة التالية (اختيارية):</strong><p>لو أكلك مش بيكمل البروتين، شوف خيار واي عملي</p><a id="affiliate-cta" class="btn" href="#">شوف الاختيار</a>
-<p class="small">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Whey Protein من Myprotein كخيار لسد الفجوة عبر Myprotein Affiliated Partners.</p></div>
-<p class="small">تنبيه: الطعام أولًا؛ لا ادعاء ضرورة المكمل؛ تنبيه كلى/حمل؛ إفصاح</p></section></main>
-<script src="../../assets/config.js"></script><script src="../../assets/shared.js"></script><script>function calc(){let lo=num('w')*parseFloat($('goal').value)*0.9,hi=num('w')*parseFloat($('goal').value)*1.1;show(`هدفك اليومي: <b>${fmt(lo)}–${fmt(hi)} غرام</b>\nلكل وجبة (${num('meals')} وجبات): ${fmt(lo/num('meals'))}–${fmt(hi/num('meals'))} غ\nالفجوة عن الحالي: ${fmt(Math.max(0,lo-num('current')))} غ على الأقل\nأمثلة: بيضة ~6غ، علبة تونة ~25غ، صدر دجاج 150غ ~45غ، جبن قريش 100غ ~12غ. الطعام أولًا.`)}
-setupCTA('daily-protein-calculator');</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كم بروتين أحتاج؟ | أدوات مفيدة مجانية</title>
+<meta name="description" content="أرقام بروتين متضاربة ولا يعرف هدفه ولا توزيعه ولا فجوته — احسب هدفك اليومي وفجوتك وتوزيعك على الوجبات مجانًا من المتصفح.">
+<link rel="canonical" href="https://sales900m.github.io/free-tools/tools/daily-protein-calculator/">
+<meta property="og:title" content="كم بروتين أحتاج؟">
+<meta property="og:description" content="وزنك 80 كيلو؟ الـ100 غرام بروتين ممكن تكون قليلة جدًا!">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../../assets/img/category-health.webp">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="../../"><span class="brand-mark">✦</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a>
+<nav class="nav"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav>
+</div></header>
+
+<section class="tool-hero">
+<img class="bg" src="../../assets/img/category-health.webp" alt="">
+<div class="wrap"><div class="tool-hero-in">
+<div class="crumb"><a href="../../">الرئيسية</a> ← صحة ولياقة ← كم بروتين أحتاج؟</div>
+<span class="eyebrow">💪 صحة ولياقة</span>
+<h1>كم بروتين أحتاج؟</h1>
+<div class="en">Daily Protein Calculator</div>
+<p class="hook">وزنك 80 كيلو؟ الـ100 غرام بروتين ممكن تكون قليلة جدًا!</p>
+</div></div>
+</section>
+
+<main class="wrap">
+<div class="layout">
+<section class="card" id="form-card">
+<h2>هدفك وفجوتك في ثواني</h2>
+<p class="sub">وزنك وهدفك وبروتينك الحالي، وهنوريك النطاق اليومي ونسبة تغطيتك وازاي توزّعه على وجباتك.</p>
+<div class="presets">
+<button type="button" class="preset" onclick="preset(80,'1.8',3,70)">مثال: 80كجم يبني عضلات</button>
+<button type="button" class="preset" onclick="preset(65,'2',3,55)">مثال: 65كجم تخسر دهون</button>
+<button type="button" class="preset" onclick="preset(70,'0.8',3,60)">مثال: صحة عامة بدون تمرين</button>
+</div>
+<div class="form-grid">
+<div class="field"><label for="w">وزنك</label>
+<div class="range-row"><input type="range" id="w" min="35" max="180" value="80"><output id="w-out"></output></div></div>
+<div class="field"><label for="current">بروتينك الحالي يوميًا</label>
+<div class="range-row"><input type="range" id="current" min="0" max="250" step="5" value="70"><output id="current-out"></output></div>
+<div class="hint">تقدير تقريبي من أكلك المعتاد يكفي.</div></div>
+<div class="field full"><label>عدد الوجبات</label>
+<div class="choice-grid" id="meals-choices">
+<button type="button" class="choice" data-value="2"><span>🍽️🍽️</span>وجبتان</button>
+<button type="button" class="choice active" data-value="3"><span>🍳🥗🍗</span>3 وجبات</button>
+<button type="button" class="choice" data-value="4"><span>🥣🍗🥛🍳</span>4 وجبات</button>
+</div><input type="hidden" id="meals" value="3"></div>
+<div class="field full"><label>هدفك</label>
+<div class="choice-grid" id="goal-choices">
+<button type="button" class="choice" data-value="0.8"><span>🌿</span>صحة عامة<small>0.8غ / كجم</small></button>
+<button type="button" class="choice" data-value="1.2"><span>🚶</span>نشاط<small>1.2غ / كجم</small></button>
+<button type="button" class="choice active" data-value="1.8"><span>💪</span>بناء عضلات<small>1.8غ / كجم</small></button>
+<button type="button" class="choice" data-value="2"><span>📉</span>خسارة دهون<small>2غ / كجم وحفاظ عضلات</small></button>
+</div><input type="hidden" id="goal" value="1.8"></div>
+</div>
+<button type="button" class="btn" style="width:100%;margin-top:18px" onclick="calc()">احسب بروتيني</button>
+<div id="error" class="error" role="alert"></div>
+<p class="small">🔒 تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع بياناتك إلى خادم ولا تحتاج تسجيلًا.</p>
+<p class="small">تنبيه طبي: الطعام أولًا، ولا ادعاء بضرورة أي مكمل. عند مشاكل كلى أو حمل أو حالة صحية استشر طبيبك قبل رفع البروتين.</p>
+</section>
+
+<aside class="card result-card">
+<div id="result-empty" class="result-empty"><div class="big">💪</div><p>هدف البروتين وفجوتك وتوزيع الوجبات هيظهروا هنا.</p></div>
+<div id="result" class="result" aria-live="polite"></div>
+</aside>
+</div>
+
+<section class="cta-card">
+<h2>أكلك مش بيكمل البروتين؟</h2>
+<p>لو الفجوة كبيرة وصعب تسدها بالأكل وحده، شوف خيار Whey Protein عملي من Myprotein كخيار لسد الفجوة — اختياري تمامًا، والطعام أولًا.</p>
+<a id="affiliate-cta" class="btn light" href="#">شوف الاختيار</a>
+<p class="small" style="color:#fecdd3">إفصاح: قد يكون هذا رابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. المنتج/الخدمة: Whey Protein من Myprotein كخيار لسد الفجوة عبر Myprotein Affiliated Partners.</p>
+</section>
+
+<section class="block">
+<div class="section-head"><div><h2>أسئلة البروتين الشائعة</h2><p>قبل ما تزود أو تشتري أي حاجة.</p></div></div>
+<div class="faq">
+<details><summary>ليه النتيجة نطاق مش رقم واحد؟</summary><p>لأن الاحتياج تقديري ويتأثر بالتمرين والسعرات والشبع. الأداة تعرض ±10% حول معامل هدفك، فاختار داخل النطاق ما تستطيع الالتزام به يوميًا.</p></details>
+<details><summary>أوزع البروتين إزاي على اليوم؟</summary><p>تقسيمه على وجباتك بالتساوي تقريبًا عملي للشبع والالتزام. ركّز على مصدر بروتين واضح في كل وجبة بدل مطاردة الرقم في آخر اليوم.</p></details>
+<details><summary>هل لازم مكمل واي؟</summary><p>لا. الطعام أولًا: بيضة ~6غ، علبة تونة ~25غ، صدر دجاج 150غ ~45غ، جبن قريش 100غ ~12غ. المكمل مجرد وسيلة راحة لو الفجوة ثابتة.</p></details>
+</div>
+</section>
+
+<section class="block related-wrap">
+<div class="section-head"><div><h2>أدوات ذات صلة</h2></div></div>
+<div id="related" class="related-grid"></div>
+</section>
+</main>
+
+<footer><div class="wrap foot-grid">
+<div><b style="color:#fff">أدوات مفيدة مجانية | Free Tools</b><p class="small">أدوات عربية مجانية تعمل من متصفحك دون تسجيل.</p></div>
+<div><a href="../../#tools">كل الأدوات</a> · <a href="../../#how">كيف تعمل</a><p class="small">© <span data-year></span> Free Tools</p></div>
+</div></footer>
+<div class="sticky-cta"><button type="button" class="btn" onclick="document.getElementById('form-card').scrollIntoView({behavior:'smooth'})">احسب بروتيني</button></div>
+
+<script src="../../assets/config.js"></script>
+<script src="../../assets/tools-data.js"></script>
+<script src="../../assets/shared.js"></script>
+<script>
+function setChoice(groupId,hiddenId,value){
+  $(hiddenId).value=value;
+  document.querySelectorAll('#'+groupId+' .choice').forEach(b=>b.classList.toggle('active',b.dataset.value===String(value)));
+}
+function preset(w,goal,meals,current){
+  $('w').value=w;$('current').value=current;
+  setChoice('goal-choices','goal',goal);setChoice('meals-choices','meals',meals);
+  ['w','current'].forEach(id=>$(id).dispatchEvent(new Event('input')));
+  calc();
+}
+function calc(){
+  clearError();
+  const w=num('w'),meals=Math.max(1,num('meals')),current=num('current'),factor=parseFloat($('goal').value);
+  if(w<30||w>300)return showError('ادخل وزنًا صحيحًا بالكيلوغرام.');
+  if(current<0||current>400)return showError('ادخل بروتينك الحالي بالغرام.');
+  const mid=w*factor,lo=mid*0.9,hi=mid*1.1;
+  const gap=Math.max(0,lo-current);
+  const cover=lo>0?current/lo*100:100;
+  const mealNames=['الفطور','الغداء','العشاء','وجبة خفيفة'];
+  const mealBars=Array.from({length:meals},(_,i)=>bar('🍽️ '+(mealNames[i]||('وجبة '+(i+1))),100/meals,fmt(lo/meals)+'–'+fmt(hi/meals)+'غ',i%2?'amber':'coral')).join('');
+  const verdict=gap===0?`<div class="callout good"><b>أنت مغطي الحد الأدنى لهدفك.</b> حافظ على التوزيع وركّز على جودة الأكل والسعرات الكلية.</div>`
+    :`<div class="callout"><b>الفجوة ${fmt(gap)}غ على الأقل.</b> سدّها تدريجيًا: علبة تونة ~25غ أو جبن قريش 100غ ~12غ أو بيضتين ~12غ، قبل التفكير في مكمل.</div>`;
+  const html=`
+  <div class="hero-num"><div class="lbl">هدفك اليومي من البروتين</div><div class="num">${fmt(lo)}–${fmt(hi)}</div><div class="lbl">غرام / يوم · ${fmt(factor,1)}غ لكل كجم</div></div>
+  ${gauge(cover,fmt(Math.min(cover,999))+'%','من الحد الأدنى لهدفك')}
+  <div class="stat-grid">${stat(fmt(current)+'غ','بروتينك الحالي')}${stat(fmt(gap)+'غ','الفجوة على الأقل')}${stat(fmt(lo/meals)+'–'+fmt(hi/meals)+'غ','لكل وجبة')}</div>
+  <h3>توزيع الوجبات</h3>${mealBars}
+  ${verdict}
+  <h3>أمثلة سريعة من الأكل</h3>
+  <table><thead><tr><th>المصدر</th><th>بروتين تقريبي</th></tr></thead><tbody>
+  <tr><td>🥚 بيضة</td><td>~6غ</td></tr>
+  <tr><td>🐟 علبة تونة</td><td>~25غ</td></tr>
+  <tr><td>🍗 صدر دجاج 150غ</td><td>~45غ</td></tr>
+  <tr><td>🧀 جبن قريش 100غ</td><td>~12غ</td></tr>
+  </tbody></table>
+  <div class="callout info"><b>الطعام أولًا.</b> لا ادعاء بضرورة المكمل؛ وعند مشاكل كلى أو حمل استشر طبيبك.</div>
+  ${actionButtons('daily-protein-calculator.txt')}`;
+  const plain=`كم بروتين أحتاج؟\nهدفك اليومي: ${fmt(lo)}–${fmt(hi)} غرام\nلكل وجبة (${fmt(meals)} وجبات): ${fmt(lo/meals)}–${fmt(hi/meals)} غ\nالحالي: ${fmt(current)}غ · الفجوة: ${fmt(gap)}غ على الأقل (${fmt(cover)}% من الحد الأدنى)\nأمثلة: بيضة ~6غ، تونة ~25غ، صدر دجاج 150غ ~45غ، جبن قريش 100غ ~12غ. الطعام أولًا.`;
+  showResult(html,plain);
+}
+syncRange('w','w-out',' كجم');syncRange('current','current-out',' غ');
+bindChoices('goal-choices','goal');bindChoices('meals-choices','meals');
+setupCTA('daily-protein-calculator');renderRelated('daily-protein-calculator');
+</script>
+</body>
+</html>
