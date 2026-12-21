@@ -12,18 +12,18 @@
 <h1>أدوات صغيرة…<br><span class="grad">تحل مشاكل كبيرة</span></h1>
 <p>شفت الأداة في فيديو؟ دي صفحتها. احسب سعراتك، ربحك، وقت نومك، أو ميزانية فرحك في ثوانٍ — من هاتفك، وبياناتك تفضل على جهازك.</p>
 <div class="hero-actions"><a class="btn" href="#tools">استكشف الأدوات العشرين ↓</a><a class="btn ghost" href="tools/tdee-macros-calculator/">جرّب حاسبة السعرات</a></div>
-<div class="trust"><span><b>20</b> أداة جاهزة</span><span><b>0</b> تسجيل</span><span><b>100%</b> داخل المتصفح</span><span>مصممة للموبايل أولًا</span></div>
+<div class="trust"><span><b>20</b> أداة جاهزة</span><span><b>0</b> تسجيل</span><span><b dir="ltr">100%</b> داخل المتصفح</span><span>مصممة للموبايل أولًا</span></div>
 </div></div></section>
 
 <main>
 <section class="block wrap" id="categories"><div class="section-head"><div><h2>اختر حسب مشكلتك</h2><p>خمس فئات تغطي يومك: جسمك، فلوسك، محتواك، إنتاجيتك، وسفرك وبيتك.</p></div></div>
 <div class="cat-grid" id="cat-grid"></div></section>
 
-<section class="block wrap" id="tools"><div class="section-head"><div><h2>كل الأدوات</h2><p>ابحث بالاسم أو المشكلة أو المنتج، وفلتر بالفئة أو نوع التسييل، ورتّب حسب أولوية الإطلاق.</p></div></div>
+<section class="block wrap" id="tools"><div class="section-head"><div><h2>كل الأدوات</h2><p>ابحث بالاسم أو المشكلة، وصفِّ حسب الفئة، واختر الترتيب اللي يناسبك.</p></div></div>
 <div class="panel"><div class="searchbar">
 <div class="field"><label for="q">ابحث عن أداة أو مشكلة</label><input id="q" type="search" placeholder="مثال: سعرات، مرتجعات، كاروسيل، عمرة، CV…"></div>
 <div class="field"><label for="cat">الفئة</label><select id="cat"><option value="">كل الفئات</option></select></div>
-<div class="field"><label for="sort">الترتيب</label><select id="sort"><option value="rank">أولوية الإطلاق</option><option value="name">الاسم أ–ي</option><option value="cat">الفئة</option></select></div>
+<div class="field"><label for="sort">الترتيب</label><select id="sort"><option value="rank">الأكثر فائدة</option><option value="name">الاسم أ–ي</option><option value="cat">الفئة</option></select></div>
 </div><div class="chips" id="chips" role="group" aria-label="فلتر سريع بالفئة"></div><p class="count" id="count" role="status"></p></div>
 <div class="grid" id="grid"></div><div class="panel" id="empty" style="display:none;text-align:center;margin-top:22px"><div style="font-size:52px">🔎</div><h3>مفيش أداة مطابقة</h3><p class="small">جرّب كلمة أبسط أو امسح الفلاتر.</p><button class="btn teal small" id="reset" type="button">عرض كل الأدوات</button></div>
 </section>
@@ -37,7 +37,7 @@
 <details><summary>هل الأدوات مجانية فعلًا؟</summary><p>أيوه، كل الأدوات العشرين مجانية وبدون تسجيل. بعض الصفحات فيها اقتراح اختياري لمنتج أو خدمة مرتبطة بالمشكلة، ولو اشتريت من رابط أفلييت قد نربح عمولة دون تكلفة إضافية عليك.</p></details>
 <details><summary>هل بياناتي بتترفع على سيرفر؟</summary><p>لا. الحسابات والصور اللي ترفعها لأدوات التصميم بتتعالج داخل متصفحك على جهازك، ومش بتتبعت لنا.</p></details>
 <details><summary>هل النتائج دقيقة طبيًا أو ماليًا؟</summary><p>النتائج تقديرية تعليمية مبنية على معادلات وافتراضات موضحة داخل كل أداة، وليست نصيحة طبية أو مالية شخصية. للحالات الخاصة استشر مختصًا.</p></details>
-<details><summary>أبدأ بأي أداة؟</summary><p>ابدأ بالمشكلة اللي شفتها في الفيديو. ولو بتتصفح، أول خمس أدوات في الترتيب هي أولوية الإطلاق: السعرات، البروتين، ربح COD، المنتج الرقمي، والكاروسيل.</p></details>
+<details><summary>أبدأ بأي أداة؟</summary><p>ابدأ بالمشكلة اللي شفتها في الفيديو. ولو بتتصفح، جرّب حاسبة السعرات أو البروتين أو ربح الدفع عند الاستلام أو الكاروسيل — كلها تفتح فورًا من هاتفك.</p></details>
 </div></section>
 </main>
 
@@ -52,13 +52,13 @@ const catSel=$('cat'),chips=$('chips');
 cats.forEach(c=>{catSel.insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`)});
 chips.innerHTML='<button class="chip active" data-cat="" type="button">الكل</button>'+cats.map(c=>`<button class="chip" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join('');
 $('cat-grid').innerHTML=cats.map(c=>{const n=TOOLS.filter(t=>t.category===c).length;return `<button class="cat-card" type="button" data-cat="${esc(c)}"><img src="assets/img/${CATEGORY_IMAGES[c]}" alt="" loading="lazy"><div><b>${esc(c)}</b><span>${n} أدوات • اضغط للتصفية</span></div></button>`}).join('');
-function card(t){return `<article class="tool-card"><div class="card-media"><img src="assets/img/${t.img}" alt="" loading="lazy"><span class="card-rank">#${fmt(t.rank)} أولوية إطلاق</span><span class="card-icon" aria-hidden="true">${t.icon}</span></div><div class="card-body"><div class="tags"><span class="tag">${esc(t.category)}</span><span class="tag money">${esc(t.monetization_type)}</span></div><h3>${esc(t.tool_name_ar)}</h3><p class="hook">${esc(t.viral_hook_3s)}</p><p class="product">الخطوة التالية الاختيارية: ${esc(t.specific_product_or_service)}</p><a class="btn" href="tools/${t.slug}/">استخدم الأداة مجانًا ←</a></div></article>`}
+function card(t){return `<article class="tool-card"><div class="card-media"><img src="assets/img/${t.img}" alt="${esc(t.tool_name_ar)}" loading="lazy"><span class="card-icon" aria-hidden="true">${t.icon}</span></div><div class="card-body"><div class="tags"><span class="tag">${esc(t.category)}</span><span class="tag benefit">${esc(t.benefit)}</span></div><h3>${esc(t.tool_name_ar)}</h3><p class="hook">${esc(t.viral_hook_3s)}</p><a class="btn" href="tools/${t.slug}/">استخدم الأداة مجانًا ←</a></div></article>`}
 function render(){const q=$('q').value.trim().toLowerCase(),c=catSel.value,s=$('sort').value;let list=TOOLS.filter(t=>(!c||t.category===c)&&(!q||JSON.stringify(t).toLowerCase().includes(q)));
 list.sort((a,b)=>s==='name'?a.tool_name_ar.localeCompare(b.tool_name_ar,'ar'):s==='cat'?a.category.localeCompare(b.category,'ar')||a.rank-b.rank:a.rank-b.rank);
 $('grid').innerHTML=list.map(card).join('');$('empty').style.display=list.length?'none':'block';$('count').textContent=fmt(list.length)+' أداة ظاهرة من '+fmt(TOOLS.length);
 chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.cat===c))}
 $('q').addEventListener('input',render);catSel.addEventListener('change',render);$('sort').addEventListener('change',render);
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){catSel.value=b.dataset.cat;render()}});
-$('cat-grid').addEventListener('click',e=>{const b=e.target.closest('.cat-card');if(b){catSel.value=b.dataset.cat;render();$('tools').scrollIntoView({behavior:'smooth'})}});
+$('cat-grid').addEventListener('click',e=>{const b=e.target.closest('.cat-card');if(b){catSel.value=b.dataset.cat;render();scrollToEl($('tools'))}});
 $('reset').addEventListener('click',()=>{$('q').value='';catSel.value='';render()});render();
 </script></body></html>

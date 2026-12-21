@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة ROAS التعادل وأقصى CPA | أدوات مفيدة مجانية</title><meta name="description" content="احسب ROAS التعادل وأقصى CPA وCPC لإعلانك من متوسط قيمة الطلب والهامش والشحن والمرتجعات ومعدل التحويل، قبل ما تزود الميزانية. أداة مجانية دون تسجيل.">
 <link rel="canonical" href="https://sales900m.github.io/free-tools/tools/break-even-roas-cpa-calculator/">
-<meta property="og:type" content="website"><meta property="og:title" content="حاسبة ROAS التعادل وأقصى CPA"><meta property="og:description" content="إعلانك بيجيب مبيعات وبرضه بيخسّرك؟ احسب ROAS التعادل!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/category-money.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/break-even-roas-cpa-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="حاسبة ROAS التعادل وأقصى CPA"><meta property="og:description" content="إعلانك بيجيب مبيعات وبرضه بيخسّرك؟ احسب ROAS التعادل!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/tool-break-even-roas-cpa-calculator.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/break-even-roas-cpa-calculator/">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body>
 <header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
 <nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
 
-<section class="tool-hero"><img class="bg" src="../../assets/img/category-money.webp" alt="رسم بياني إعلانات صاعد مع طرود وعملات ثلاثية الأبعاد" fetchpriority="high">
+<section class="tool-hero"><img class="bg" src="../../assets/img/tool-break-even-roas-cpa-calculator.webp" alt="رسم بياني إعلانات صاعد مع طرود وعملات ثلاثية الأبعاد" fetchpriority="high">
 <div class="wrap"><div class="tool-hero-in"><p class="crumb"><a href="../../">الرئيسية</a> ← <a href="../../#tools">مال وأعمال</a> ← حاسبة ROAS التعادل</p>
 <span class="eyebrow">📈 مال وأعمال • مجانية • بدون تسجيل</span>
 <h1>حاسبة ROAS التعادل وأقصى CPA</h1><p class="en">Break-Even ROAS &amp; Max CPA Calculator</p>
@@ -49,7 +49,7 @@
 
 <footer><div class="wrap foot-grid"><div><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a><p class="small">20 أداة عربية مجانية من قناة Free Tools.</p></div>
 <div><p class="small">إفصاح: بعض الروابط داخل الأدوات روابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. النتائج تقديرية وليست نصيحة طبية أو مالية.</p><p class="small">© <span data-year></span> Free Tools</p></div></div></footer>
-<div class="sticky-cta"><button type="button" class="btn" onclick="document.getElementById('tool-form').scrollIntoView({behavior:'smooth'})">احسب ROAS التعادل ←</button></div>
+<div class="sticky-cta"><button type="button" class="btn" onclick="scrollToEl(document.getElementById('tool-form'))">احسب ROAS التعادل ←</button></div>
 
 <script src="../../assets/config.js"></script><script src="../../assets/tools-data.js"></script><script src="../../assets/shared.js"></script>
 <script>
@@ -92,7 +92,7 @@ function calc(){
   <div style="overflow-x:auto"><table><thead><tr><th>الهامش قبل الإعلان</th><th>أقصى CPA</th><th>ROAS التعادل</th><th>أقصى CPC</th></tr></thead><tbody>${rows}</tbody></table></div>
   <div class="callout info"><b>القاعدة العملية:</b> أي طلب تكلفة اكتسابه أعلى من ${fmt(contrib)} جنيه بيخسّرك، وأي حملة ROAS أقل من ${fmt(roas,2)}x بتاكل هامشك حتى لو لوحة الإعلانات مبسوطة بالمبيعات. راقب CPA الفعلي مقابل الحد ده، لا عدد الطلبات بس.</div>
   <p><b>الخطوة الجاية:</b> قارن CPA حملتك الحالية بـ${fmt(contrib)} جنيه؛ لو أعلى، اشتغل على رفع قيمة الطلب (حزم/شحن مجاني مشروط) أو تحسين تحويل الصفحة قبل زيادة الميزانية — الجدول بيوريك حساسية كل نقطة هامش.</p>
-  <p class="small">تنبيه: لا ضمان خفض تكلفة؛ إفصاح الأفلييت أسفل الصفحة؛ CPM/CPC تقديرات لا أسعار رسمية.</p>
+  
   ${actionButtons('break-even-roas-cpa-calculator.txt')}`;
   const plain=`حاسبة ROAS التعادل وأقصى CPA\nمتوسط قيمة الطلب: ${fmt(aov)} جنيه | هامش قبل الإعلان: ${fmt(margin)}٪ | شحن ورسوم: ${fmt(ship)} جنيه | مرتجعات: ${fmt(ret)}٪\nمساهمة الربح/طلب: ${fmt(contrib)} جنيه\nأقصى CPA: ${fmt(contrib)} جنيه\nROAS التعادل: ${fmt(roas,2)}x\nأقصى CPC عند تحويل ${fmt(conv,1)}٪: ${fmt(maxCpc,2)} جنيه\nتنبيه: تقديرات تخطيطية، لا ضمان لخفض التكلفة.`;
   showResult(html,plain);

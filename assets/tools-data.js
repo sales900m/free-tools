@@ -2,262 +2,242 @@ window.TOOLS=[
  {
   "rank": 1,
   "slug": "tdee-macros-calculator",
+  "benefit": "رقمك اليومي بدقة",
   "tool_name_ar": "حاسبة سعراتي والماكروز",
   "tool_name_en": "TDEE & Macros Calculator",
   "category": "صحة ولياقة",
-  "monetization_type": "دروب سيرفيس / أفلييت خدمة",
-  "specific_product_or_service": "خطة وجبات مخصصة من بائع مؤهل على Fiverr",
   "viral_hook_3s": "بتاكل 1800 سعرة ولسه مش بتخس؟ يمكن رقمك أصلًا غلط!",
   "problem": "لا يعرف سعرات الثبات ولا توزيع الماكروز فيأكل برقم عشوائي",
   "icon": "🔥",
-  "img": "category-health.webp"
+  "img": "tool-tdee-macros-calculator.webp"
  },
  {
   "rank": 2,
   "slug": "daily-protein-calculator",
+  "benefit": "هدف واضح لكل وجبة",
   "tool_name_ar": "كم بروتين أحتاج؟",
   "tool_name_en": "Daily Protein Calculator",
   "category": "صحة ولياقة",
-  "monetization_type": "أفلييت منتج فيزيكال",
-  "specific_product_or_service": "Whey Protein من Myprotein كخيار لسد الفجوة",
   "viral_hook_3s": "وزنك 80 كيلو؟ الـ100 غرام بروتين ممكن تكون قليلة جدًا!",
   "problem": "أرقام بروتين متضاربة ولا يعرف هدفه ولا توزيعه ولا فجوته",
   "icon": "💪",
-  "img": "category-health.webp"
+  "img": "tool-daily-protein-calculator.webp"
  },
  {
   "rank": 3,
   "slug": "cod-profit-calculator-egypt",
+  "benefit": "ربحك بعد المرتجعات",
   "tool_name_ar": "حاسبة ربح الدفع عند الاستلام بعد المرتجعات",
   "tool_name_en": "COD Profit & Returns Calculator Egypt",
   "category": "مال وأعمال",
-  "monetization_type": "أفلييت SaaS تجارة / دروب شيبينج",
-  "specific_product_or_service": "خطط Shopify Basic/Grow/Advanced",
   "viral_hook_3s": "بتبيع 100 أوردر وبرضه بتخسر؟ المرتجع بياكل ربحك وانت مش حاسبه!",
   "problem": "يحسب الهامش قبل الشحن الراجع ورفض الاستلام فيظن أنه يربح",
   "icon": "📦",
-  "img": "category-money.webp"
+  "img": "tool-cod-profit-calculator-egypt.webp"
  },
  {
   "rank": 4,
   "slug": "digital-product-launch-calculator",
+  "benefit": "نقطة التعادل قبل الإطلاق",
   "tool_name_ar": "حاسبة ربح إطلاق منتج رقمي",
   "tool_name_en": "Digital Product Launch Calculator",
   "category": "مال وأعمال",
-  "monetization_type": "أفلييت SaaS منتجات رقمية",
-  "specific_product_or_service": "systeme.io صفحات بيع وكورسات وبريد",
   "viral_hook_3s": "كورسك بـ500 جنيه؟ محتاج كام بيعة عشان ما تخسرش؟",
   "problem": "يختار السعر بالتقليد ولا يعرف مبيعات التعادل",
   "icon": "🚀",
-  "img": "category-money.webp"
+  "img": "tool-digital-product-launch-calculator.webp"
  },
  {
   "rank": 5,
   "slug": "seamless-carousel-splitter",
+  "benefit": "شرائح متصلة بلا قص",
   "tool_name_ar": "مقسّم الكاروسيل السلس",
   "tool_name_en": "Seamless Instagram Carousel Splitter",
   "category": "صناع محتوى وتصميم",
-  "monetization_type": "أفلييت SaaS تصميم",
-  "specific_product_or_service": "Kittl قوالب وتصاميم Merch",
   "viral_hook_3s": "صورتك العريضة مش لازم تتقص… خلّيها تتحرك مع السحب!",
   "problem": "صورة عريضة تُقص وتقسيم يدوي يفسد الفواصل والوجوه",
   "icon": "🎠",
-  "img": "category-creator.webp"
+  "img": "tool-seamless-carousel-splitter.webp"
  },
  {
   "rank": 6,
   "slug": "intermittent-fasting-timer",
+  "benefit": "موعد فتح نافذة الأكل",
   "tool_name_ar": "مؤقت صيامي 16:8",
   "tool_name_en": "Intermittent Fasting Timer",
   "category": "صحة ولياقة",
-  "monetization_type": "أفلييت منتجات تغذية",
-  "specific_product_or_service": "إلكتروليتات/مشروبات بدون سكر من iHerb دون ادعاء ضرورة",
   "viral_hook_3s": "آخر أكلة كانت 9 بالليل؟ يبقى فطارك مش 9 الصبح!",
   "problem": "ينسى وقت آخر وجبة ومتى تفتح نافذة الأكل",
   "icon": "⏳",
-  "img": "category-health.webp"
+  "img": "tool-intermittent-fasting-timer.webp"
  },
  {
   "rank": 7,
   "slug": "vertical-video-safe-zone-checker",
+  "benefit": "نصك بعيد عن الأزرار",
   "tool_name_ar": "كاشف المنطقة الآمنة للفيديو العمودي",
   "tool_name_en": "Reels, TikTok & Shorts Safe Zone Checker",
   "category": "صناع محتوى وتصميم",
-  "monetization_type": "أفلييت SaaS سوشيال",
-  "specific_product_or_service": "Buffer جدولة وإدارة منشورات",
   "viral_hook_3s": "النص ده هيختفي بعد ما تنشر الريل!",
   "problem": "نص/وجه سليم في المونتاج ثم تغطيه أزرار المنصة",
   "icon": "📱",
-  "img": "category-creator.webp"
+  "img": "tool-vertical-video-safe-zone-checker.webp"
  },
  {
   "rank": 8,
   "slug": "freelancer-net-price-calculator",
+  "benefit": "صافيك بعد العمولة",
   "tool_name_ar": "حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة",
   "tool_name_en": "Freelancer Project Price & Net Pay Calculator",
   "category": "مال وأعمال",
-  "monetization_type": "أفلييت Marketplace / دروب سيرفيس",
-  "specific_product_or_service": "خدمات Fiverr مكملة وLogo Maker",
   "viral_hook_3s": "سعّرت المشروع بـ100 دولار؟ اللي هيوصلك مش 100!",
   "problem": "يسعّر دون ساعات غير مفوترة ومراجعات وعمولة وسحب فيقل الصافي",
   "icon": "🧾",
-  "img": "category-money.webp"
+  "img": "tool-freelancer-net-price-calculator.webp"
  },
  {
   "rank": 9,
   "slug": "break-even-roas-cpa-calculator",
+  "benefit": "حدّك الآمن للإعلان",
   "tool_name_ar": "حاسبة ROAS التعادل وأقصى CPA",
   "tool_name_en": "Break-Even ROAS & Max CPA Calculator",
   "category": "مال وأعمال",
-  "monetization_type": "أفلييت SaaS تسويق",
-  "specific_product_or_service": "Semrush SEO وإعلانات ومنافسين",
   "viral_hook_3s": "إعلانك بيجيب مبيعات وبرضه بيخسّرك؟ احسب ROAS التعادل!",
   "problem": "يحتفل بمبيعات إعلان دون معرفة تعادل ROAS/CPA",
   "icon": "📈",
-  "img": "category-money.webp"
+  "img": "tool-break-even-roas-cpa-calculator.webp"
  },
  {
   "rank": 10,
   "slug": "thumbnail-mobile-squint-test",
+  "benefit": "وضوحها على الهاتف",
   "tool_name_ar": "اختبار الصورة المصغرة بحجم الهاتف",
   "tool_name_en": "YouTube Thumbnail Mobile Squint Test",
   "category": "صناع محتوى وتصميم",
-  "monetization_type": "أفلييت SaaS تصميم",
-  "specific_product_or_service": "Adobe Express وCreative Cloud",
   "viral_hook_3s": "صورتك المصغرة حلوة… بس محدش شايفها!",
   "problem": "مصغرة واضحة كبيرة لكنها تنهار بحجم الهاتف",
   "icon": "🖼️",
-  "img": "category-creator.webp"
+  "img": "tool-thumbnail-mobile-squint-test.webp"
  },
  {
   "rank": 11,
   "slug": "pod-design-readiness-checker",
+  "benefit": "جاهزية قبل الطباعة",
   "tool_name_ar": "فاحص تصميم التيشيرت قبل الطباعة",
   "tool_name_en": "Print-on-Demand Design Readiness Checker",
   "category": "صناع محتوى وتصميم",
-  "monetization_type": "أفلييت طباعة عند الطلب / فيزيكال",
-  "specific_product_or_service": "Printful طباعة وتنفيذ POD",
   "viral_hook_3s": "التيشيرت الأسود هيكشف غلطة تصميمك!",
   "problem": "تصميم جيد شاشة لكنه يُطبع باهتًا أو بمربع أبيض",
   "icon": "👕",
-  "img": "category-creator.webp"
+  "img": "tool-pod-design-readiness-checker.webp"
  },
  {
   "rank": 12,
   "slug": "sleep-cycle-calculator",
+  "benefit": "موعد نوم يصحّيك فايق",
   "tool_name_ar": "أنام إمتى عشان أصحى فايق؟",
   "tool_name_en": "Sleep Cycle Calculator",
   "category": "صحة ولياقة",
-  "monetization_type": "أفلييت منتج فيزيكال",
-  "specific_product_or_service": "قناع نوم/وسادة/منبه شروق من Amazon.eg",
   "viral_hook_3s": "بتصحى 6 الصبح؟ نومك 11:30 ممكن يكون أسوأ اختيار!",
   "problem": "يختار وقت نوم عشوائيًا ويستيقظ مرهقًا",
   "icon": "🌙",
-  "img": "category-health.webp"
+  "img": "tool-sleep-cycle-calculator.webp"
  },
  {
   "rank": 13,
   "slug": "cv-job-match-checker",
+  "benefit": "نسبة تطابقك مع الوظيفة",
   "tool_name_ar": "هل الـCV بتاعك شبه الوظيفة؟",
   "tool_name_en": "CV–Job Match Checker",
   "category": "إنتاجية وتعليم ووظائف",
-  "monetization_type": "أفلييت SaaS وظائف",
-  "specific_product_or_service": "Kickresume منشئ CV وخطاب تغطية",
   "viral_hook_3s": "بعتّ الـCV 100 مرة ومحدش رد؟ يمكن المشكلة كلمة واحدة ناقصة…",
   "problem": "يرسل نفس CV لكل وظيفة ولا يعرف الكلمات الناقصة",
   "icon": "🎯",
-  "img": "category-productivity.webp"
+  "img": "tool-cv-job-match-checker.webp"
  },
  {
   "rank": 14,
   "slug": "exam-study-planner",
+  "benefit": "خطة حتى يوم الامتحان",
   "tool_name_ar": "فاضل كام يوم؟ مخطط مذاكرة وحاسبة درجة",
   "tool_name_en": "Exam Countdown Study Planner & Grade Calculator",
   "category": "إنتاجية وتعليم ووظائف",
-  "monetization_type": "أفلييت منتج ديجيتال تعليمي",
-  "specific_product_or_service": "Coursera Plus وكورسات حسب المادة",
   "viral_hook_3s": "الامتحان بعد 12 يوم ولسه ما بدأتش؟ احسبها بالساعة…",
   "problem": "تسويف ولا يعرف ساعات يومية ولا درجة نهائي مطلوبة",
   "icon": "📚",
-  "img": "category-productivity.webp"
+  "img": "tool-exam-study-planner.webp"
  },
  {
   "rank": 15,
   "slug": "freelance-brief-builder",
+  "benefit": "طلب واضح من أول مرة",
   "tool_name_ar": "قبل ما تطلب من فريلانسر: مولّد بريف",
   "tool_name_en": "Freelance Project Brief & Budget Range Builder",
   "category": "إنتاجية وتعليم ووظائف",
-  "monetization_type": "دروب سيرفيس / أفلييت Marketplace",
-  "specific_product_or_service": "خدمات Fiverr تصميم/فيديو/تسويق",
   "viral_hook_3s": "هتطلب لوجو؟ جملة واحدة غلط هتكلّفك أسبوع تعديلات…",
   "problem": "طلب غامض يؤدي عروضًا متباينة وتعديلات لا نهائية",
   "icon": "✍️",
-  "img": "category-productivity.webp"
+  "img": "tool-freelance-brief-builder.webp"
  },
  {
   "rank": 16,
   "slug": "habit-tracker-66",
+  "benefit": "سلسلة لا تنكسر",
   "tool_name_ar": "مش 21 يوم: متتبع عادات 66 يومًا",
   "tool_name_en": "66-Day Habit Tracker",
   "category": "إنتاجية وتعليم ووظائف",
-  "monetization_type": "أفلييت منتج فيزيكال",
-  "specific_product_or_service": "دفتر تخطيط ورقي Amazon.eg",
   "viral_hook_3s": "عادة في 21 يوم؟ العلم بيقول 66… خد الجدول.",
   "problem": "أهداف كبيرة بلا تتبع بصري فينقطع الالتزام",
   "icon": "🌱",
-  "img": "category-productivity.webp"
+  "img": "tool-habit-tracker-66.webp"
  },
  {
   "rank": 17,
   "slug": "umrah-packing-checklist",
+  "benefit": "شنطة بلا نسيان",
   "tool_name_ar": "شنطة العمرة الذكية",
   "tool_name_en": "Smart Umrah Packing Checklist",
   "category": "بيت وحياة وسفر",
-  "monetization_type": "أفلييت حجز إقامة",
-  "specific_product_or_service": "إقامة مكة والمدينة عبر Booking.com",
   "viral_hook_3s": "مسافر عمرة؟ 3 حاجات لو نسيتها هتدفع تمنها هناك أضعاف!",
   "problem": "نسيان أساسيات وزيادة وزن وشراء مكرر وحيرة شنطة يد/كبيرة",
   "icon": "🧳",
-  "img": "category-life.webp"
+  "img": "tool-umrah-packing-checklist.webp"
  },
  {
   "rank": 18,
   "slug": "travel-data-calculator",
+  "benefit": "جيجاتك على قد سفرك",
   "tool_name_ar": "كم جيجا تحتاج في سفرك؟",
   "tool_name_en": "Travel Data Calculator",
   "category": "بيت وحياة وسفر",
-  "monetization_type": "أفلييت خدمة اتصال سفر",
-  "specific_product_or_service": "باقات Airalo eSIM حسب الوجهة",
   "viral_hook_3s": "سافرت 7 أيام؟ ممكن تكون اشتريت جيجا زيادة بـ3 أضعاف احتياجك!",
   "problem": "لا يعرف 1 أم 5 أم 20GB فيشتري عشوائيًا أو تجوال غالٍ",
   "icon": "🌍",
-  "img": "category-life.webp"
+  "img": "tool-travel-data-calculator.webp"
  },
  {
   "rank": 19,
   "slug": "cat-age-care-routine",
+  "benefit": "عمر قطك ورعايته",
   "tool_name_ar": "قطّك عمره كام بالبشري؟",
   "tool_name_en": "Cat Age Converter & Care Routine",
   "category": "بيت وحياة وسفر",
-  "monetization_type": "أفلييت أمازون فيزيكال",
-  "specific_product_or_service": "لعبة/فرشاة/سجادة ليتر/نافورة ماء Amazon.eg",
   "viral_hook_3s": "قطّك عنده سنتين؟ ده مش طفل… ده شاب في العشرينات!",
   "problem": "فضول عمر ومرحلة ونسيان روتين لعب وتمشيط وليتر",
   "icon": "🐱",
-  "img": "category-life.webp"
+  "img": "tool-cat-age-care-routine.webp"
  },
  {
   "rank": 20,
   "slug": "egypt-wedding-budget",
+  "benefit": "ميزانية بلا مفاجآت",
   "tool_name_ar": "فرحك هيكلّف كام فعلًا؟",
   "tool_name_en": "Egyptian Wedding Budget Calculator",
   "category": "بيت وحياة وسفر",
-  "monetization_type": "منتج ديجيتال خاص",
-  "specific_product_or_service": "منظّم فرح مصري PDF/قوالب قابلة للطباعة",
   "viral_hook_3s": "معاك 150 ألف للفرح؟ شوف هيتوزعوا إزاي قبل ما القاعة تاكلهم كلهم!",
   "problem": "ميزانية تُستهلك في بندين وبنود منسية وأثر مدعوين مجهول",
   "icon": "💍",
-  "img": "category-life.webp"
+  "img": "tool-egypt-wedding-budget.webp"
  }
 ];
 window.CATEGORY_IMAGES={"صحة ولياقة": "category-health.webp", "مال وأعمال": "category-money.webp", "صناع محتوى وتصميم": "category-creator.webp", "إنتاجية وتعليم ووظائف": "category-productivity.webp", "بيت وحياة وسفر": "category-life.webp"};

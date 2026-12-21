@@ -8,7 +8,7 @@
 <meta property="og:title" content="حاسبة سعراتي والماكروز">
 <meta property="og:description" content="بتاكل 1800 سعرة ولسه مش بتخس؟ يمكن رقمك أصلًا غلط!">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../../assets/img/category-health.webp">
+<meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/tool-tdee-macros-calculator.webp">
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
@@ -19,7 +19,7 @@
 </div></header>
 
 <section class="tool-hero">
-<img class="bg" src="../../assets/img/category-health.webp" alt="">
+<img class="bg" src="../../assets/img/tool-tdee-macros-calculator.webp" alt="">
 <div class="wrap"><div class="tool-hero-in">
 <div class="crumb"><a href="../../">الرئيسية</a> ← صحة ولياقة ← حاسبة سعراتي والماكروز</div>
 <span class="eyebrow">🔥 صحة ولياقة</span>
@@ -108,7 +108,7 @@
 <div><b style="color:#fff">أدوات مفيدة مجانية | Free Tools</b><p class="small">أدوات عربية مجانية تعمل من متصفحك دون تسجيل.</p></div>
 <div><a href="../../#tools">كل الأدوات</a> · <a href="../../#how">كيف تعمل</a><p class="small">© <span data-year></span> Free Tools</p></div>
 </div></footer>
-<div class="sticky-cta"><button type="button" class="btn" onclick="document.getElementById('form-card').scrollIntoView({behavior:'smooth'})">احسب سعراتي</button></div>
+<div class="sticky-cta"><button type="button" class="btn" onclick="scrollToEl(document.getElementById('form-card'))">احسب سعراتي</button></div>
 
 <script src="../../assets/config.js"></script>
 <script src="../../assets/tools-data.js"></script>
@@ -138,8 +138,8 @@ function calc(){
   const goalLbl=goalDelta<0?'إنقاص وزن':goalDelta>0?'زيادة عضلات':'ثبات وزن';
   const floored=tdee+goalDelta<1200;
   const rows=[['فطور',0.30],['غداء',0.40],['عشاء',0.30]];
-  const mealRows=meals===3?rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(target*r[1])} سعرة</td><td>${fmt(p*r[1])}غ بروتين</td><td>${fmt(carb*r[1])}غ كارب</td></tr>`).join('')
-    :`<tr><td>كل وجبة (${fmt(meals)} وجبات)</td><td>${fmt(target/meals)} سعرة</td><td>${fmt(p/meals)}غ بروتين</td><td>${fmt(carb/meals)}غ كارب</td></tr>`;
+  const mealRows=meals===3?rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(target*r[1])}</td><td>${fmt(p*r[1])}غ</td><td>${fmt(carb*r[1])}غ</td></tr>`).join('')
+    :`<tr><td>كل وجبة (${fmt(meals)} وجبات)</td><td>${fmt(target/meals)}</td><td>${fmt(p/meals)}غ</td><td>${fmt(carb/meals)}غ</td></tr>`;
   const html=`
   <div class="hero-num"><div class="lbl">سعرات هدفك اليومية · ${goalLbl}</div><div class="num">${fmt(target)}</div><div class="lbl">سعرة / يوم</div></div>
   <div class="stat-grid">${stat(fmt(tdee),'سعرات الثبات TDEE')}${stat(fmt(bmr),'معدل الحرق الأساسي BMR')}${stat((goalDelta>0?'+':'')+fmt(goalDelta),'تعديل الهدف')}</div>

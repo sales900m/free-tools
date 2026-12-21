@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة ربح الدفع عند الاستلام بعد المرتجعات | أدوات مفيدة مجانية</title><meta name="description" content="احسب ربحك الحقيقي لكل طلب دفع عند الاستلام بعد رفض الاستلام والشحن الراجع وتكلفة الإعلان، واعرف أدنى نسبة تسليم للتعادل. أداة مجانية تعمل من المتصفح دون تسجيل.">
 <link rel="canonical" href="https://sales900m.github.io/free-tools/tools/cod-profit-calculator-egypt/">
-<meta property="og:type" content="website"><meta property="og:title" content="حاسبة ربح الدفع عند الاستلام بعد المرتجعات"><meta property="og:description" content="بتبيع 100 أوردر وبرضه بتخسر؟ المرتجع بياكل ربحك وانت مش حاسبه!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/category-money.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/cod-profit-calculator-egypt/">
+<meta property="og:type" content="website"><meta property="og:title" content="حاسبة ربح الدفع عند الاستلام بعد المرتجعات"><meta property="og:description" content="بتبيع 100 أوردر وبرضه بتخسر؟ المرتجع بياكل ربحك وانت مش حاسبه!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/tool-cod-profit-calculator-egypt.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/cod-profit-calculator-egypt/">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body>
 <header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
 <nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
 
-<section class="tool-hero"><img class="bg" src="../../assets/img/category-money.webp" alt="طرود تجارة إلكترونية وسهم مرتجع ورسوم مالية ثلاثية الأبعاد" fetchpriority="high">
+<section class="tool-hero"><img class="bg" src="../../assets/img/tool-cod-profit-calculator-egypt.webp" alt="طرود تجارة إلكترونية وسهم مرتجع ورسوم مالية ثلاثية الأبعاد" fetchpriority="high">
 <div class="wrap"><div class="tool-hero-in"><p class="crumb"><a href="../../">الرئيسية</a> ← <a href="../../#tools">مال وأعمال</a> ← حاسبة ربح الدفع عند الاستلام</p>
 <span class="eyebrow">💰 مال وأعمال • مجانية • بدون تسجيل</span>
 <h1>حاسبة ربح الدفع عند الاستلام بعد المرتجعات</h1><p class="en">COD Profit &amp; Returns Calculator Egypt</p>
@@ -50,7 +50,7 @@
 
 <footer><div class="wrap foot-grid"><div><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a><p class="small">20 أداة عربية مجانية من قناة Free Tools.</p></div>
 <div><p class="small">إفصاح: بعض الروابط داخل الأدوات روابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. النتائج تقديرية وليست نصيحة طبية أو مالية.</p><p class="small">© <span data-year></span> Free Tools</p></div></div></footer>
-<div class="sticky-cta"><button type="button" class="btn" onclick="document.getElementById('tool-form').scrollIntoView({behavior:'smooth'})">احسب ربحك بعد المرتجعات ←</button></div>
+<div class="sticky-cta"><button type="button" class="btn" onclick="scrollToEl(document.getElementById('tool-form'))">احسب ربحك بعد المرتجعات ←</button></div>
 
 <script src="../../assets/config.js"></script><script src="../../assets/tools-data.js"></script><script src="../../assets/shared.js"></script>
 <script>
@@ -95,7 +95,7 @@ function calc(){
   <div style="overflow-x:auto"><table><thead><tr><th>السيناريو</th><th>ربح / طلب</th><th>صافي ١٠٠ طلب</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></div>
   <div class="callout ${profit?'good':'bad'}"><b>${profit?'أنت فوق نقطة التعادل ✓':'أنت تحت نقطة التعادل ⚠️'}</b><br>${profit?`نسبة تسليمك ${fmt(del)}٪ أعلى من حد التعادل ${fmt(be,1)}٪، ولسه عندك هامش ${fmt(maxCpa)} جنيه لكل طلب قبل ما تبدأ تخسر — ده أقصى زيادة إعلان/خصم تقدر تتحملها.`:`عند تسليم ${fmt(del)}٪ بتخسر ${fmt(Math.abs(per))} جنيه في كل طلب مشحون. عشان تتعادل لازم توصل لتسليم ${fmt(be,1)}٪ على الأقل، أو ترفع السعر لحوالي ${fmt(needPrice)} جنيه، أو تقلل التكلفة/الإعلان.`}</div>
   <p><b>الخطوة الجاية:</b> قارن نسبة التسليم الفعلية من شركة الشحن بحد التعادل ${fmt(be,1)}٪، واشتغل على تأكيد الطلبات قبل الشحن — رفع التسليم ١٠ نقاط بيغيّر النتيجة بالكامل كما في الجدول.</p>
-  <p class="small">تنبيه: لا وعد ربح؛ نسب المرتجعات مدخلات مستخدم؛ إفصاح الأفلييت أسفل الصفحة.</p>
+  
   ${actionButtons('cod-profit-calculator-egypt.txt')}`;
   const plain=`حاسبة ربح الدفع عند الاستلام بعد المرتجعات\nسعر البيع: ${fmt(price)} جنيه | نسبة التسليم: ${fmt(del)}٪ (مرتجعات ${fmt(100-del)}٪)\nربح لكل طلب مشحون: ${fmt(per)} جنيه\nصافي 100 طلب مشحون: ${fmt(per*100)} جنيه\nأدنى نسبة تسليم للتعادل: ${fmt(be,1)}٪\nأقصى CPA إضافي مسموح: ${fmt(maxCpa)} جنيه/طلب\nتنبيه: تقدير بناءً على مدخلاتك، لا وعد بالربح.`;
   showResult(html,plain);

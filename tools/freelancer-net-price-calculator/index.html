@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة | أدوات مفيدة مجانية</title><meta name="description" content="احسب السعر الذي تطلبه من العميل ليصلك صافيك المستهدف بعد عمولة المنصة ورسوم السحب، مع سعر ساعتك الفعلي وباقات مقترحة. أداة مجانية دون تسجيل.">
 <link rel="canonical" href="https://sales900m.github.io/free-tools/tools/freelancer-net-price-calculator/">
-<meta property="og:type" content="website"><meta property="og:title" content="حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة"><meta property="og:description" content="سعّرت المشروع بـ100 دولار؟ اللي هيوصلك مش 100!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/category-money.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/freelancer-net-price-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة"><meta property="og:description" content="سعّرت المشروع بـ100 دولار؟ اللي هيوصلك مش 100!"><meta property="og:image" content="https://sales900m.github.io/free-tools/assets/img/tool-freelancer-net-price-calculator.webp"><meta property="og:url" content="https://sales900m.github.io/free-tools/tools/freelancer-net-price-calculator/">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body>
 <header class="topbar"><div class="wrap topbar-in"><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools • من البايو لهاتفك</small></span></a>
 <nav class="nav" aria-label="التنقل"><a href="../../#tools">كل الأدوات</a><a href="../../#how">كيف تعمل؟</a><a class="nav-cta" href="../../#tools">جرّب أداة أخرى</a></nav></div></header>
 
-<section class="tool-hero"><img class="bg" src="../../assets/img/category-money.webp" alt="فاتورة فريلانسر وآلة حاسبة وعملات مع رسوم مالية ثلاثية الأبعاد" fetchpriority="high">
+<section class="tool-hero"><img class="bg" src="../../assets/img/tool-freelancer-net-price-calculator.webp" alt="فاتورة فريلانسر وآلة حاسبة وعملات مع رسوم مالية ثلاثية الأبعاد" fetchpriority="high">
 <div class="wrap"><div class="tool-hero-in"><p class="crumb"><a href="../../">الرئيسية</a> ← <a href="../../#tools">مال وأعمال</a> ← حاسبة سعر الفريلانسر</p>
 <span class="eyebrow">🧾 مال وأعمال • مجانية • بدون تسجيل</span>
 <h1>حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة</h1><p class="en">Freelancer Project Price &amp; Net Pay Calculator</p>
@@ -48,7 +48,7 @@
 
 <footer><div class="wrap foot-grid"><div><a class="brand" href="../../"><span class="brand-mark">▶</span><span>أدوات مفيدة مجانية<small>Free Tools</small></span></a><p class="small">20 أداة عربية مجانية من قناة Free Tools.</p></div>
 <div><p class="small">إفصاح: بعض الروابط داخل الأدوات روابط أفلييت؛ قد نربح عمولة دون تكلفة إضافية عليك. النتائج تقديرية وليست نصيحة طبية أو مالية.</p><p class="small">© <span data-year></span> Free Tools</p></div></div></footer>
-<div class="sticky-cta"><button type="button" class="btn" onclick="document.getElementById('tool-form').scrollIntoView({behavior:'smooth'})">احسب سعرك بعد العمولة ←</button></div>
+<div class="sticky-cta"><button type="button" class="btn" onclick="scrollToEl(document.getElementById('tool-form'))">احسب سعرك بعد العمولة ←</button></div>
 
 <script src="../../assets/config.js"></script><script src="../../assets/tools-data.js"></script><script src="../../assets/shared.js"></script>
 <script>
@@ -84,7 +84,7 @@ function calc(){
   <div style="overflow-x:auto"><table><thead><tr><th>الباقة</th><th>سعر العميل</th><th>صافيك التقريبي</th></tr></thead><tbody>${packs}</tbody></table></div>
   <div class="callout info"><b>لو طلبت $${fmt(target)} بس</b> هيوصلك حوالي $${fmt(target*(1-platform/100)*(1-withdraw/100),2)} بعد خصم عمولة ${fmt(platform)}٪ وسحب ${fmt(withdraw)}٪ — يعني ناقص $${fmt(target-target*(1-platform/100)*(1-withdraw/100),2)} من هدفك. عشان كده اطلب $${fmt(suggested)}.</div>
   <p><b>الخطوة الجاية:</b> ابعت العرض بالسعر المقترح $${fmt(suggested)} مع نطاق عمل وعدد مراجعات واضحين، وتحقق من نسب منصتك الحالية قبل الإرسال؛ النسب قابلة للتعديل في الحاسبة.</p>
-  <p class="small">تنبيه: CTA لشراء خدمة مكملة لا تسجيل فريلانسر؛ لا ضمان دخل؛ إفصاح الأفلييت أسفل الصفحة.</p>
+  
   ${actionButtons('freelancer-net-price-calculator.txt')}`;
   const plain=`حاسبة سعر مشروع الفريلانسر بعد عمولة المنصة\nالصافي المستهدف: $${fmt(target)} | ساعات: ${fmt(hours)} | عمولة منصة: ${fmt(platform)}٪ | رسوم سحب: ${fmt(withdraw)}٪\nالسعر الذي تطلبه من العميل: $${fmt(gross,2)} (مقترح مقرّب: $${fmt(suggested)})\nسعر ساعتك الفعلي الصافي: $${fmt(hourlyNet,2)}/ساعة\nباقات مقترحة: أساسية $${fmt(gross)} | قياسية $${fmt(gross*1.5)} | مميزة $${fmt(gross*2.2)}\nتحقق من نسب منصتك الحالية؛ النسب قابلة للتعديل.`;
   showResult(html,plain);
