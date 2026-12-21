@@ -62,14 +62,14 @@ function setRange(id,val){const e=$(id);e.value=val;e.dispatchEvent(new Event('i
 bindChoices('gender-choices','gender');bindChoices('cities-choices','cities');bindChoices('season-choices','season');
 syncRange('days','days-out',' يوم');
 function preset1(d,c,s){setRange('days',d);setChoice('cities-choices','cities',c);setChoice('season-choices','season',s);calc()}
-function updatePack(){const boxes=document.querySelectorAll('.pack-check');const done=[...boxes].filter(b=>b.checked).length;const packPct=boxes.length?Math.round(done/boxes.length*100):0;const g=$('pack-gauge');if(g)g.outerHTML='<div id="pack-gauge">'+gauge(packPct,pct(packPct),'اتعبّى من القائمة')+'</div>';const t=$('pack-count');if(t)t.innerHTML=ltr(fmt(done)+' من '+fmt(boxes.length))+' حاجة جاهزة';boxes.forEach(b=>b.closest('.check-item').classList.toggle('done',b.checked))}
+function updatePack(){const boxes=document.querySelectorAll('.pack-check');const done=[...boxes].filter(b=>b.checked).length;const packPct=boxes.length?Math.round(done/boxes.length*100):0;const g=$('pack-gauge');if(g)g.outerHTML='<div id="pack-gauge">'+gauge(packPct,pct(packPct),'اتعبّى من القائمة')+'</div>';const t=$('pack-count');if(t)t.innerHTML=ltr(fmt(done))+' من '+ltr(fmt(boxes.length))+' حاجة جاهزة';boxes.forEach(b=>b.closest('.check-item').classList.toggle('done',b.checked))}
 function calc(){clearError();const d=num('days');if(d<1)return showError('اختر عدد أيام صحيح للرحلة.');
 const gender=$('gender').value,cities=$('cities').value,season=$('season').value;
 const items=[['🎒 شنطة اليد — خليها معاك',['جواز وتأشيرة وحجوزات','أدوية شخصية في علبها','شاحن وباور بانك','ملابس غيار خفيفة','مناديل ومعقم']],
 ['🧳 الشنطة الكبيرة',['ملابس داخلية '+iso('× '+Math.min(d+1,10)),gender=='رجل'?'طقما إحرام':'عبايات مريحة '+iso('× '+Math.ceil(d/2)),'حذاء مشي مريح + شبشب','أدوات عناية بلا عطر قوي','كيس ملابس مستعملة',season=='بارد'?'جاكيت دافئ للموسم البارد':'جاكيت خفيف للموسم الحار']],
 ['⭐ لا تنسَ',['محول كهرباء','قفل شنطة','نسخة صور المستندات على الهاتف','قائمة أدوية ومواعيدها']]];
 const total=items.reduce((a,[,l])=>a+l.length,0);
-let html=`<div id="pack-gauge">${gauge(0,pct(0),'اتعبّى من القائمة')}</div><p style="text-align:center" id="pack-count">${ltr('0 من '+fmt(total))} حاجة جاهزة</p>`;
+let html=`<div id="pack-gauge">${gauge(0,pct(0),'اتعبّى من القائمة')}</div><p style="text-align:center" id="pack-count">${ltr('0')} من ${ltr(fmt(total))} حاجة جاهزة</p>`;
 html+=`<div class="stat-grid">${stat(numUnit(d,'يوم'),'مدة الرحلة')}${stat(esc(cities),'المدن')}${stat(numUnit(total),'حاجة في القائمة')}</div>`;
 html+=items.map(([h,l])=>`<h3 style="margin:18px 0 10px">${h}</h3><div class="check-list">`+l.map(x=>`<label class="check-item"><input type="checkbox" class="pack-check" onchange="updatePack()"><b>${esc(x)}</b></label>`).join('')+'</div>').join('');
 html+=`<div class="callout info">علّم على كل حاجة وانت بتحطها في الشنطة وشوف نسبة التعبئة بتزيد. الوزن التقريبي بيختلف باختياراتك؛ راجع حد شركة الطيران. قائمة تجهيز عامة لا إرشاد ديني.</div>`;
